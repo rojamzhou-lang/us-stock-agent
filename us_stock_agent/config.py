@@ -44,7 +44,7 @@ class AppConfig:
     gemini_api_key: str = ""
     gemini_model: str = "gemini-4-hydrogen"
     gemini_fast_model: str = "gemini-3.5-flash-lite"
-    gemini_min_interval_sec: float = 2.0
+    gemini_min_interval_sec: float = 4.0
 
     openai_api_key: str = ""
     openai_base_url: str = ""
@@ -98,9 +98,9 @@ class AppConfig:
             debate_rounds = 1
 
         try:
-            min_interval = max(0.0, float(os.getenv("GEMINI_MIN_INTERVAL_SEC", "2.0")))
+            min_interval = max(0.0, float(os.getenv("GEMINI_MIN_INTERVAL_SEC", "4.0")))
         except ValueError:
-            min_interval = 2.0
+            min_interval = 4.0
 
         try:
             smtp_port = int(os.getenv("SMTP_PORT", "465"))

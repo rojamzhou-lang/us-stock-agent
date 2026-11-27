@@ -120,17 +120,30 @@ class GeminiLLMClient(BaseLLMClient):
         api_key: str,
         primary_model: str = "gemini-4-hydrogen",
         fast_model: str = "gemini-3.5-flash-lite",
-        min_interval_sec: float = 2.0,
+        backup_model: str = "gemini-3.1-flash-lite",
+        min_interval_sec: float = 4.0,
+        circuit_breaker_threshold: int = 2,
     ) -> None:
         from google import genai
+        from google.genai import types
 
-        self._client = genai.Client(api_key=api_key)
+        self._client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(
+                timeout=45000,
+                retry_options=types.HttpRetryOptions(attempts=1),
+            ),
+        )
         self.primary_model = primary_model
         self.fast_model = fast_model
+        self.backup_model = backup_model
         self.min_interval_sec = max(0.0, min_interval_sec)
+        self.circuit_breaker_threshold = max(1, circuit_breaker_threshold)
         self.model_label = f"gemini:{primary_model}"
         self._rate_lock = threading.Lock()
         self._last_call_ts = 0.0
+        self._health_lock = threading.Lock()
+        self._model_failures: dict[str, int] = {}
 
     def _throttle(self) -> None:
         if self.min_interval_sec <= 0:
@@ -142,6 +155,25 @@ class GeminiLLMClient(BaseLLMClient):
                 time.sleep(wait)
             self._last_call_ts = time.monotonic()
 
+    def _candidate_models(self, fast: bool) -> list[str]:
+        raw = (
+            [self.fast_model, self.backup_model, self.primary_model]
+            if fast
+            else [self.primary_model, self.fast_model, self.backup_model]
+        )
+        deduped = list(dict.fromkeys(m for m in raw if m))
+        with self._health_lock:
+            healthy = [m for m in deduped if self._model_failures.get(m, 0) < self.circuit_breaker_threshold]
+        return healthy or deduped
+
+    def _record_success(self, model: str) -> None:
+        with self._health_lock:
+            self._model_failures[model] = 0
+
+    def _record_failure(self, model: str) -> None:
+        with self._health_lock:
+            self._model_failures[model] = self._model_failures.get(model, 0) + 1
+
     def _call_interaction(
         self,
         model: str,
@@ -150,7 +182,7 @@ class GeminiLLMClient(BaseLLMClient):
         response_format: dict[str, Any] | None = None,
     ) -> str:
         last_exc: Exception | None = None
-        for attempt in range(3):
+        for attempt in range(2):
             self._throttle()
             try:
                 kwargs: dict[str, Any] = {
@@ -165,26 +197,58 @@ class GeminiLLMClient(BaseLLMClient):
                 text = getattr(interaction, "output_text", None)
                 if not text:
                     raise RuntimeError("Empty output_text returned by Gemini Interactions API")
+                self._record_success(model)
                 return str(text)
             except Exception as exc:
                 last_exc = exc
                 msg = str(exc).lower()
-                is_transient = any(
-                    tok in msg for tok in ("429", "quota", "rate", "500", "502", "503", "504", "timeout")
+                is_rate_limit = "429" in msg or "quota" in msg or "too many requests" in msg
+                is_overloaded = "503" in msg or "service_unavailable" in msg or "high demand" in msg
+                is_transient = is_rate_limit or is_overloaded or any(
+                    tok in msg for tok in ("500", "502", "504", "timeout")
                 )
-                if attempt < 2 and is_transient:
-                    backoff = 2.0 * (2**attempt)
+                if attempt == 0 and is_transient:
+                    backoff = 6.0 if is_rate_limit else 2.0
                     logger.warning(
-                        "Gemini API transient error on %s (attempt %d/3): %s. Retrying in %.1fs...",
+                        "Gemini API transient error on %s (attempt 1/2): %s. Retrying in %.1fs...",
                         model,
-                        attempt + 1,
                         exc,
                         backoff,
                     )
                     time.sleep(backoff)
                     continue
+                if is_rate_limit or is_overloaded:
+                    self._record_failure(model)
                 break
         raise RuntimeError(f"Gemini call failed on model {model}: {last_exc}") from last_exc
+
+    def _call_with_fallback(
+        self,
+        system_instruction: str,
+        user_prompt: str,
+        response_format: dict[str, Any] | None,
+        fast: bool,
+    ) -> str:
+        models = self._candidate_models(fast=fast)
+        last_exc: Exception | None = None
+        for idx, model in enumerate(models):
+            try:
+                return self._call_interaction(
+                    model=model,
+                    system_instruction=system_instruction,
+                    user_prompt=user_prompt,
+                    response_format=response_format,
+                )
+            except Exception as exc:
+                last_exc = exc
+                if idx + 1 < len(models):
+                    logger.warning(
+                        "Model %s failed (%s); failing over to %s",
+                        model,
+                        exc,
+                        models[idx + 1],
+                    )
+        raise RuntimeError(f"All Gemini candidate models failed: {last_exc}") from last_exc
 
     def generate_structured(
         self,
@@ -193,36 +257,18 @@ class GeminiLLMClient(BaseLLMClient):
         schema_model: type[T],
         fast: bool = False,
     ) -> T:
-        model = self.fast_model if fast else self.primary_model
         schema = clean_json_schema_for_gemini(schema_model)
         response_format = {
             "type": "text",
             "mime_type": "application/json",
             "schema": schema,
         }
-        try:
-            raw_text = self._call_interaction(
-                model=model,
-                system_instruction=system_instruction,
-                user_prompt=user_prompt,
-                response_format=response_format,
-            )
-        except Exception as exc:
-            if not fast and self.fast_model and self.fast_model != model:
-                logger.warning(
-                    "Primary model %s failed (%s); falling back to %s",
-                    model,
-                    exc,
-                    self.fast_model,
-                )
-                raw_text = self._call_interaction(
-                    model=self.fast_model,
-                    system_instruction=system_instruction,
-                    user_prompt=user_prompt,
-                    response_format=response_format,
-                )
-            else:
-                raise
+        raw_text = self._call_with_fallback(
+            system_instruction=system_instruction,
+            user_prompt=user_prompt,
+            response_format=response_format,
+            fast=fast,
+        )
         return schema_model.model_validate_json(_strip_json_fences(raw_text))
 
     def generate_text(
@@ -231,29 +277,12 @@ class GeminiLLMClient(BaseLLMClient):
         user_prompt: str,
         fast: bool = False,
     ) -> str:
-        model = self.fast_model if fast else self.primary_model
-        try:
-            return self._call_interaction(
-                model=model,
-                system_instruction=system_instruction,
-                user_prompt=user_prompt,
-                response_format=None,
-            )
-        except Exception as exc:
-            if not fast and self.fast_model and self.fast_model != model:
-                logger.warning(
-                    "Primary model %s failed (%s); falling back to %s",
-                    model,
-                    exc,
-                    self.fast_model,
-                )
-                return self._call_interaction(
-                    model=self.fast_model,
-                    system_instruction=system_instruction,
-                    user_prompt=user_prompt,
-                    response_format=None,
-                )
-            raise
+        return self._call_with_fallback(
+            system_instruction=system_instruction,
+            user_prompt=user_prompt,
+            response_format=None,
+            fast=fast,
+        )
 
 
 class OpenAICompatibleLLMClient(BaseLLMClient):

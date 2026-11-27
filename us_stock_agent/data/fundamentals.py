@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 import time
 from datetime import date, datetime
 from pathlib import Path
@@ -20,6 +21,10 @@ logger = logging.getLogger(__name__)
 SEC_TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 SEC_SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
 SEC_COMPANYFACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
+
+_SEC_LOCK = threading.Lock()
+_SEC_CIK_CACHE: dict[str, str] | None = None
+_SEC_UNAVAILABLE = False
 
 
 def _safe_num(val: Any) -> float | None:
@@ -44,40 +49,58 @@ def _fmt_money(val: float) -> str:
 
 
 def _load_sec_cik_map(cache_dir: Path, sec_user_agent: str) -> dict[str, str]:
-    """Load SEC ticker -> 10-digit zero-padded CIK mapping with 7-day local file cache."""
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    cache_file = cache_dir / "sec_tickers.json"
+    """Load SEC ticker -> 10-digit zero-padded CIK mapping with lock and negative caching."""
+    global _SEC_CIK_CACHE, _SEC_UNAVAILABLE
 
-    if cache_file.exists():
-        age_sec = time.time() - cache_file.stat().st_mtime
-        if age_sec < 7 * 86400:
-            try:
-                raw = json.loads(cache_file.read_text(encoding="utf-8"))
-                if isinstance(raw, dict) and raw:
-                    return raw
-            except Exception:
-                pass
+    with _SEC_LOCK:
+        if _SEC_CIK_CACHE is not None:
+            return _SEC_CIK_CACHE
+        if _SEC_UNAVAILABLE:
+            return {}
 
-    try:
-        resp = requests.get(
-            SEC_TICKERS_URL,
-            headers={"User-Agent": sec_user_agent, "Accept": "application/json"},
-            timeout=15,
-        )
-        resp.raise_for_status()
-        payload = resp.json()
-        mapping: dict[str, str] = {}
-        for item in payload.values():
-            ticker = str(item.get("ticker", "")).upper().strip()
-            cik_num = item.get("cik_str")
-            if ticker and cik_num is not None:
-                mapping[ticker] = str(cik_num).zfill(10)
-        if mapping:
-            cache_file.write_text(json.dumps(mapping), encoding="utf-8")
-        return mapping
-    except Exception as exc:
-        logger.warning("Failed to fetch SEC company_tickers.json: %s", exc)
-        return {}
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_file = cache_dir / "sec_tickers.json"
+
+        if cache_file.exists():
+            age_sec = time.time() - cache_file.stat().st_mtime
+            if age_sec < 7 * 86400:
+                try:
+                    raw = json.loads(cache_file.read_text(encoding="utf-8"))
+                    if isinstance(raw, dict) and raw:
+                        _SEC_CIK_CACHE = raw
+                        return raw
+                except Exception:
+                    pass
+
+        try:
+            resp = requests.get(
+                SEC_TICKERS_URL,
+                headers={
+                    "User-Agent": sec_user_agent,
+                    "Accept": "application/json",
+                    "Accept-Encoding": "gzip, deflate",
+                },
+                timeout=12,
+            )
+            resp.raise_for_status()
+            payload = resp.json()
+            mapping: dict[str, str] = {}
+            for item in payload.values():
+                ticker = str(item.get("ticker", "")).upper().strip()
+                cik_num = item.get("cik_str")
+                if ticker and cik_num is not None:
+                    mapping[ticker] = str(cik_num).zfill(10)
+            if mapping:
+                cache_file.write_text(json.dumps(mapping), encoding="utf-8")
+                _SEC_CIK_CACHE = mapping
+            return mapping
+        except Exception as exc:
+            _SEC_UNAVAILABLE = True
+            logger.warning(
+                "SEC EDGAR CIK 映射不可用 (%s)，本次运行将跳过 SEC 公告并继续使用 Yahoo Finance 基本面数据。",
+                exc,
+            )
+            return {}
 
 
 def _fetch_sec_filings_and_xbrl(

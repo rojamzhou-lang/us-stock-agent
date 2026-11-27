@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+from unittest.mock import MagicMock
+
 import numpy as np
 import pandas as pd
 
 from us_stock_agent.agents.guardrails import apply_guardrails, compute_baseline_sniper_levels
 from us_stock_agent.agents.prompts import FinalSynthesisOutput
+from us_stock_agent.data import fundamentals
 from us_stock_agent.data.market_data import compute_technical_snapshot
-from us_stock_agent.llm.client import clean_json_schema_for_gemini
+from us_stock_agent.llm.client import GeminiLLMClient, clean_json_schema_for_gemini
 from us_stock_agent.models import (
     DecisionDashboard,
     FundamentalSnapshot,
@@ -106,3 +110,62 @@ def test_clean_json_schema_inlines_defs_and_removes_unsupported():
     assert "uniqueItems" not in serialized
     assert "properties" in cleaned
     assert "dashboard" in cleaned["properties"]
+
+
+def test_gemini_circuit_breaker_falls_over_from_503(monkeypatch):
+    monkeypatch.setattr("us_stock_agent.llm.client.time.sleep", lambda *_args, **_kwargs: None)
+    client = GeminiLLMClient(
+        api_key="test-key",
+        primary_model="gemini-4-hydrogen",
+        fast_model="gemini-3.5-flash-lite",
+        backup_model="gemini-3.1-flash-lite",
+        min_interval_sec=0.0,
+        circuit_breaker_threshold=1,
+    )
+
+    calls: list[str] = []
+
+    def fake_create(**kwargs):
+        model = kwargs["model"]
+        calls.append(model)
+        if model == "gemini-4-hydrogen":
+            raise RuntimeError("Error code: 503 - service_unavailable")
+        resp = MagicMock()
+        resp.output_text = "healthy response"
+        return resp
+
+    client._client = MagicMock()
+    client._client.interactions.create.side_effect = fake_create
+
+    # First call: primary fails twice (attempt 1 + 1 retry), opens circuit, falls back to fast_model
+    out1 = client.generate_text("sys", "hi", fast=False)
+    assert out1 == "healthy response"
+    assert calls == ["gemini-4-hydrogen", "gemini-4-hydrogen", "gemini-3.5-flash-lite"]
+
+    # Second call: primary is circuit-broken, routes directly to fast_model
+    out2 = client.generate_text("sys", "hi2", fast=False)
+    assert out2 == "healthy response"
+    assert calls == [
+        "gemini-4-hydrogen",
+        "gemini-4-hydrogen",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+    ]
+
+
+def test_sec_cik_map_negative_caches_403(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(fundamentals, "_SEC_CIK_CACHE", None)
+    monkeypatch.setattr(fundamentals, "_SEC_UNAVAILABLE", False)
+
+    http_calls = 0
+
+    def fake_get(*_args, **_kwargs):
+        nonlocal http_calls
+        http_calls += 1
+        raise RuntimeError("403 Client Error: Forbidden")
+
+    monkeypatch.setattr(fundamentals.requests, "get", fake_get)
+
+    assert fundamentals._load_sec_cik_map(tmp_path, "Agent/1.0") == {}
+    assert fundamentals._load_sec_cik_map(tmp_path, "Agent/1.0") == {}
+    assert http_calls == 1

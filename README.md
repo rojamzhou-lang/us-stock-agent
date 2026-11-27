@@ -14,6 +14,18 @@
 
 ---
 
+## 📊 在哪里查看每日报告
+
+每次 GitHub Actions 运行成功后，可以通过以下 **3 个入口**直接查看报告：
+
+1. **仓库 `Issues` 标签页**（最直观）：工作流默认会自动发一条当日完整中文分析报告 Issue（Watch 本仓库即可收邮件/GitHub App 推送）。
+2. **仓库最新报告直达**：打开仓库中的 **[reports/latest.md](reports/latest.md)**（或按日期归档 `reports/YYYY-MM-DD/daily_report.md`）。
+3. **Actions 运行摘要与 HTML 看板**：打开 `Actions → Daily US Stock Analysis → 点击某次运行`：
+   - 页面正中 **Summary** 区域会直接渲染决策仪表盘表格；
+   - 页面底部 **Artifacts** 可下载 `daily_report.html` 在浏览器打开可视化深色看板。
+
+---
+
 ## 🏗️ 整合架构
 
 ```text
