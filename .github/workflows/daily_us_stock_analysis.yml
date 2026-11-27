@@ -1,0 +1,112 @@
+name: Daily US Stock Analysis
+
+on:
+  schedule:
+    # 周一至周五 UTC 22:00（美东夏令时收盘后 18:00 / 冬令时 17:00；北京时间次日 06:00）
+    - cron: "0 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      stocks:
+        description: "可选：覆盖自选股列表（逗号分隔，例如 NVDA,AAPL,MSFT）"
+        required: false
+        default: ""
+      mode:
+        description: "分析模式"
+        required: false
+        default: "deep"
+        type: choice
+        options:
+          - deep
+          - quick
+      force:
+        description: "强制运行（忽略周末或美股休市日检查）"
+        required: false
+        default: false
+        type: boolean
+      no_llm:
+        description: "仅使用纯本地量化引擎（不调用 LLM API）"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run US Stock Daily Analysis Agent
+        env:
+          STOCK_LIST: ${{ github.event.inputs.stocks || secrets.STOCK_LIST || 'NVDA,AAPL,MSFT,GOOGL,AMZN,META,TSLA' }}
+          ANALYSIS_MODE: ${{ github.event.inputs.mode || vars.ANALYSIS_MODE || 'deep' }}
+          DEBATE_ROUNDS: ${{ vars.DEBATE_ROUNDS || '1' }}
+          REPORT_LANGUAGE: ${{ vars.REPORT_LANGUAGE || 'zh' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
+          GEMINI_FAST_MODEL: ${{ vars.GEMINI_FAST_MODEL || 'gemini-3.5-flash-lite' }}
+          GEMINI_MIN_INTERVAL_SEC: ${{ vars.GEMINI_MIN_INTERVAL_SEC || '2.0' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'USStockDailyAgent/1.0 (github-actions@example.com)' }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          NOTIFY_GITHUB_ISSUE: ${{ vars.NOTIFY_GITHUB_ISSUE || 'false' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          FLAGS="--notify"
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            FLAGS="$FLAGS --force"
+          fi
+          if [ "${{ github.event.inputs.no_llm }}" = "true" ]; then
+            FLAGS="$FLAGS --no-llm"
+          fi
+          python main.py $FLAGS
+
+      - name: Upload generated reports as Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-stock-daily-reports-${{ github.run_id }}
+          path: reports/
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Commit reports and history DB back to repository
+        if: vars.COMMIT_REPORTS != 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/ data/history.db 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: daily US stock report ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "No new report changes to commit."
+          fi
