@@ -11,13 +11,13 @@ on:
         required: false
         default: ""
       mode:
-        description: "分析模式"
+        description: "分析模式（quick 省免费额度；deep 全角色辩论）"
         required: false
-        default: "deep"
+        default: "quick"
         type: choice
         options:
-          - deep
           - quick
+          - deep
       force:
         description: "强制运行（忽略周末或美股休市日检查）"
         required: false
@@ -32,11 +32,15 @@ on:
 permissions:
   contents: write
   issues: write
+  pages: write
+  id-token: write
 
 jobs:
   analyze:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      has_report: ${{ steps.prep_pages.outputs.has_report }}
 
     steps:
       - name: Checkout repository
@@ -56,17 +60,17 @@ jobs:
       - name: Run US Stock Daily Analysis Agent
         env:
           STOCK_LIST: ${{ github.event.inputs.stocks || secrets.STOCK_LIST || 'NVDA,AAPL,MSFT,GOOGL,AMZN,META,TSLA' }}
-          ANALYSIS_MODE: ${{ github.event.inputs.mode || vars.ANALYSIS_MODE || 'deep' }}
+          ANALYSIS_MODE: ${{ github.event.inputs.mode || vars.ANALYSIS_MODE || 'quick' }}
           DEBATE_ROUNDS: ${{ vars.DEBATE_ROUNDS || '1' }}
           REPORT_LANGUAGE: ${{ vars.REPORT_LANGUAGE || 'zh' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
           GEMINI_FAST_MODEL: ${{ vars.GEMINI_FAST_MODEL || 'gemini-3.5-flash-lite' }}
-          GEMINI_MIN_INTERVAL_SEC: ${{ vars.GEMINI_MIN_INTERVAL_SEC || '2.0' }}
+          GEMINI_MIN_INTERVAL_SEC: ${{ vars.GEMINI_MIN_INTERVAL_SEC || '4.0' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
-          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'USStockDailyAgent/1.0 (github-actions@example.com)' }}
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'USStockDailyAgent/1.0 (rojamzhou-lang-research)' }}
           FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
           WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -77,7 +81,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-          NOTIFY_GITHUB_ISSUE: ${{ vars.NOTIFY_GITHUB_ISSUE || 'false' }}
+          NOTIFY_GITHUB_ISSUE: ${{ vars.NOTIFY_GITHUB_ISSUE || 'true' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           FLAGS="--notify"
@@ -88,6 +92,29 @@ jobs:
             FLAGS="$FLAGS --no-llm"
           fi
           python main.py $FLAGS
+
+      - name: Prepare GitHub Pages artifact
+        id: prep_pages
+        run: |
+          if [ -f "reports/latest.html" ]; then
+            cp reports/latest.html reports/index.html
+            touch reports/.nojekyll
+            echo "has_report=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_report=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup GitHub Pages
+        if: steps.prep_pages.outputs.has_report == 'true'
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload GitHub Pages artifact
+        if: steps.prep_pages.outputs.has_report == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: reports
 
       - name: Upload generated reports as Artifact
         if: always()
@@ -110,3 +137,18 @@ jobs:
           else
             echo "No new report changes to commit."
           fi
+
+  deploy-pages:
+    needs: analyze
+    if: needs.analyze.outputs.has_report == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
