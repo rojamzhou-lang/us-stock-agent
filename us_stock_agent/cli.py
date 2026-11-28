@@ -104,6 +104,8 @@ def main(argv: list[str] | None = None) -> int:
 
     (config.output_dir / "latest.md").write_text(full_md, encoding="utf-8")
     (config.output_dir / "latest.html").write_text(full_html, encoding="utf-8")
+    (config.output_dir / "index.html").write_text(full_html, encoding="utf-8")
+    (config.output_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     delivered = dispatch_notifications(config, report, full_md)
     logger.info(
