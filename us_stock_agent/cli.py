@@ -5,11 +5,15 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from us_stock_agent.agents.orchestrator import USStockOrchestrator
-from us_stock_agent.calendar_us import get_us_market_date, is_nyse_trading_day
+from us_stock_agent.calendar_us import (
+    US_EASTERN,
+    get_latest_completed_us_trading_date,
+    is_nyse_trading_day,
+)
 from us_stock_agent.config import AppConfig, parse_stock_list
 from us_stock_agent.llm.client import create_llm_client
 from us_stock_agent.notifications.notifier import (
@@ -67,18 +71,34 @@ def main(argv: list[str] | None = None) -> int:
     if args.output_dir:
         config.output_dir = Path(args.output_dir)
 
-    target_date = date.fromisoformat(args.date) if args.date else get_us_market_date()
-    is_trading, reason = is_nyse_trading_day(target_date)
+    now_et = datetime.now(US_EASTERN)
+    if args.date:
+        target_date = date.fromisoformat(args.date)
+        is_trading, reason = is_nyse_trading_day(target_date)
+    else:
+        is_trading, reason = is_nyse_trading_day(now_et.date())
+        target_date = get_latest_completed_us_trading_date(now_et)
 
     if args.check_trading_day:
-        print(f"US Market Date: {target_date.isoformat()} | Trading Day: {is_trading} | Reason: {reason}")
+        print(
+            f"US Market Date (ET): {now_et.date().isoformat()} | "
+            f"Latest Completed Close: {target_date.isoformat()} | "
+            f"Trading Day: {is_trading} | Reason: {reason}"
+        )
         return 0
 
     if not is_trading and not config.force:
-        msg = f"⏭️ {target_date.isoformat()} 非美股常规交易日（{reason}），已自动跳过。如需强制运行请添加 --force。"
+        msg = f"⏭️ {now_et.date().isoformat()} 非美股常规交易日（{reason}），已自动跳过。如需强制运行请添加 --force。"
         logger.info(msg)
         write_github_step_summary(f"### {msg}\n")
         return 0
+
+    if not args.date and target_date != now_et.date():
+        logger.info(
+            "当前美东时间 %s 尚未收盘 (16:00 ET)，报告将自动归属至最近已收盘交易日: %s",
+            now_et.strftime("%Y-%m-%d %H:%M %Z"),
+            target_date.isoformat(),
+        )
 
     llm_client = create_llm_client(config)
     if llm_client is None and not config.no_llm:

@@ -117,3 +117,23 @@ def is_nyse_trading_day(d: date | None = None) -> tuple[bool, str]:
         return False, f"NYSE Holiday: {holidays[target]}"
 
     return True, "Regular NYSE trading day"
+
+
+def get_latest_completed_us_trading_date(now: datetime | None = None) -> date:
+    """Return the most recent NYSE trading date whose 16:00 ET regular close has finished."""
+    if now is None:
+        now_et = datetime.now(US_EASTERN)
+    elif now.tzinfo is None:
+        now_et = now.replace(tzinfo=US_EASTERN)
+    else:
+        now_et = now.astimezone(US_EASTERN)
+
+    d = now_et.date()
+    is_open, _ = is_nyse_trading_day(d)
+    if is_open and now_et.hour >= 16:
+        return d
+
+    d -= timedelta(days=1)
+    while not is_nyse_trading_day(d)[0]:
+        d -= timedelta(days=1)
+    return d

@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 
 from us_stock_agent.models import DailyReport
+from us_stock_agent.reporting.markdown_renderer import format_dual_timezone
 
 
 def _esc(val: object) -> str:
@@ -206,7 +207,7 @@ def render_html_report(report: DailyReport) -> str:
   <header>
     <div>
       <h1>📈 美股每日 AI 投研决策报告</h1>
-      <div class="muted">美股交易日: {_esc(report.run_date)} · 生成时间: {_esc(report.generated_at_utc)} · 模式: {_esc(report.mode)} · 引擎: {_esc(report.model_used)}</div>
+      <div class="muted">美股收盘交易日: {_esc(report.run_date)} · 生成时间: {_esc(format_dual_timezone(report.generated_at_utc))} · 模式: {_esc(report.mode)} · 引擎: {_esc(report.model_used)}</div>
     </div>
   </header>
 
@@ -243,7 +244,7 @@ def render_html_report(report: DailyReport) -> str:
     <ul>{citations_html}</ul>
   </section>
 
-  <footer>免责声明：本报告基于公开免费数据（Yahoo Finance、SEC EDGAR、FRED、Google News）生成，仅供研究与学习参考，不构成任何投资建议。</footer>
+  <footer>免责声明：本报告基于公开免费数据（Yahoo Finance、SEC EDGAR、FRED、Google News）生成，仅供研究与学习参考，不构成投资建议。</footer>
 </div>
 </body>
 </html>"""

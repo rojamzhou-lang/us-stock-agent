@@ -2,7 +2,29 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+from us_stock_agent.calendar_us import US_EASTERN
 from us_stock_agent.models import DailyReport, StockAnalysisResult
+
+BEIJING_TZ = ZoneInfo("Asia/Shanghai")
+
+
+def format_dual_timezone(generated_at_utc: str) -> str:
+    """Format '%Y-%m-%d %H:%M UTC' into Beijing Time + US Eastern Time."""
+    try:
+        dt_utc = datetime.strptime(generated_at_utc.strip(), "%Y-%m-%d %H:%M UTC").replace(
+            tzinfo=timezone.utc
+        )
+        dt_bj = dt_utc.astimezone(BEIJING_TZ)
+        dt_et = dt_utc.astimezone(US_EASTERN)
+        return (
+            f"{dt_bj.strftime('%Y-%m-%d %H:%M')} 北京时间 / "
+            f"{dt_et.strftime('%Y-%m-%d %H:%M')} 美东时间 ({dt_et.tzname()})"
+        )
+    except ValueError:
+        return generated_at_utc
 
 ACTION_EMOJI = {
     "强烈买入": "🟢",
@@ -64,7 +86,7 @@ def render_full_markdown(report: DailyReport) -> str:
     lines: list[str] = [
         f"# 📈 美股每日 AI 投研决策报告 ({report.run_date})",
         "",
-        f"- **生成时间 (UTC)**: {report.generated_at_utc}",
+        f"- **美股收盘交易日**: `{report.run_date}` | **生成时间**: {format_dual_timezone(report.generated_at_utc)}",
         f"- **分析模式**: `{report.mode}` | **推理引擎**: `{report.model_used}`",
         f"- **信号统计**: 共 `{len(report.stocks)}` 只标的 · 🟢 买入/强烈买入: `{buys}` · 🟡 观望: `{holds}` · 🔴 减仓/卖出: `{sells}`",
         "",

@@ -1,8 +1,12 @@
 """Tests for NYSE/NASDAQ trading calendar and holiday rules."""
 
-from datetime import date
+from datetime import date, datetime, timezone
 
-from us_stock_agent.calendar_us import get_nyse_holidays, is_nyse_trading_day
+from us_stock_agent.calendar_us import (
+    get_latest_completed_us_trading_date,
+    get_nyse_holidays,
+    is_nyse_trading_day,
+)
 
 
 def test_nyse_holidays_2026():
@@ -39,3 +43,17 @@ def test_weekend_and_normal_weekday():
     is_open_tg, reason_tg = is_nyse_trading_day(date(2026, 11, 26))
     assert is_open_tg is False
     assert "Thanksgiving" in reason_tg
+
+
+def test_latest_completed_us_trading_date():
+    # 2026-12-01 10:24 UTC = 05:24 EST (before market open) -> previous trading day Nov 30
+    before_open = datetime(2026, 12, 1, 10, 24, tzinfo=timezone.utc)
+    assert get_latest_completed_us_trading_date(before_open) == date(2026, 11, 30)
+
+    # 2026-12-01 21:37 UTC = 16:37 EST (after 16:00 ET close) -> Dec 1
+    after_close = datetime(2026, 12, 1, 21, 37, tzinfo=timezone.utc)
+    assert get_latest_completed_us_trading_date(after_close) == date(2026, 12, 1)
+
+    # Weekend Saturday 2026-11-28 18:00 UTC -> Friday Nov 27
+    weekend = datetime(2026, 11, 28, 18, 0, tzinfo=timezone.utc)
+    assert get_latest_completed_us_trading_date(weekend) == date(2026, 11, 27)
