@@ -2,8 +2,8 @@ name: Daily US Stock Analysis
 
 on:
   schedule:
-    # 周一至周五 UTC 22:00（美东夏令时收盘后 18:00 / 冬令时 17:00；北京时间次日 06:00）
-    - cron: "0 22 * * 1-5"
+    # 周一至周五 UTC 21:37（非整点避免 GitHub Actions cron 排队延迟；美东冬令时 16:37 / 夏令时 17:37，均在 16:00 收盘后；北京时间次日 05:37）
+    - cron: "37 21 * * 1-5"
   workflow_dispatch:
     inputs:
       stocks:
