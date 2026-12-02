@@ -21,9 +21,9 @@ on:
         default: true
         type: boolean
       test_notify:
-        description: "无触发时也发送一条 Bark 测试通知（不写入触发状态）"
+        description: "立即推送当前 5 只股票最新股价快报（默认开启）"
         required: false
-        default: false
+        default: true
         type: boolean
 
 permissions:
@@ -52,7 +52,7 @@ jobs:
 
       - name: Check US stock prices (pre / regular / post)
         env:
-          BARK_URL: ${{ secrets.BARK_URL }}
+          BARK_URL: ${{ secrets.BARK_URL || vars.BARK_URL }}
           PRICE_ALERTS_JSON: ${{ vars.PRICE_ALERTS_JSON }}
         run: |
           FLAGS=""
