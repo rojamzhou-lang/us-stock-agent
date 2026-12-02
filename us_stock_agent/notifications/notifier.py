@@ -7,12 +7,17 @@ import os
 import smtplib
 from email.mime.text import MIMEText
 from pathlib import Path
+from urllib.parse import urlparse
 
 import requests
 
 from us_stock_agent.config import AppConfig
 from us_stock_agent.models import DailyReport
-from us_stock_agent.reporting.markdown_renderer import render_push_summary
+from us_stock_agent.reporting.markdown_renderer import (
+    ACTION_EMOJI,
+    _count_signals,
+    render_push_summary,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -51,6 +56,59 @@ def _send_telegram(token: str, chat_id: str, text: str) -> bool:
         {"chat_id": chat_id, "text": clipped, "disable_web_page_preview": True},
         "Telegram",
     )
+
+
+def normalize_bark_url(raw: str) -> str:
+    """Normalize a Bark key or copy-pasted Bark URL into '<scheme>://<host>/<key>'."""
+    cleaned = raw.strip()
+    if "://" not in cleaned:
+        key = cleaned.strip("/").split("/")[0]
+        return f"https://api.day.app/{key}"
+    parsed = urlparse(cleaned)
+    parts = [seg for seg in parsed.path.split("/") if seg]
+    key = parts[0] if parts else ""
+    if not key:
+        return cleaned.rstrip("/")
+    return f"{parsed.scheme}://{parsed.netloc}/{key}"
+
+
+def _resolve_report_web_url(config: AppConfig) -> str:
+    if config.report_web_url:
+        return config.report_web_url
+    repo = os.getenv("GITHUB_REPOSITORY", "").strip()
+    if "/" in repo:
+        owner, name = repo.split("/", 1)
+        if owner and name:
+            return f"https://{owner}.github.io/{name}/"
+    return ""
+
+
+def _render_bark_body(report: DailyReport) -> str:
+    buys, holds, sells = _count_signals(report.stocks)
+    lines = [
+        f"环境: {report.macro.market_regime} | VIX={report.macro.vix or 'N/A'}",
+        f"信号: 🟢买入{buys} · 🟡观望{holds} · 🔴减卖{sells}",
+    ]
+    for s in report.stocks:
+        d = s.dashboard
+        em = ACTION_EMOJI.get(d.action, "⚪")
+        lines.append(
+            f"{s.ticker} ${s.technical.close:.2f} ({s.technical.change_pct_1d:+.2f}%) {em}{d.action} {d.score}分"
+        )
+    return "\n".join(lines)[:900]
+
+
+def _send_bark(bark_url: str, report: DailyReport, web_url: str = "") -> bool:
+    endpoint = normalize_bark_url(bark_url)
+    payload: dict[str, object] = {
+        "title": f"📈 美股AI决策 ({report.run_date})",
+        "body": _render_bark_body(report),
+        "group": "USStockAgent",
+        "sound": "bell",
+    }
+    if web_url:
+        payload["url"] = web_url
+    return _post_json(endpoint, payload, "Bark")
 
 
 def _send_email(config: AppConfig, subject: str, body: str) -> bool:
@@ -142,6 +200,11 @@ def dispatch_notifications(config: AppConfig, report: DailyReport, full_md: str)
     if config.discord_webhook_url:
         if _post_json(config.discord_webhook_url, {"content": summary[:1900]}, "Discord"):
             delivered.append("discord")
+
+    if config.bark_url:
+        web_url = _resolve_report_web_url(config)
+        if _send_bark(config.bark_url, report, web_url=web_url):
+            delivered.append("bark")
 
     if _send_email(config, f"美股每日AI决策报告 ({report.run_date})", full_md):
         delivered.append("email")

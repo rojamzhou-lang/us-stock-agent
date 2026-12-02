@@ -64,6 +64,8 @@ class AppConfig:
     telegram_bot_token: str = ""
     telegram_chat_id: str = ""
     discord_webhook_url: str = ""
+    bark_url: str = ""
+    report_web_url: str = ""
     smtp_host: str = ""
     smtp_port: int = 465
     smtp_user: str = ""
@@ -132,6 +134,8 @@ class AppConfig:
             telegram_bot_token=os.getenv("TELEGRAM_BOT_TOKEN", "").strip(),
             telegram_chat_id=os.getenv("TELEGRAM_CHAT_ID", "").strip(),
             discord_webhook_url=os.getenv("DISCORD_WEBHOOK_URL", "").strip(),
+            bark_url=os.getenv("BARK_URL", "").strip(),
+            report_web_url=os.getenv("REPORT_WEB_URL", "").strip(),
             smtp_host=os.getenv("SMTP_HOST", "").strip(),
             smtp_port=smtp_port,
             smtp_user=os.getenv("SMTP_USER", "").strip(),

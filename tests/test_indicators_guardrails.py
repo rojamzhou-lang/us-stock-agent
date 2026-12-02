@@ -14,12 +14,14 @@ from us_stock_agent.data import fundamentals
 from us_stock_agent.data.market_data import compute_technical_snapshot
 from us_stock_agent.llm.client import GeminiLLMClient, clean_json_schema_for_gemini
 from us_stock_agent.models import (
+    DailyReport,
     DecisionDashboard,
     FundamentalSnapshot,
     MacroSnapshot,
     RiskVerdict,
     SniperLevels,
 )
+from us_stock_agent.notifications.notifier import _send_bark, normalize_bark_url
 
 
 def _make_synthetic_ohlcv(days: int = 260, surge_end: bool = False) -> pd.DataFrame:
@@ -169,3 +171,44 @@ def test_sec_cik_map_negative_caches_403(tmp_path: Path, monkeypatch):
     assert fundamentals._load_sec_cik_map(tmp_path, "Agent/1.0") == {}
     assert fundamentals._load_sec_cik_map(tmp_path, "Agent/1.0") == {}
     assert http_calls == 1
+
+
+def test_normalize_bark_url_and_send_bark(monkeypatch):
+    assert normalize_bark_url("AbCdEf123456") == "https://api.day.app/AbCdEf123456"
+    assert normalize_bark_url("https://api.day.app/AbCdEf123456/") == "https://api.day.app/AbCdEf123456"
+    assert (
+        normalize_bark_url("https://api.day.app/AbCdEf123456/这里改成你自己的推送内容")
+        == "https://api.day.app/AbCdEf123456"
+    )
+    assert (
+        normalize_bark_url("https://bark.example.com/MyKey/test")
+        == "https://bark.example.com/MyKey"
+    )
+
+    captured: dict = {}
+
+    def fake_post(url, json=None, timeout=15):
+        captured["url"] = url
+        captured["json"] = json
+        resp = MagicMock()
+        resp.raise_for_status.return_value = None
+        return resp
+
+    monkeypatch.setattr("us_stock_agent.notifications.notifier.requests.post", fake_post)
+    report = DailyReport(
+        run_date="2026-12-01",
+        generated_at_utc="2026-12-01 21:37 UTC",
+        mode="quick",
+        model_used="gemini:gemini-4-hydrogen",
+        macro=MacroSnapshot(as_of_date="2026-12-01", vix=18.5, market_regime="风险偏好上升 (Risk-On)"),
+    )
+    ok = _send_bark(
+        "https://api.day.app/MyKey123/这里改成你自己的推送内容",
+        report,
+        web_url="https://rojamzhou-lang.github.io/us-stock-agent/",
+    )
+    assert ok is True
+    assert captured["url"] == "https://api.day.app/MyKey123"
+    assert captured["json"]["group"] == "USStockAgent"
+    assert captured["json"]["url"] == "https://rojamzhou-lang.github.io/us-stock-agent/"
+    assert "2026-12-01" in captured["json"]["title"]
