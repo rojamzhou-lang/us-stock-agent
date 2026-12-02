@@ -1,6 +1,14 @@
 name: US Stock Price Monitor (15m)
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/price_monitor.yml"
+      - "price_alerts.json"
+      - "monitor.py"
+      - "us_stock_agent/monitor.py"
   schedule:
     # 覆盖美东 04:00-20:00（盘前+盘中+盘后，兼顾冬令时 EST 与夏令时 EDT），避开整点防排队
     - cron: "2,17,32,47 8-23 * * 1-5"
@@ -48,11 +56,15 @@ jobs:
           PRICE_ALERTS_JSON: ${{ vars.PRICE_ALERTS_JSON }}
         run: |
           FLAGS=""
-          if [ "${{ github.event.inputs.force }}" = "true" ]; then
-            FLAGS="$FLAGS --force"
-          fi
-          if [ "${{ github.event.inputs.test_notify }}" = "true" ]; then
-            FLAGS="$FLAGS --test-notify"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            FLAGS="--force --test-notify"
+          else
+            if [ "${{ github.event.inputs.force }}" = "true" ]; then
+              FLAGS="$FLAGS --force"
+            fi
+            if [ "${{ github.event.inputs.test_notify }}" = "true" ]; then
+              FLAGS="$FLAGS --test-notify"
+            fi
           fi
           python monitor.py $FLAGS
 
