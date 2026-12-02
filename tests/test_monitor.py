@@ -11,9 +11,12 @@ from us_stock_agent.monitor import (
     AlertRule,
     LiveQuote,
     _parse_cnbc_quote,
+    _parse_hhmm,
     _parse_yahoo_chart_quote,
     evaluate_alerts,
     format_alert_bark,
+    format_price_digest,
+    is_in_digest_window,
     load_alert_config,
 )
 from us_stock_agent.notifications.bark import normalize_bark_url as normalize_from_bark
@@ -50,6 +53,9 @@ def test_load_project_price_alerts_json():
     cfg = load_alert_config(rules_path)
     assert cfg.cooldown_minutes == 240
     assert cfg.min_repeat_minutes == 30
+    assert cfg.digest_enabled is True
+    assert cfg.digest_start_minutes == 720
+    assert cfg.digest_end_minutes == 1440
     by_ticker = {r.ticker: r for r in cfg.alerts}
     assert set(by_ticker.keys()) == {"NVDA", "CRM", "META", "AVGO", "CPNG"}
     assert by_ticker["NVDA"].condition == "above" and by_ticker["NVDA"].target == 190.0
@@ -359,3 +365,47 @@ def test_parse_cnbc_quote_pre_regular_post():
     assert q_empty_ext.price == 18.15
     assert q_empty_ext.session == "pre"
     assert q_empty_ext.change_pct == 0.83
+
+
+def test_digest_window_and_format():
+    cfg = AlertConfig(
+        alerts=[AlertRule("NVDA", "Nvidia", "above", 190.0)],
+        digest_enabled=True,
+        digest_start_minutes=720,
+        digest_end_minutes=1440,
+    )
+
+    assert is_in_digest_window(cfg, datetime(2026, 12, 2, 14, 30, tzinfo=timezone.utc)) is True
+    assert is_in_digest_window(cfg, datetime(2026, 12, 2, 15, 47, tzinfo=timezone.utc)) is True
+    assert is_in_digest_window(cfg, datetime(2026, 12, 2, 16, 2, tzinfo=timezone.utc)) is False
+    assert is_in_digest_window(cfg, datetime(2026, 12, 3, 1, 0, tzinfo=timezone.utc)) is False
+    assert is_in_digest_window(cfg, datetime(2026, 11, 26, 14, 30, tzinfo=timezone.utc)) is False
+    assert is_in_digest_window(cfg, datetime(2026, 11, 28, 14, 30, tzinfo=timezone.utc)) is False
+
+    cfg_off = AlertConfig(
+        alerts=[AlertRule("NVDA", "Nvidia", "above", 190.0)],
+        digest_enabled=False,
+        digest_start_minutes=720,
+        digest_end_minutes=1440,
+    )
+    assert is_in_digest_window(cfg_off, datetime(2026, 12, 2, 14, 30, tzinfo=timezone.utc)) is False
+
+    cfg_late = AlertConfig(
+        alerts=[AlertRule("NVDA", "Nvidia", "above", 190.0)],
+        digest_enabled=True,
+        digest_start_minutes=21 * 60 + 30,
+        digest_end_minutes=1440,
+    )
+    assert is_in_digest_window(cfg_late, datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)) is False
+    assert is_in_digest_window(cfg_late, datetime(2026, 12, 2, 14, 30, tzinfo=timezone.utc)) is True
+
+    assert _parse_hhmm("24:00", 0) == 1440
+    assert _parse_hhmm("21:30", 0) == 1290
+    assert _parse_hhmm("bad", 7) == 7
+
+    now_utc = datetime(2026, 12, 2, 14, 30, tzinfo=timezone.utc)
+    evals, _, _ = evaluate_alerts(cfg, {"NVDA": _quote("NVDA", 154.2, "regular")}, {}, now_utc)
+    title, body, url = format_price_digest(evals, "盘中 (Regular)", now_utc)
+    assert "美股15分钟快报" in title
+    assert "NVDA" in body and "$154.20" in body
+    assert url.startswith("https://")

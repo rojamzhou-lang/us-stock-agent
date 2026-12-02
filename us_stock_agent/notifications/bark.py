@@ -42,8 +42,9 @@ def send_bark_message(
         "title": title,
         "body": body[:1200],
         "group": group,
-        "sound": sound,
     }
+    if sound:
+        payload["sound"] = sound
     if url:
         payload["url"] = url
     if level:

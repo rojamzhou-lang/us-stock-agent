@@ -97,6 +97,28 @@ class AlertConfig:
     alerts: list[AlertRule]
     cooldown_minutes: int = 240
     min_repeat_minutes: int = 30
+    digest_enabled: bool = False
+    digest_start_minutes: int = 720
+    digest_end_minutes: int = 1440
+
+
+def _parse_hhmm(raw: Any, default: int) -> int:
+    """Parse 'HH:MM' (accepting '24:00' as 1440) into minutes since midnight."""
+    if not isinstance(raw, str):
+        return default
+    parts = raw.strip().split(":")
+    if len(parts) != 2:
+        return default
+    try:
+        hour = int(parts[0])
+        minute = int(parts[1])
+    except ValueError:
+        return default
+    if hour == 24 and minute == 0:
+        return 1440
+    if not (0 <= hour <= 23 and 0 <= minute <= 59):
+        return default
+    return max(0, min(1440, hour * 60 + minute))
 
 
 @dataclass
@@ -145,10 +167,16 @@ def load_alert_config(rules_path: Path, env_override: str | None = None) -> Aler
             )
         )
 
+    digest_raw = data.get("digest")
+    digest_cfg = digest_raw if isinstance(digest_raw, dict) else {}
+
     return AlertConfig(
         alerts=rules,
         cooldown_minutes=max(0, int(data.get("cooldown_minutes", 240))),
         min_repeat_minutes=max(0, int(data.get("min_repeat_minutes", 30))),
+        digest_enabled=bool(digest_cfg.get("enabled", False)),
+        digest_start_minutes=_parse_hhmm(digest_cfg.get("start_beijing", "12:00"), 720),
+        digest_end_minutes=_parse_hhmm(digest_cfg.get("end_beijing", "24:00"), 1440),
     )
 
 
@@ -630,6 +658,47 @@ def format_alert_bark(
     return "", "", ""
 
 
+def is_in_digest_window(config: AlertConfig, now_utc: datetime) -> bool:
+    """Return True if 15-minute digest should be sent (trading day active session + Beijing window)."""
+    if not config.digest_enabled:
+        return False
+    if not get_us_market_session(now_utc)[2]:
+        return False
+    ref_utc = now_utc.astimezone(timezone.utc) if now_utc.tzinfo else now_utc.replace(tzinfo=timezone.utc)
+    bj = ref_utc.astimezone(BEIJING_TZ)
+    minutes = bj.hour * 60 + bj.minute
+    return config.digest_start_minutes <= minutes < config.digest_end_minutes
+
+
+def format_price_digest(
+    evals: list[AlertEvaluation],
+    session_label: str,
+    now_utc: datetime,
+) -> tuple[str, str, str]:
+    """Build (title, body, click_url) for 15-minute all-stock price digest push."""
+    ref_utc = now_utc.astimezone(timezone.utc) if now_utc.tzinfo else now_utc.replace(tzinfo=timezone.utc)
+    bj_dt = ref_utc.astimezone(BEIJING_TZ)
+    et_dt = ref_utc.astimezone(US_EASTERN)
+    short_session = session_label.split(" ")[0]
+    title = f"📊 美股15分钟快报 {bj_dt.strftime('%H:%M')} ({short_session})"
+
+    lines = [f"北京 {bj_dt.strftime('%m-%d %H:%M')} / 美东 {et_dt.strftime('%m-%d %H:%M %Z')}"]
+    for ev in evals:
+        if ev.quote is None:
+            lines.append(f"{ev.rule.ticker}: 获取失败")
+            continue
+        q = ev.quote
+        chg = f"{q.change_pct:+.2f}%" if q.change_pct is not None else "N/A"
+        gap = (q.price - ev.rule.target) / ev.rule.target * 100.0
+        suffix = " ✅已达标" if ev.matched else ""
+        lines.append(
+            f"{ev.rule.ticker} {_format_price(q.price)} ({chg}) | "
+            f"目标{ev.rule.condition_symbol}{ev.rule.target:g} 差{gap:+.1f}%{suffix}"
+        )
+
+    return title, "\n".join(lines)[:1100], "https://rojamzhou-lang.github.io/us-stock-agent/"
+
+
 def render_step_summary(
     evals: list[AlertEvaluation],
     session_label: str,
@@ -770,7 +839,26 @@ def main(argv: list[str] | None = None) -> int:
                 if not ok:
                     logger.warning("Bark 推送失败，保留原状态以便下次 15 分钟巡检自动重试。")
                     notify_failed = True
-    elif args.test_notify:
+
+    digest_due = is_in_digest_window(config, now_utc)
+    logger.info("15分钟快报窗口状态: %s", "激活（将发送快报）" if digest_due else "未激活（不发送快报）")
+    if digest_due:
+        if args.dry_run:
+            logger.info("[dry-run] 跳过15分钟快报推送。")
+        else:
+            d_title, d_body, d_url = format_price_digest(evaluations, session_label, now_utc)
+            if bark_url:
+                send_bark_message(
+                    bark_url,
+                    title=d_title,
+                    body=d_body,
+                    group="USStockDigest",
+                    sound="",
+                    url=d_url,
+                )
+            else:
+                logger.warning("处于15分钟快报窗口，但未配置 BARK_URL。")
+    elif args.test_notify and not triggered:
         if args.dry_run:
             logger.info("[dry-run] 跳过 --test-notify Bark 测试推送。")
         else:

@@ -1,6 +1,12 @@
 {
   "cooldown_minutes": 240,
   "min_repeat_minutes": 30,
+  "digest": {
+    "enabled": true,
+    "start_beijing": "12:00",
+    "end_beijing": "24:00",
+    "note": "交易日北京时间 start~end 之间，每次15分钟巡检推送一次全部股票最新价（仍需处于美股盘前/盘中/盘后时段）"
+  },
   "alerts": [
     {
       "ticker": "NVDA",
