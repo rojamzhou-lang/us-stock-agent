@@ -137,3 +137,26 @@ def get_latest_completed_us_trading_date(now: datetime | None = None) -> date:
     while not is_nyse_trading_day(d)[0]:
         d -= timedelta(days=1)
     return d
+
+
+def get_us_market_session(now: datetime | None = None) -> tuple[str, str, bool]:
+    """Return (session_code, label_zh, is_active_extended_hours) for US equities in ET."""
+    if now is None:
+        now_et = datetime.now(US_EASTERN)
+    elif now.tzinfo is None:
+        now_et = now.replace(tzinfo=US_EASTERN)
+    else:
+        now_et = now.astimezone(US_EASTERN)
+
+    is_trading, reason = is_nyse_trading_day(now_et.date())
+    if not is_trading:
+        return "closed", f"休市 ({reason})", False
+
+    minutes = now_et.hour * 60 + now_et.minute
+    if 240 <= minutes < 570:  # 04:00 - 09:30 ET
+        return "pre", "盘前 (Pre-Market)", True
+    if 570 <= minutes < 960:  # 09:30 - 16:00 ET
+        return "regular", "盘中 (Regular)", True
+    if 960 <= minutes < 1200:  # 16:00 - 20:00 ET
+        return "post", "盘后 (After-Hours)", True
+    return "closed", "非交易时段 (美东04:00-20:00外)", False

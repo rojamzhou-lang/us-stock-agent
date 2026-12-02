@@ -1,0 +1,70 @@
+name: US Stock Price Monitor (15m)
+
+on:
+  schedule:
+    # 覆盖美东 04:00-20:00（盘前+盘中+盘后，兼顾冬令时 EST 与夏令时 EDT），避开整点防排队
+    - cron: "2,17,32,47 8-23 * * 1-5"
+    - cron: "2,17,32,47 0 * * 2-6"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "强制检查（忽略美东交易时段与休市日限制）"
+        required: false
+        default: true
+        type: boolean
+      test_notify:
+        description: "无触发时也发送一条 Bark 测试通知（不写入触发状态）"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "price-monitor"
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lightweight dependencies
+        run: pip install --quiet requests python-dotenv tzdata
+
+      - name: Check US stock prices (pre / regular / post)
+        env:
+          BARK_URL: ${{ secrets.BARK_URL }}
+          PRICE_ALERTS_JSON: ${{ vars.PRICE_ALERTS_JSON }}
+        run: |
+          FLAGS=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            FLAGS="$FLAGS --force"
+          fi
+          if [ "${{ github.event.inputs.test_notify }}" = "true" ]; then
+            FLAGS="$FLAGS --test-notify"
+          fi
+          python monitor.py $FLAGS
+
+      - name: Commit updated alert state (only when changed)
+        run: |
+          if [ -n "$(git status --porcelain data/price_alert_state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/price_alert_state.json
+            git commit -m "chore: update price alert state"
+            git pull --rebase --autostash
+            git push
+          else
+            echo "No alert state changes."
+          fi

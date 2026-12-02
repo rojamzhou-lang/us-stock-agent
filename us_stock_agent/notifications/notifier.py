@@ -7,12 +7,12 @@ import os
 import smtplib
 from email.mime.text import MIMEText
 from pathlib import Path
-from urllib.parse import urlparse
 
 import requests
 
 from us_stock_agent.config import AppConfig
 from us_stock_agent.models import DailyReport
+from us_stock_agent.notifications.bark import normalize_bark_url, send_bark_message
 from us_stock_agent.reporting.markdown_renderer import (
     ACTION_EMOJI,
     _count_signals,
@@ -58,20 +58,6 @@ def _send_telegram(token: str, chat_id: str, text: str) -> bool:
     )
 
 
-def normalize_bark_url(raw: str) -> str:
-    """Normalize a Bark key or copy-pasted Bark URL into '<scheme>://<host>/<key>'."""
-    cleaned = raw.strip()
-    if "://" not in cleaned:
-        key = cleaned.strip("/").split("/")[0]
-        return f"https://api.day.app/{key}"
-    parsed = urlparse(cleaned)
-    parts = [seg for seg in parsed.path.split("/") if seg]
-    key = parts[0] if parts else ""
-    if not key:
-        return cleaned.rstrip("/")
-    return f"{parsed.scheme}://{parsed.netloc}/{key}"
-
-
 def _resolve_report_web_url(config: AppConfig) -> str:
     if config.report_web_url:
         return config.report_web_url
@@ -99,16 +85,14 @@ def _render_bark_body(report: DailyReport) -> str:
 
 
 def _send_bark(bark_url: str, report: DailyReport, web_url: str = "") -> bool:
-    endpoint = normalize_bark_url(bark_url)
-    payload: dict[str, object] = {
-        "title": f"📈 美股AI决策 ({report.run_date})",
-        "body": _render_bark_body(report),
-        "group": "USStockAgent",
-        "sound": "bell",
-    }
-    if web_url:
-        payload["url"] = web_url
-    return _post_json(endpoint, payload, "Bark")
+    return send_bark_message(
+        bark_url,
+        title=f"📈 美股AI决策 ({report.run_date})",
+        body=_render_bark_body(report),
+        group="USStockAgent",
+        sound="bell",
+        url=web_url,
+    )
 
 
 def _send_email(config: AppConfig, subject: str, body: str) -> bool:

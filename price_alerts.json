@@ -1,0 +1,46 @@
+{
+  "cooldown_minutes": 240,
+  "min_repeat_minutes": 30,
+  "alerts": [
+    {
+      "ticker": "NVDA",
+      "name": "Nvidia",
+      "condition": "above",
+      "target": 190.0,
+      "enabled": true,
+      "note": "NVDA 突破 190 美元"
+    },
+    {
+      "ticker": "CRM",
+      "name": "Salesforce",
+      "condition": "above",
+      "target": 250.0,
+      "enabled": true,
+      "note": "CRM 突破 250 美元"
+    },
+    {
+      "ticker": "META",
+      "name": "Meta",
+      "condition": "above",
+      "target": 770.0,
+      "enabled": true,
+      "note": "META 突破 770 美元"
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom",
+      "condition": "above",
+      "target": 500.0,
+      "enabled": true,
+      "note": "AVGO 突破 500 美元"
+    },
+    {
+      "ticker": "CPNG",
+      "name": "Coupang",
+      "condition": "above",
+      "target": 18.0,
+      "enabled": true,
+      "note": "CPNG 突破 18 美元"
+    }
+  ]
+}
