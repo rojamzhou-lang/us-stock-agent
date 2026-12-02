@@ -733,6 +733,12 @@ def render_step_summary(
     return "\n".join(lines) + "\n"
 
 
+def _gh_annotation(level: str, title: str, msg: str) -> None:
+    """Emit public GitHub Actions notice/error annotation without leaking secrets."""
+    if os.getenv("GITHUB_ACTIONS", "").lower() == "true":
+        print(f"::{level} title={title}::{msg}", flush=True)
+
+
 def write_step_summary(md: str) -> None:
     """Append markdown summary to $GITHUB_STEP_SUMMARY if set."""
     summary_path = os.getenv("GITHUB_STEP_SUMMARY", "").strip()
@@ -825,6 +831,7 @@ def main(argv: list[str] | None = None) -> int:
             title, body, click_url = format_alert_bark(triggered, session_label, now_utc)
             if not bark_url:
                 logger.warning("触发盯盘告警但未配置 BARK_URL，无法发送推送。")
+                _gh_annotation("error", "Bark Alert Push", "BARK_URL is empty in workflow env")
                 notify_failed = True
             else:
                 ok = send_bark_message(
@@ -836,8 +843,15 @@ def main(argv: list[str] | None = None) -> int:
                     url=click_url,
                     level="timeSensitive",
                 )
-                if not ok:
+                if ok:
+                    _gh_annotation(
+                        "notice",
+                        "Bark Alert Push",
+                        f"Delivered threshold alert for {len(triggered)} stock(s) (HTTP 200)",
+                    )
+                else:
                     logger.warning("Bark 推送失败，保留原状态以便下次 15 分钟巡检自动重试。")
+                    _gh_annotation("error", "Bark Alert Push", "Bark HTTP request failed")
                     notify_failed = True
 
     digest_due = is_in_digest_window(config, now_utc)
@@ -848,42 +862,55 @@ def main(argv: list[str] | None = None) -> int:
         else:
             d_title, d_body, d_url = format_price_digest(evaluations, session_label, now_utc)
             if bark_url:
-                send_bark_message(
+                ok = send_bark_message(
                     bark_url,
                     title=d_title,
                     body=d_body,
                     group="USStockDigest",
-                    sound="",
+                    sound="bell",
                     url=d_url,
                 )
+                if ok:
+                    _gh_annotation("notice", "Bark Digest Push", "Delivered 15m price digest to Bark (HTTP 200)")
+                else:
+                    logger.warning("15分钟快报 Bark 推送失败。")
+                    _gh_annotation("error", "Bark Digest Push", "Bark HTTP request failed")
+                    notify_failed = True
             else:
                 logger.warning("处于15分钟快报窗口，但未配置 BARK_URL。")
+                _gh_annotation("error", "Bark Digest Push", "BARK_URL is empty in workflow env")
+                notify_failed = True
     elif args.test_notify and not triggered:
         if args.dry_run:
             logger.info("[dry-run] 跳过 --test-notify Bark 测试推送。")
         else:
-            title, body, click_url = format_alert_bark(
-                [],
-                session_label,
-                now_utc,
-                test_mode=True,
-                all_evals=evaluations,
-            )
+            d_title, d_body, d_url = format_price_digest(evaluations, session_label, now_utc)
             if bark_url:
-                send_bark_message(
+                ok = send_bark_message(
                     bark_url,
-                    title=title,
-                    body=body,
-                    group="USStockAlert",
+                    title=d_title,
+                    body=d_body,
+                    group="USStockDigest",
                     sound="bell",
-                    url=click_url,
+                    url=d_url,
                 )
+                if ok:
+                    _gh_annotation("notice", "Bark Manual Push", "Delivered live price snapshot to Bark (HTTP 200)")
+                else:
+                    logger.warning("手动快报 Bark 推送失败。")
+                    _gh_annotation("error", "Bark Manual Push", "Bark HTTP request failed")
+                    notify_failed = True
             else:
                 logger.warning("--test-notify 已开启，但未配置 BARK_URL。")
+                _gh_annotation("error", "Bark Manual Push", "BARK_URL is empty in workflow env")
+                notify_failed = True
 
     if not args.dry_run and state_changed and not notify_failed:
         save_state(state_path, new_state)
         logger.info("已更新盯盘状态至 %s", state_path)
+
+    if notify_failed and not args.dry_run:
+        return 1
 
     return 0
 
