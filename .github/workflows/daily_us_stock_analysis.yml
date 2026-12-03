@@ -1,6 +1,11 @@
 name: Daily US Stock Analysis
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".trigger_daily"
   schedule:
     # 周一至周五 UTC 21:37（非整点避免 GitHub Actions cron 排队延迟；美东冬令时 16:37 / 夏令时 17:37，均在 16:00 收盘后；北京时间次日 05:37）
     - cron: "37 21 * * 1-5"
@@ -76,7 +81,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          BARK_URL: ${{ secrets.BARK_URL }}
+          BARK_URL: ${{ secrets.BARK_URL || vars.BARK_URL }}
           REPORT_WEB_URL: ${{ vars.REPORT_WEB_URL }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
