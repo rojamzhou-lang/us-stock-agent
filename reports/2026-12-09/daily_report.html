@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美股每日 AI 投研决策报告 - 2026-12-09</title>
+<style>
+  :root { --bg:#0b1020; --card:#121933; --border:#253159; --text:#e8eefc; --muted:#95a3c6; --pos:#22c55e; --neg:#ef4444; --warn:#f59e0b; --accent:#60a5fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  .container { max-width:1180px; margin:0 auto; padding:24px 16px 48px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:20px; }
+  h1 { margin:0; font-size:1.65rem; }
+  .muted { color:var(--muted); font-size:0.88rem; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:20px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+  .kpi .lbl { font-size:0.82rem; color:var(--muted); display:block; }
+  .kpi .val { font-size:1.35rem; font-weight:700; margin-top:4px; display:block; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px; }
+  table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+  th, td { padding:10px 8px; border-bottom:1px solid var(--border); text-align:left; vertical-align:middle; }
+  th { color:var(--muted); font-weight:600; font-size:0.8rem; text-transform:uppercase; }
+  .table-wrap { overflow-x:auto; }
+  .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.8rem; font-weight:600; }
+  .badge-buy { background:rgba(34,197,94,.18); color:#4ade80; border:1px solid rgba(34,197,94,.4); }
+  .badge-hold { background:rgba(245,158,11,.18); color:#fbbf24; border:1px solid rgba(245,158,11,.4); }
+  .badge-sell { background:rgba(239,68,68,.18); color:#f87171; border:1px solid rgba(239,68,68,.4); }
+  .pos { color:var(--pos); } .neg { color:var(--neg); }
+  .card-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .card-head h3 { margin:0; font-size:1.2rem; }
+  .score-wrap { display:flex; align-items:center; gap:12px; }
+  .score-num { font-size:1.45rem; font-weight:800; }
+  .score-num span { font-size:0.85rem; color:var(--muted); font-weight:500; }
+  .conclusion { font-size:1rem; margin:12px 0; padding:10px 12px; background:rgba(96,165,250,.08); border-left:3px solid var(--accent); border-radius:6px; }
+  .alert-banner { background:rgba(245,158,11,.14); border:1px solid rgba(245,158,11,.4); color:#fcd34d; padding:8px 12px; border-radius:8px; margin-bottom:10px; font-size:0.9rem; }
+  .memory-pill { font-size:0.85rem; color:#cbd5e1; margin-bottom:10px; }
+  .sniper-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; background:rgba(255,255,255,.02); padding:12px; border-radius:10px; margin:10px 0; }
+  .sniper-grid .lbl { display:block; font-size:0.78rem; color:var(--muted); }
+  .advice-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin:12px 0; }
+  .advice-box { background:rgba(255,255,255,.03); padding:10px 12px; border-radius:8px; border:1px solid var(--border); }
+  .advice-box p { margin:4px 0 0; font-size:0.9rem; }
+  details { margin-top:10px; border-top:1px solid var(--border); padding-top:10px; }
+  summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:0.92rem; }
+  .debate-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin:8px 0; }
+  .bull-box { background:rgba(34,197,94,.07); border:1px solid rgba(34,197,94,.28); border-radius:8px; padding:10px 12px; }
+  .bear-box { background:rgba(239,68,68,.07); border:1px solid rgba(239,68,68,.28); border-radius:8px; padding:10px 12px; }
+  .sub-box { margin-top:10px; padding:10px 12px; background:rgba(255,255,255,.02); border-radius:8px; }
+  .sub-box h5 { margin:0 0 6px; font-size:0.95rem; }
+  .sec-row { display:flex; align-items:center; gap:10px; margin:5px 0; font-size:0.86rem; }
+  .sec-name { width:210px; flex-shrink:0; }
+  .sec-track { flex:1; height:8px; background:#1b2547; border-radius:999px; overflow:hidden; }
+  .sec-fill { height:100%; border-radius:999px; }
+  .bar-pos { background:var(--pos); } .bar-neg { background:var(--neg); }
+  .sec-val { width:64px; text-align:right; font-variant-numeric:tabular-nums; }
+  a { color:var(--accent); }
+  footer { text-align:center; color:var(--muted); font-size:0.82rem; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>📈 美股每日 AI 投研决策报告</h1>
+      <div class="muted">美股收盘交易日: 2026-12-09 · 生成时间: 2026-12-10 17:59 北京时间 / 2026-12-10 04:59 美东时间 (EST) · 模式: quick · 引擎: gemini:gemini-4-hydrogen</div>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><span class="lbl">覆盖标的</span><span class="val">9 只</span></div>
+    <div class="kpi"><span class="lbl">买入 / 观望 / 减卖</span><span class="val"><span class="pos">3</span> / 6 / <span class="neg">0</span></span></div>
+    <div class="kpi"><span class="lbl">市场环境</span><span class="val">震荡整理</span></div>
+    <div class="kpi"><span class="lbl">VIX / 10Y美债</span><span class="val">21.46 / 4.94%</span></div>
+  </div>
+
+  <section class="card">
+    <h2>🎯 AI 决策仪表盘总览</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>标的</th><th>现价</th><th>建议</th><th>评分</th><th>趋势</th><th>理想买点</th><th>止损</th><th>目标</th><th>盈亏比</th><th>风险/仓位</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td><strong>NVDA</strong><br><span class="muted">NVIDIA Corporation</span></td>
+              <td>$132.82<br><span class="pos">+2.28%</span></td>
+              <td><span class="badge badge-hold">观望</span></td>
+              <td><strong>52</strong>/100</td>
+              <td>空头下行/震荡整理</td>
+              <td>$124.50 - $127.00</td>
+              <td>$118.00</td>
+              <td>$160.00</td>
+              <td>4.42:1</td>
+              <td>中高 (3%)</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AAPL</strong><br><span class="muted">Apple Inc.</span></td>
+              <td>$352.27<br><span class="neg">-0.50%</span></td>
+              <td><span class="badge badge-hold">观望</span></td>
+              <td><strong>62</strong>/100</td>
+              <td>震荡筑底 / 均线交织</td>
+              <td>$340.50 - $345.00</td>
+              <td>$328.00</td>
+              <td>$365.00</td>
+              <td>1.51:1</td>
+              <td>中 (5%)</td>
+            </tr>
+            
+            <tr>
+              <td><strong>MSFT</strong><br><span class="muted">Microsoft Corporation</span></td>
+              <td>$457.89<br><span class="neg">-3.98%</span></td>
+              <td><span class="badge badge-hold">观望</span></td>
+              <td><strong>59</strong>/100</td>
+              <td>下行趋势</td>
+              <td>$443.90 - $455.60</td>
+              <td>$418.20</td>
+              <td>$534.76</td>
+              <td>2.69:1</td>
+              <td>中 (8%)</td>
+            </tr>
+            
+            <tr>
+              <td><strong>GOOGL</strong><br><span class="muted">Alphabet Inc.</span></td>
+              <td>$282.54<br><span class="neg">-0.71%</span></td>
+              <td><span class="badge badge-buy">买入</span></td>
+              <td><strong>63</strong>/100</td>
+              <td>震荡调整</td>
+              <td>$271.67 - $281.13</td>
+              <td>$253.94</td>
+              <td>$312.09</td>
+              <td>1.59:1</td>
+              <td>中高 (12%)</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AMZN</strong><br><span class="muted">Amazon.com, Inc.</span></td>
+              <td>$257.55<br><span class="neg">-0.72%</span></td>
+              <td><span class="badge badge-buy">买入</span></td>
+              <td><strong>75</strong>/100</td>
+              <td>震荡整理</td>
+              <td>$248.00 - $255.00</td>
+              <td>$232.00</td>
+              <td>$320.00</td>
+              <td>3.51:1</td>
+              <td>中 (20%)</td>
+            </tr>
+            
+            <tr>
+              <td><strong>META</strong><br><span class="muted">Meta Platforms, Inc.</span></td>
+              <td>$651.17<br><span class="neg">-1.43%</span></td>
+              <td><span class="badge badge-buy">强烈买入</span></td>
+              <td><strong>79</strong>/100</td>
+              <td>震荡偏多</td>
+              <td>$619.65 - $641.58</td>
+              <td>$550.30</td>
+              <td>$719.69</td>
+              <td>1.11:1</td>
+              <td>中高 (15%)</td>
+            </tr>
+            
+            <tr>
+              <td><strong>TSLA</strong><br><span class="muted">Tesla, Inc.</span></td>
+              <td>$349.02<br><span class="neg">-4.30%</span></td>
+              <td><span class="badge badge-hold">观望</span></td>
+              <td><strong>38</strong>/100</td>
+              <td>震荡调整，短期空头主导</td>
+              <td>$342.50 - $348.00</td>
+              <td>$332.00</td>
+              <td>$395.00</td>
+              <td>3.75:1</td>
+              <td>中高 (5%)</td>
+            </tr>
+            
+            <tr>
+              <td><strong>CRM</strong><br><span class="muted">Salesforce, Inc.</span></td>
+              <td>$174.77<br><span class="neg">-4.70%</span></td>
+              <td><span class="badge badge-hold">观望</span></td>
+              <td><strong>55</strong>/100</td>
+              <td>下行趋势</td>
+              <td>$167.04 - $173.90</td>
+              <td>$153.31</td>
+              <td>$220.00</td>
+              <td>2.89:1</td>
+              <td>中高 (8%)</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AVGO</strong><br><span class="muted">Broadcom Inc.</span></td>
+              <td>$316.37<br><span class="pos">+1.39%</span></td>
+              <td><span class="badge badge-hold">观望</span></td>
+              <td><strong>60</strong>/100</td>
+              <td>下行趋势</td>
+              <td>$299.60 - $314.79</td>
+              <td>$271.12</td>
+              <td>$369.82</td>
+              <td>1.74:1</td>
+              <td>高 (8%)</td>
+            </tr>
+            </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🌍 美股宏观与 SPDR 板块轮动</h2>
+    <p>美股三大指数窄幅震荡，标普500微涨0.01%，纳指微涨0.16%，道指微跌0.01%，罗素2000走强收涨0.68%，市场呈现防御与周期交织特征。VIX维持在21.46的高位震荡，显示市场情绪仍具戒备心理。10年期美债收益率持稳于4.94%高位，压制长期估值。板块方面，原材料（+1.27%）与工业（+1.09%）领涨，而医疗（-0.70%）与必选消费（-0.64%）跌幅居前 [S1]。</p>
+    <p class="muted">FRED 免费宏观序列：联邦基金利率 N/A% · CPI同比 N/A% · 失业率 N/A% · 10Y-2Y利差 N/A%</p>
+    <div class="sec-row"><span class="sec-name">XLB 原材料 (Materials)</span><div class="sec-track"><div class="sec-fill bar-pos" style="width:39%"></div></div><span class="sec-val">+1.27%</span></div><div class="sec-row"><span class="sec-name">XLI 工业 (Industrials)</span><div class="sec-track"><div class="sec-fill bar-pos" style="width:35%"></div></div><span class="sec-val">+1.09%</span></div><div class="sec-row"><span class="sec-name">XLK 科技 (Tech)</span><div class="sec-track"><div class="sec-fill bar-pos" style="width:28%"></div></div><span class="sec-val">+0.83%</span></div><div class="sec-row"><span class="sec-name">XLRE 房地产 (Real Estate)</span><div class="sec-track"><div class="sec-fill bar-pos" style="width:15%"></div></div><span class="sec-val">+0.29%</span></div><div class="sec-row"><span class="sec-name">XLE 能源 (Energy)</span><div class="sec-track"><div class="sec-fill bar-pos" style="width:14%"></div></div><span class="sec-val">+0.26%</span></div><div class="sec-row"><span class="sec-name">XLU 公用事业 (Utilities)</span><div class="sec-track"><div class="sec-fill bar-pos" style="width:8%"></div></div><span class="sec-val">+0.00%</span></div><div class="sec-row"><span class="sec-name">XLF 金融 (Financials)</span><div class="sec-track"><div class="sec-fill bar-neg" style="width:15%"></div></div><span class="sec-val">-0.30%</span></div><div class="sec-row"><span class="sec-name">XLC 通信服务 (Comm. Services)</span><div class="sec-track"><div class="sec-fill bar-neg" style="width:17%"></div></div><span class="sec-val">-0.38%</span></div><div class="sec-row"><span class="sec-name">XLY 可选消费 (Cons. Disc.)</span><div class="sec-track"><div class="sec-fill bar-neg" style="width:18%"></div></div><span class="sec-val">-0.41%</span></div><div class="sec-row"><span class="sec-name">XLP 必选消费 (Cons. Staples)</span><div class="sec-track"><div class="sec-fill bar-neg" style="width:24%"></div></div><span class="sec-val">-0.64%</span></div><div class="sec-row"><span class="sec-name">XLV 医疗 (Healthcare)</span><div class="sec-track"><div class="sec-fill bar-neg" style="width:25%"></div></div><span class="sec-val">-0.70%</span></div>
+  </section>
+
+  
+            <section class="card stock-card">
+              <div class="card-head">
+                <div>
+                  <h3>NVDA <span class="muted">· NVIDIA Corporation</span></h3>
+                  <div class="muted">引擎: gemini:gemini-4-hydrogen (quick) · 空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50)</div>
+                </div>
+                <div class="score-wrap">
+                  <span class="badge badge-hold">观望</span>
+                  <span class="score-num">52<span>/100</span></span>
+                </div>
+              </div>
+              <p class="conclusion">基本面与7.98倍远期PE构筑极强安全边际，但受制于空头排列及SEC调查悬顶，维持观望并静待$124.5附近企稳。</p>
+              <div class="memory-pill">🕒 较上次 (2026-12-08 · 观望 @ $129.86) 涨跌 <strong>+2.28%</strong></div>
+              <div class="alert-banner">🛡️ 鉴于VIX处于21.46高位且存在多重监管调查，仓位严格限制在3%以内</div><div class="alert-banner">🛡️ 严守技术止损线，防范突发合规消息引发的跳空风险</div>
+              <div class="sniper-grid">
+                <div><span class="lbl">最新收盘</span><strong>$132.82 <small class="pos">(+2.28%)</small></strong></div>
+                <div><span class="lbl">理想买点</span><strong>$124.50 - $127.00</strong></div>
+                <div><span class="lbl">止损防守</span><strong>$118.00</strong></div>
+                <div><span class="lbl">目标价位</span><strong>$160.00</strong></div>
+                <div><span class="lbl">盈亏比 / 仓位上限</span><strong>4.42:1 · 3%</strong></div>
+              </div>
+              <div class="advice-grid">
+                <div class="advice-box"><strong>空仓建议</strong><p>保持空仓，切勿盲目左侧抄底。等待股价回踩$124.50-$127.00核心支撑带并出现放量企稳信号后再行分批建仓。</p></div>
+                <div class="advice-box"><strong>持仓建议</strong><p>现有持仓严格执行风控纪律，跌破$118.0风控止损线无条件离场，未跌破前可依托低位进行持有观察。</p></div>
+              </div>
+              <details>
+                <summary>展开多空辩论、专家报告与检查清单</summary>
+                <div class="details-body">
+                  <h4>交易纪律检查清单</h4>
+                  <ul class="checklist"><li class="ck-fail"><strong>均线趋势过滤</strong> [FAIL]: 均线呈现空头排列，短期趋势向下 [S5]</li><li class="ck-pass"><strong>估值安全边际</strong> [PASS]: Forward PE仅为7.98倍，PEG为0.16，估值极度吸引 [S7]</li><li class="ck-warn"><strong>宏观与波动率风控</strong> [WARN]: VIX=21.46，年化波动率高达136%，宏观环境偏向防御 [S1]</li><li class="ck-fail"><strong>合规与监管风险</strong> [FAIL]: 10-Q披露SEC、DOJ等多部门调查及证券诉讼，需警惕尾部风险 [S22, S31]</li><li class="ck-pass"><strong>短线防追高检查</strong> [PASS]: 5日乖离率 -2.76%, RSI14 33.8</li></ul>
+                  <h4>多空研究辩论 (势均力敌)</h4>
+                  <div class="debate-grid">
+                    <div class="bull-box"><strong>🐂 多头 (Bull)</strong><p>估值泡沫已经出清，不足8倍的Forward PE与近百亿的自由现金流展现了黄金坑投资机会。</p><ul><li>Forward PE仅为7.98倍，PEG低至0.16，极具估值吸引力 [S7]</li><li>公司现金储备逼近千亿美元，基本面成长动能并未因短期监管噪音而受损 [S7]</li><li>华尔街59位分析师一致维持买入评级，目标均价指向$235.63 [S7]</li></ul></div>
+                    <div class="bear-box"><strong>🐻 空头 (Bear)</strong><p>均线空头排列与137%的高波动率表明下行趋势未改，SEC及DOJ的实质性调查悬顶，不宜过早左侧接飞刀。</p><ul><li>技术面处于严峻的空头排列（MA5&lt;MA10&lt;MA20&lt;MA50），下行惯性犹存</li><li>10-Q中披露的SEC、DOJ和商务部联合调查及多起证券诉讼带来不可忽视的尾部风险 [S31]</li><li>宏观面VIX维持在21上方，美债收益率高企，不利于高贝塔资产触底反弹 [S1]</li></ul></div>
+                  </div>
+                  <p class="muted"><strong>辩论裁决：</strong>多空双方在极具吸引力的基本面估值（Forward PE &lt; 8）与严峻的技术下行、监管调查悬顶之间激烈博弈。短期内技术面与合规消息面的扰动压制了多头反攻，但中长期AI巨头的壁垒依然稳固。</p>
+                  <h4>专家团队分项报告</h4>
+                  
+            <div class="sub-box">
+              <h5>技术与量化分析师 · <span class="muted">看空 (38/100)</span></h5>
+              <p>NVDA短期呈现标准的空头排列，均线系统呈压（MA5&lt;MA10&lt;MA20&lt;MA50），5日、20日和60日跌幅显著，20日年化波动率高达136.67%，属于高风险震荡下行区间。</p>
+              <ul><li>股价收于$132.82，位于布林带中轨下方，逼近$124.5的52周低点支撑 [S5]</li><li>RSI14处于33.8的弱势区，MACD维持负值，短期动能依然偏弱</li><li>Beta值为2.47，宏观VIX高企时下行弹性极高</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>基本面与SEC分析师 · <span class="muted">看多 (75/100)</span></h5>
+              <p>公司基本面极为强劲，Forward PE仅为7.98倍，PEG低至0.16，毛利率接近75%，自由现金流极度充沛，具备极高的长期配置价值 [S7]。不过延迟提交的10-Q中披露了来自SEC、DOJ和商务部的调查及多起证券诉讼，构成了短期合规扰动 [S22, S31]。</p>
+              <ul><li>Trailing PE为13.95，Forward PE降至7.98，估值具备极强的安全边际 [S7]</li><li>自由现金流达992.4亿美元，现金储备高达977.3亿美元，财务基本面无懈可击 [S7]</li><li>华尔街一致目标价高达$235.63，潜在上涨空间超77% [S7]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>新闻与舆情分析师 · <span class="muted">中性 (50/100)</span></h5>
+              <p>近期舆论焦点集中于NVDA延迟发布的10-Q财报、CEO黄仁勋薪酬调整至1美元以及监管机构的各项调查，市场情绪在恐慌抛售与逢低吸纳之间摇摆 [S22, S24]。宏观面上美联储加息及高企的10年期美债收益率对高估值科技股施加持续压力 [S25]。</p>
+              <ul><li>10-Q延期披露引发市场对证券诉讼和合规调查的担忧 [S22, S31]</li><li>媒体普遍将管理层变动与监管调查视为‘短期干扰’，长期看好AI芯片领导地位 [S32]</li><li>宏观层面VIX=21.46，市场风险偏好整体偏向保守 [S1]</li></ul>
+            </div>
+            
+                </div>
+              </details>
+            </section>
+            
+            <section class="card stock-card">
+              <div class="card-head">
+                <div>
+                  <h3>AAPL <span class="muted">· Apple Inc.</span></h3>
+                  <div class="muted">引擎: gemini:gemini-4-hydrogen (quick) · 均线交织（站上MA20）</div>
+                </div>
+                <div class="score-wrap">
+                  <span class="badge badge-hold">观望</span>
+                  <span class="score-num">62<span>/100</span></span>
+                </div>
+              </div>
+              <p class="conclusion">基本面现金流稳健但高估值受高利率压制，短期维持观望，耐心等待回踩关键支撑位低吸。</p>
+              <div class="memory-pill">🕒 较上次 (2026-12-08 · 观望 @ $354.05) 涨跌 <strong>-0.50%</strong></div>
+              
+              <div class="sniper-grid">
+                <div><span class="lbl">最新收盘</span><strong>$352.27 <small class="neg">(-0.50%)</small></strong></div>
+                <div><span class="lbl">理想买点</span><strong>$340.50 - $345.00</strong></div>
+                <div><span class="lbl">止损防守</span><strong>$328.00</strong></div>
+                <div><span class="lbl">目标价位</span><strong>$365.00</strong></div>
+                <div><span class="lbl">盈亏比 / 仓位上限</span><strong>1.51:1 · 5%</strong></div>
+              </div>
+              <div class="advice-grid">
+                <div class="advice-box"><strong>空仓建议</strong><p>当前价位距离前高较近且估值偏高，切勿盲目追涨。建议耐心等待股价回踩$340.50-$345.00的理想低吸区间再行建仓。</p></div>
+                <div class="advice-box"><strong>持仓建议</strong><p>现有持仓可继续持有，注意设置好移动止损。若短期冲高接近$360阻力位且量能不济，可考虑逢高适度兑现部分利润。</p></div>
+              </div>
+              <details>
+                <summary>展开多空辩论、专家报告与检查清单</summary>
+                <div class="details-body">
+                  <h4>交易纪律检查清单</h4>
+                  <ul class="checklist"><li class="ck-warn"><strong>宏观环境检查</strong> [WARN]: 10年期美债收益率处于4.94%高位，VIX报21.46，宏观压制明显 [S1]</li><li class="ck-fail"><strong>估值安全边际</strong> [FAIL]: Trailing PE高达38.9倍，PEG为3.94，估值偏贵 [S6]</li><li class="ck-pass"><strong>技术趋势与支撑</strong> [PASS]: 股价守住MA20，下方20日支撑在$340.56附近 [S2]</li><li class="ck-warn"><strong>成交量与动能</strong> [WARN]: 量比仅0.77，缺乏有效放量突破动能 [S2]</li><li class="ck-pass"><strong>短线防追高检查</strong> [PASS]: 5日乖离率 0.73%, RSI14 53.4</li></ul>
+                  <h4>多空研究辩论 (势均力敌)</h4>
+                  <div class="debate-grid">
+                    <div class="bull-box"><strong>🐂 多头 (Bull)</strong><p>苹果具备无可比拟的现金创造能力与生态粘性，AI与新产品周期（如2027年HomeView机器人）将打开长期成长空间。</p><ul><li>超过1000亿美元的强劲自由现金流提供强大安全垫</li><li>毛利率保持在48.8%的高位，体现极强定价权</li><li>大资金持续加仓，品牌溢价被机构类比为新时代的防御性优质资产</li></ul></div>
+                    <div class="bear-box"><strong>🐻 空头 (Bear)</strong><p>当前股价接近历史高点，38倍静态市盈率与5%美债利率环境严重背离，且短期面临技术阻力与成交量低迷。</p><ul><li>Trailing PE达38.9倍、PEG高达3.94，估值严重透支</li><li>10年期美债收益率高达4.94%，持续压制高估值巨头估值空间</li><li>VIX处于21.46高位，大盘避险情绪浓厚，缺乏放量上攻动能</li></ul></div>
+                  </div>
+                  <p class="muted"><strong>辩论裁决：</strong>多空双方在基本面韧性与高估值宏观压制之间展开激烈博弈。多头依托千亿现金流和生态优势提供强力托底，空头则对接近49倍PB、38倍PE及高企的美债收益率保持高度警惕。当前技术面处于震荡筑底期，主席裁决维持“观望”，建议等待回踩支撑位进行低吸，切忌盲目追高。</p>
+                  <h4>专家团队分项报告</h4>
+                  
+            <div class="sub-box">
+              <h5>技术与量化分析师 · <span class="muted">中性 (58/100)</span></h5>
+              <p>AAPL近期在$352附近震荡整固，均线交织呈震荡筑底态势，短期上行受到$360.83前高压制，量比偏低反映市场观望情绪较浓。</p>
+              <ul><li>收盘价$352.27，站稳MA20但缺乏爆发动能</li><li>RSI(14)处于53.4中性区域，MACD动能柱略微偏弱</li><li>52周高点$360.83构成短期强阻力位</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>基本面与SEC分析师 · <span class="muted">看多 (68/100)</span></h5>
+              <p>公司基本面极为稳健，自由现金流突破千亿级别，ROE与毛利率表现优异，但38倍的Trailing PE与近39的PEG显示高估值已透支部分未来增长。</p>
+              <ul><li>自由现金流达$1,056亿，财务护城河极深</li><li>营收与盈利增速保持双位数增长（分别+11.7%与+14.1%）</li><li>机构及亿万富翁投资者持续看好并吸引配置</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>新闻与舆情分析师 · <span class="muted">中性 (60/100)</span></h5>
+              <p>舆情情绪温和偏多（得分0.4），市场正密切关注苹果2027年HomeView智能家居机器人的研发进展，但分析师 декабря 调仓建议及零部件短缺传闻带来杂音。</p>
+              <ul><li>苹果正加速推进2027年HomeView机器人项目落地</li><li>亿万富翁投资者逆势买入凸显长期信心</li><li>短期面临部分分析师的年末防御性看空提醒</li></ul>
+            </div>
+            
+                </div>
+              </details>
+            </section>
+            
+            <section class="card stock-card">
+              <div class="card-head">
+                <div>
+                  <h3>MSFT <span class="muted">· Microsoft Corporation</span></h3>
+                  <div class="muted">引擎: quant-fallback (LLM error fallback) · 空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50)</div>
+                </div>
+                <div class="score-wrap">
+                  <span class="badge badge-hold">观望</span>
+                  <span class="score-num">59<span>/100</span></span>
+                </div>
+              </div>
+              <p class="conclusion">MSFT 综合评分 59/100（观望），处于下行趋势，理想关注区间 $443.90-$455.60，止损 $418.20。</p>
+              <div class="memory-pill">🕒 较上次 (2026-12-08 · 买入 @ $476.88) 涨跌 <strong>-3.98%</strong></div>
+              
+              <div class="sniper-grid">
+                <div><span class="lbl">最新收盘</span><strong>$457.89 <small class="neg">(-3.98%)</small></strong></div>
+                <div><span class="lbl">理想买点</span><strong>$443.90 - $455.60</strong></div>
+                <div><span class="lbl">止损防守</span><strong>$418.20</strong></div>
+                <div><span class="lbl">目标价位</span><strong>$534.76</strong></div>
+                <div><span class="lbl">盈亏比 / 仓位上限</span><strong>2.69:1 · 8%</strong></div>
+              </div>
+              <div class="advice-grid">
+                <div class="advice-box"><strong>空仓建议</strong><p>耐心等待回踩 $443.90-$455.60 区间企稳再分批介入，止损设于 $418.20。</p></div>
+                <div class="advice-box"><strong>持仓建议</strong><p>持仓可沿 MA20($489.92) 或止损位 $418.20 保护利润，目标看 $534.76。</p></div>
+              </div>
+              <details>
+                <summary>展开多空辩论、专家报告与检查清单</summary>
+                <div class="details-body">
+                  <h4>交易纪律检查清单</h4>
+                  <ul class="checklist"><li class="ck-warn"><strong>趋势与均线结构</strong> [WARN]: 下行趋势 (空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50))</li><li class="ck-pass"><strong>量能配合度</strong> [PASS]: 量比 0.98</li><li class="ck-pass"><strong>盈亏比评估</strong> [PASS]: 预期盈亏比 2.69:1</li><li class="ck-pass"><strong>短线防追高检查</strong> [PASS]: 5日乖离率 -0.91%, RSI14 36.5</li></ul>
+                  <h4>多空研究辩论 (势均力敌)</h4>
+                  <div class="debate-grid">
+                    <div class="bull-box"><strong>🐂 多头 (Bull)</strong><p>MSFT 具备「下行趋势」结构与基本面/事件支撑，若回踩理想买点区间具备博弈赔率。</p><ul><li>当前趋势状态：下行趋势，均线结构：空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50)[S4]</li><li>营收同比增速 18.8%，成长动能突出[S8]</li><li>净利润率 41.2%，盈利能力强[S8]</li><li>利好消息：Core Scientific (CORZ) Names Brittany Miller COO For AI Data Center Push (Simply Wall St.)[S12]</li></ul></div>
+                    <div class="bear-box"><strong>🐻 空头 (Bear)</strong><p>需警惕 MSFT 的潜在回撤、估值兑现压力及宏观利率/VIX波动带来的估值压缩风险。</p><ul><li>股价位于 20 日均线 $489.92 下方，短期承压[S4]</li><li>MACD 柱状图为负 (-2.822)，短线动能偏弱[S4]</li><li>关注估值倍数变化及行业竞争格局演绎[S8]</li><li>舆情面暂无极端利空冲击，StockTwits近期20条(看多1/看空2)</li></ul></div>
+                  </div>
+                  <p class="muted"><strong>辩论裁决：</strong>综合技术(31)、基本面(90)与舆情(58)，当前多空博弈结论为「势均力敌」，总评分 59/100。</p>
+                  <h4>专家团队分项报告</h4>
+                  
+            <div class="sub-box">
+              <h5>技术与量化分析师 (Technical &amp; Quant) · <span class="muted">看空 (31/100)</span></h5>
+              <p>MSFT 当前收报 $457.89 (-3.98%)，处于「下行趋势」状态，空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50)。</p>
+              <ul><li>当前趋势状态：下行趋势，均线结构：空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50)[S4]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>基本面与SEC文件分析师 (Fundamentals &amp; SEC) · <span class="muted">看多 (90/100)</span></h5>
+              <p>Microsoft Corporation 基本面与估值综合评分 90/100，前瞻PE 18.899357，目标价空间 39.02%。</p>
+              <ul><li>营收同比增速 18.8%，成长动能突出[S8]</li><li>净利润率 41.2%，盈利能力强[S8]</li><li>ROE 达 34.2%，资本回报优异[S8]</li><li>前瞻市盈率 Forward P/E 18.9x，估值相对克制[S8]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>新闻与舆情分析师 (News &amp; Sentiment) · <span class="muted">中性 (58/100)</span></h5>
+              <p>聚合 12 条最新新闻/8-K公告，整体舆情「中性」(+0.14)。</p>
+              <ul><li>利好消息：Core Scientific (CORZ) Names Brittany Miller COO For AI Data Center Push (Simply Wall St.)[S12]</li><li>利好消息：Microsoft Says Large Copilot Deployments Rose Eightfold as Companies Embrace AI (MarketBeat)[S14]</li><li>近月期权 Put/Call 成交量比 0.52，期权交易偏向看多</li></ul>
+            </div>
+            
+                </div>
+              </details>
+            </section>
+            
+            <section class="card stock-card">
+              <div class="card-head">
+                <div>
+                  <h3>GOOGL <span class="muted">· Alphabet Inc.</span></h3>
+                  <div class="muted">引擎: quant-fallback (LLM error fallback) · 均线交织（位于MA20下方）</div>
+                </div>
+                <div class="score-wrap">
+                  <span class="badge badge-buy">买入</span>
+                  <span class="score-num">63<span>/100</span></span>
+                </div>
+              </div>
+              <p class="conclusion">GOOGL 综合评分 63/100（买入），处于震荡调整，理想关注区间 $271.67-$281.13，止损 $253.94。</p>
+              <div class="memory-pill">🕒 较上次 (2026-12-08 · 观望 @ $284.55) 涨跌 <strong>-0.71%</strong></div>
+              
+              <div class="sniper-grid">
+                <div><span class="lbl">最新收盘</span><strong>$282.54 <small class="neg">(-0.71%)</small></strong></div>
+                <div><span class="lbl">理想买点</span><strong>$271.67 - $281.13</strong></div>
+                <div><span class="lbl">止损防守</span><strong>$253.94</strong></div>
+                <div><span class="lbl">目标价位</span><strong>$312.09</strong></div>
+                <div><span class="lbl">盈亏比 / 仓位上限</span><strong>1.59:1 · 12%</strong></div>
+              </div>
+              <div class="advice-grid">
+                <div class="advice-box"><strong>空仓建议</strong><p>耐心等待回踩 $271.67-$281.13 区间企稳再分批介入，止损设于 $253.94。</p></div>
+                <div class="advice-box"><strong>持仓建议</strong><p>持仓可沿 MA20($284.82) 或止损位 $253.94 保护利润，目标看 $312.09。</p></div>
+              </div>
+              <details>
+                <summary>展开多空辩论、专家报告与检查清单</summary>
+                <div class="details-body">
+                  <h4>交易纪律检查清单</h4>
+                  <ul class="checklist"><li class="ck-warn"><strong>趋势与均线结构</strong> [WARN]: 震荡调整 (均线交织（位于MA20下方）)</li><li class="ck-warn"><strong>量能配合度</strong> [WARN]: 量比 0.85</li><li class="ck-pass"><strong>盈亏比评估</strong> [PASS]: 预期盈亏比 1.59:1</li><li class="ck-pass"><strong>短线防追高检查</strong> [PASS]: 5日乖离率 -1.31%, RSI14 44.2</li></ul>
+                  <h4>多空研究辩论 (多头占优)</h4>
+                  <div class="debate-grid">
+                    <div class="bull-box"><strong>🐂 多头 (Bull)</strong><p>GOOGL 具备「震荡调整」结构与基本面/事件支撑，若回踩理想买点区间具备博弈赔率。</p><ul><li>MACD 柱状图为正 (1.977)，动能偏强[S3]</li><li>营收同比增速 24.7%，成长动能突出[S9]</li><li>净利润率 50.0%，盈利能力强[S9]</li><li>利好消息：Google Backs Upgrade of 16 Hydropower Plants in Japan (Oilprice.com)[S34]</li></ul></div>
+                    <div class="bear-box"><strong>🐻 空头 (Bear)</strong><p>需警惕 GOOGL 的潜在回撤、估值兑现压力及宏观利率/VIX波动带来的估值压缩风险。</p><ul><li>股价位于 20 日均线 $284.82 下方，短期承压[S3]</li><li>中长期处于空头压制（MA50 &lt; MA200）[S3]</li><li>关注估值倍数变化及行业竞争格局演绎[S9]</li><li>舆情面暂无极端利空冲击，StockTwits近期20条(看多5/看空2)</li></ul></div>
+                  </div>
+                  <p class="muted"><strong>辩论裁决：</strong>综合技术(36)、基本面(90)与舆情(67)，当前多空博弈结论为「多头占优」，总评分 63/100。</p>
+                  <h4>专家团队分项报告</h4>
+                  
+            <div class="sub-box">
+              <h5>技术与量化分析师 (Technical &amp; Quant) · <span class="muted">看空 (36/100)</span></h5>
+              <p>GOOGL 当前收报 $282.54 (-0.71%)，处于「震荡调整」状态，均线交织（位于MA20下方）。</p>
+              <ul><li>MACD 柱状图为正 (1.977)，动能偏强[S3]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>基本面与SEC文件分析师 (Fundamentals &amp; SEC) · <span class="muted">看多 (90/100)</span></h5>
+              <p>Alphabet Inc. 基本面与估值综合评分 90/100，前瞻PE 18.338192，目标价空间 38.98%。</p>
+              <ul><li>营收同比增速 24.7%，成长动能突出[S9]</li><li>净利润率 50.0%，盈利能力强[S9]</li><li>ROE 达 44.3%，资本回报优异[S9]</li><li>前瞻市盈率 Forward P/E 18.3x，估值相对克制[S9]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>新闻与舆情分析师 (News &amp; Sentiment) · <span class="muted">看多 (67/100)</span></h5>
+              <p>聚合 12 条最新新闻/8-K公告，整体舆情「偏多」(+0.50)。</p>
+              <ul><li>利好消息：Google Backs Upgrade of 16 Hydropower Plants in Japan (Oilprice.com)[S34]</li><li>利好消息：Anthropic Is Public, but It&#x27;s Still Losing Money. This 1 Profitable AI Stock Is the Safer Way to Play 2027. (Motley Fool)[S38]</li><li>近月期权 Put/Call 成交量比 0.66，期权交易偏向看多</li></ul>
+            </div>
+            
+                </div>
+              </details>
+            </section>
+            
+            <section class="card stock-card">
+              <div class="card-head">
+                <div>
+                  <h3>AMZN <span class="muted">· Amazon.com, Inc.</span></h3>
+                  <div class="muted">引擎: gemini:gemini-4-hydrogen (quick) · 均线交织（位于MA20下方）</div>
+                </div>
+                <div class="score-wrap">
+                  <span class="badge badge-buy">买入</span>
+                  <span class="score-num">75<span>/100</span></span>
+                </div>
+              </div>
+              <p class="conclusion">低估值与强力基本面支撑筑底，依托均线分批逢低吸纳。</p>
+              <div class="memory-pill">🕒 较上次 (2026-12-08 · 买入 @ $259.43) 涨跌 <strong>-0.72%</strong></div>
+              
+              <div class="sniper-grid">
+                <div><span class="lbl">最新收盘</span><strong>$257.55 <small class="neg">(-0.72%)</small></strong></div>
+                <div><span class="lbl">理想买点</span><strong>$248.00 - $255.00</strong></div>
+                <div><span class="lbl">止损防守</span><strong>$232.00</strong></div>
+                <div><span class="lbl">目标价位</span><strong>$320.00</strong></div>
+                <div><span class="lbl">盈亏比 / 仓位上限</span><strong>3.51:1 · 20%</strong></div>
+              </div>
+              <div class="advice-grid">
+                <div class="advice-box"><strong>空仓建议</strong><p>建议在248.0至255.0美元区间内分批建立底仓，严格设置止损于232.0美元下方。</p></div>
+                <div class="advice-box"><strong>持仓建议</strong><p>持仓者可继续持有，利用当前257.55附近的震荡期进行适度动态调整，跌破支撑位则做好风控。</p></div>
+              </div>
+              <details>
+                <summary>展开多空辩论、专家报告与检查清单</summary>
+                <div class="details-body">
+                  <h4>交易纪律检查清单</h4>
+                  <ul class="checklist"><li class="ck-warn"><strong>均线趋势检查</strong> [WARN]: 当前股价位于MA20下方，均线交织震荡，需等待量能放大确认突破[S57]。</li><li class="ck-pass"><strong>估值安全边际</strong> [PASS]: PEG仅0.56，Forward PE为23.56，估值极具吸引力[S61]。</li><li class="ck-warn"><strong>宏观与波动率风控</strong> [WARN]: VIX=21.46，10Y美债收益率4.94%，宏观环境压制高估值板块[S1]。</li><li class="ck-pass"><strong>短线防追高检查</strong> [PASS]: 5日乖离率 0.17%, RSI14 50.3</li></ul>
+                  <h4>多空研究辩论 (多头占优)</h4>
+                  <div class="debate-grid">
+                    <div class="bull-box"><strong>🐂 多头 (Bull)</strong><p>估值安全边际充足，叠加PEG低至0.56及机构长期看好，回调即是分批布局良机。</p><ul><li>Forward PE 23.56倍配合强劲的PEG指标显示其极具性价比[S61]。</li><li>分析师一致目标价高达326.65美元，空间显著[S61]。</li></ul></div>
+                    <div class="bear-box"><strong>🐻 空头 (Bear)</strong><p>短期技术面量能萎缩且均线交织，宏观VIX高位震荡与监管政策扰动压制了突破可能性。</p><ul><li>量比仅0.67，缺乏成交量配合，股价承压于MA20之下[S57]。</li><li>地方政策法案可能增加配送业务成本，且VIX位于21.46高位显示市场避险情绪重[S1][S68]。</li></ul></div>
+                  </div>
+                  <p class="muted"><strong>辩论裁决：</strong>多空双方在基本面估值优势与短期技术面缩量、监管压力之间博弈。综合来看，长期基本面和PEG优势构筑了强大的安全底线，短期震荡属于蓄势过程，多头整体占优。</p>
+                  <h4>专家团队分项报告</h4>
+                  
+            <div class="sub-box">
+              <h5>技术与量化分析师 · <span class="muted">中性 (68/100)</span></h5>
+              <p>AMZN短期均线交织于257.55附近，处于MA20下方震荡调整，RSI报50.3，MACD直方图略微负值，动能偏弱。量比仅0.67，显示缩量特征，20日支撑位于235.96，压力位于274.87[S57]。</p>
+              <ul><li>收盘257.55，位于MA20（258.16）下方，均线交织震荡。</li><li>量比0.67，市场交投清淡，缺乏向上突破动能。</li><li>20日年化波动38.58%，Beta值1.25，弹性良好但需防范系统性回撤。</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>基本面与SEC专家 · <span class="muted">看多 (82/100)</span></h5>
+              <p>公司Trailing PE为20.49，Forward PE为23.56，PEG仅0.56，显示估值具备吸引力。机构分析师平均目标价达326.65美元，潜在空间超26%，基本面盈利与现金流结构稳健[S61]。</p>
+              <ul><li>PEG为0.56，处于相对低估区间，机构一致评级为strong_buy。</li><li>营业利润率达13.09%，ROE为27.42%，核心主业与云业务盈利质量优秀。</li><li>TD Cowen近期将AMZN列为2027年首选大盘互联网标的[S76]。</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>新闻与舆情专家 · <span class="muted">中性 (70/100)</span></h5>
+              <p>舆情情感得分-0.08偏中性。正面消息包括亚马逊将当日达生鲜配送扩大至3000多个美国城镇，负面扰动来自纽约市议会关于收紧配送业务的新法案立法风险[S65][S68]。</p>
+              <ul><li>亚马逊进一步扩展生鲜当日达城市覆盖，巩固零售护城河[S65]。</li><li>纽约市议会及相关政策拟推行法案，可能对尾程配送成本造成合规压力[S68]。</li></ul>
+            </div>
+            
+                </div>
+              </details>
+            </section>
+            
+            <section class="card stock-card">
+              <div class="card-head">
+                <div>
+                  <h3>META <span class="muted">· Meta Platforms, Inc.</span></h3>
+                  <div class="muted">引擎: quant-fallback (LLM error fallback) · 短线多头 (MA5&gt;MA10&gt;MA20)</div>
+                </div>
+                <div class="score-wrap">
+                  <span class="badge badge-buy">强烈买入</span>
+                  <span class="score-num">79<span>/100</span></span>
+                </div>
+              </div>
+              <p class="conclusion">META 综合评分 79/100（强烈买入），处于震荡偏多，理想关注区间 $619.65-$641.58，止损 $550.30。</p>
+              <div class="memory-pill">🕒 较上次 (2026-12-08 · 买入 @ $660.62) 涨跌 <strong>-1.43%</strong></div>
+              
+              <div class="sniper-grid">
+                <div><span class="lbl">最新收盘</span><strong>$651.17 <small class="neg">(-1.43%)</small></strong></div>
+                <div><span class="lbl">理想买点</span><strong>$619.65 - $641.58</strong></div>
+                <div><span class="lbl">止损防守</span><strong>$550.30</strong></div>
+                <div><span class="lbl">目标价位</span><strong>$719.69</strong></div>
+                <div><span class="lbl">盈亏比 / 仓位上限</span><strong>1.11:1 · 15%</strong></div>
+              </div>
+              <div class="advice-grid">
+                <div class="advice-box"><strong>空仓建议</strong><p>耐心等待回踩 $619.65-$641.58 区间企稳再分批介入，止损设于 $550.30。</p></div>
+                <div class="advice-box"><strong>持仓建议</strong><p>持仓可沿 MA20($624.12) 或止损位 $550.30 保护利润，目标看 $719.69。</p></div>
+              </div>
+              <details>
+                <summary>展开多空辩论、专家报告与检查清单</summary>
+                <div class="details-body">
+                  <h4>交易纪律检查清单</h4>
+                  <ul class="checklist"><li class="ck-pass"><strong>趋势与均线结构</strong> [PASS]: 震荡偏多 (短线多头 (MA5&gt;MA10&gt;MA20))</li><li class="ck-warn"><strong>量能配合度</strong> [WARN]: 量比 0.84</li><li class="ck-warn"><strong>盈亏比评估</strong> [WARN]: 预期盈亏比 1.11:1</li><li class="ck-pass"><strong>短线防追高检查</strong> [PASS]: 5日乖离率 1.25%, RSI14 54.6</li></ul>
+                  <h4>多空研究辩论 (多头占优)</h4>
+                  <div class="debate-grid">
+                    <div class="bull-box"><strong>🐂 多头 (Bull)</strong><p>META 具备「震荡偏多」结构与基本面/事件支撑，若回踩理想买点区间具备博弈赔率。</p><ul><li>收盘价 $651.17 站稳 20 日均线 $624.12 上方[S59]</li><li>MACD 柱状图为正 (6.855)，动能偏强[S59]</li><li>营收同比增速 26.1%，成长动能突出[S63]</li><li>净利润率 31.1%，盈利能力强[S63]</li></ul></div>
+                    <div class="bear-box"><strong>🐻 空头 (Bear)</strong><p>需警惕 META 的潜在回撤、估值兑现压力及宏观利率/VIX波动带来的估值压缩风险。</p><ul><li>60日最大回撤 -27.87%，关注 20 日支撑位 $558.68[S59]</li><li>关注估值倍数变化及行业竞争格局演绎[S63]</li><li>负面/风险消息：Meta Faces UK Antitrust Probe Over Alleged Restrictions on Rival AI Assistants in WhatsApp (International Business Times)[S77]</li></ul></div>
+                  </div>
+                  <p class="muted"><strong>辩论裁决：</strong>综合技术(78)、基本面(90)与舆情(58)，当前多空博弈结论为「多头占优」，总评分 79/100。</p>
+                  <h4>专家团队分项报告</h4>
+                  
+            <div class="sub-box">
+              <h5>技术与量化分析师 (Technical &amp; Quant) · <span class="muted">看多 (78/100)</span></h5>
+              <p>META 当前收报 $651.17 (-1.43%)，处于「震荡偏多」状态，短线多头 (MA5&gt;MA10&gt;MA20)。</p>
+              <ul><li>收盘价 $651.17 站稳 20 日均线 $624.12 上方[S59]</li><li>MACD 柱状图为正 (6.855)，动能偏强[S59]</li><li>RSI(14)=54.6 处于健康偏强区间[S59]</li><li>近20日跑赢标普500 +4.88%[S59]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>基本面与SEC文件分析师 (Fundamentals &amp; SEC) · <span class="muted">看多 (90/100)</span></h5>
+              <p>Meta Platforms, Inc. 基本面与估值综合评分 90/100，前瞻PE 18.312908，目标价空间 29.45%。</p>
+              <ul><li>营收同比增速 26.1%，成长动能突出[S63]</li><li>净利润率 31.1%，盈利能力强[S63]</li><li>ROE 达 32.3%，资本回报优异[S63]</li><li>前瞻市盈率 Forward P/E 18.3x，估值相对克制[S63]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>新闻与舆情分析师 (News &amp; Sentiment) · <span class="muted">中性 (58/100)</span></h5>
+              <p>聚合 12 条最新新闻/8-K公告，整体舆情「偏多」(+0.33)。</p>
+              <ul><li>利好消息：Deirdre Bosa on what the Fed&#x27;s 25 bps hike means for AI stocks (Yahoo Finance Video)[S27]</li><li>利好消息：Meta Platforms (META) Moves Deeper Into AI Coding Tools (Simply Wall St.)[S80]</li></ul>
+            </div>
+            
+                </div>
+              </details>
+            </section>
+            
+            <section class="card stock-card">
+              <div class="card-head">
+                <div>
+                  <h3>TSLA <span class="muted">· Tesla, Inc.</span></h3>
+                  <div class="muted">引擎: gemini:gemini-4-hydrogen (quick) · 均线交织（位于MA20下方）</div>
+                </div>
+                <div class="score-wrap">
+                  <span class="badge badge-hold">观望</span>
+                  <span class="score-num">38<span>/100</span></span>
+                </div>
+              </div>
+              <p class="conclusion">SpaceX合并破裂引发估值重估与恐慌下杀，技术面破位下行，建议耐心等待$344-$348强支撑区筑底信号再行评估。</p>
+              <div class="memory-pill">🕒 较上次 (2026-12-08 · 观望 @ $364.70) 涨跌 <strong>-4.30%</strong></div>
+              <div class="alert-banner">🛡️ VIX处于21.46高位震荡，市场避险情绪较重</div><div class="alert-banner">🛡️ TSLA短期波动率超过70%，单日回撤幅度大，触发高风险资产风控红线</div>
+              <div class="sniper-grid">
+                <div><span class="lbl">最新收盘</span><strong>$349.02 <small class="neg">(-4.30%)</small></strong></div>
+                <div><span class="lbl">理想买点</span><strong>$342.50 - $348.00</strong></div>
+                <div><span class="lbl">止损防守</span><strong>$332.00</strong></div>
+                <div><span class="lbl">目标价位</span><strong>$395.00</strong></div>
+                <div><span class="lbl">盈亏比 / 仓位上限</span><strong>3.75:1 · 5%</strong></div>
+              </div>
+              <div class="advice-grid">
+                <div class="advice-box"><strong>空仓建议</strong><p>切勿盲目左侧抄底，建议保持空仓观望，等待股价在$342-$348支撑带出现企稳放量信号或右侧突破MA20后再做定夺。</p></div>
+                <div class="advice-box"><strong>持仓建议</strong><p>若已有套牢持仓，不宜在恐慌杀跌时盲目斩仓，可利用反弹至MA20附近择机减仓降本，严守止损线避免扩大损失。</p></div>
+              </div>
+              <details>
+                <summary>展开多空辩论、专家报告与检查清单</summary>
+                <div class="details-body">
+                  <h4>交易纪律检查清单</h4>
+                  <ul class="checklist"><li class="ck-fail"><strong>均线趋势检验</strong> [FAIL]: 股价位于MA20及所有主要均线下方，短期呈现空头排列 [S58]</li><li class="ck-warn"><strong>波动率与宏观风控</strong> [WARN]: VIX处于21.46高位，TSLA 20日年化波动率高达72.94% [S1, S58]</li><li class="ck-fail"><strong>基本面估值匹配</strong> [FAIL]: Trailing PE超387倍，且面临盈利增速下滑和合并预期落空打击 [S62, S107]</li><li class="ck-pass"><strong>短线防追高检查</strong> [PASS]: 5日乖离率 -8.98%, RSI14 38.3</li></ul>
+                  <h4>多空研究辩论 (空头占优)</h4>
+                  <div class="debate-grid">
+                    <div class="bull-box"><strong>🐂 多头 (Bull)</strong><p>TSLA股价在短期内因SpaceX合并破裂事件出现恐慌性超跌，悲观预期已阶段性Price in，当前逼近强支撑位，适合左侧布局等待反弹。</p><ul><li>股价5日暴跌近18%，短线乖离率过大，存在技术性均值回归需求 [S58]</li><li>公司在电动车与能源储能领域的长期龙头地位未改，机构目标均价显示仍有上行空间 [S62]</li></ul></div>
+                    <div class="bear-box"><strong>🐻 空头 (Bear)</strong><p>合并破裂不仅仅是失去一个概念，更是暴露出特斯拉自身增长放缓、高额现金消耗及极高估值泡沫的现实。技术面全面破位，向下调整空间未被封死。</p><ul><li>Trailing PE高达387.8，盈利增速负增长，当前估值无法由主业支撑 [S62]</li><li>均线系统形成空头压制，市场缺乏强有力的新催化剂，抛压随时可能再度放大 [S58]</li></ul></div>
+                  </div>
+                  <p class="muted"><strong>辩论裁决：</strong>多空博弈中，空头由于占据技术面破位和基本面估值消化的高地而暂时占优。多头虽有超跌反弹诉求，但在没有出现明确的止跌企稳和放量筑底信号前，盲目抄底风险极高。当前应以防守为主。</p>
+                  <h4>专家团队分项报告</h4>
+                  
+            <div class="sub-box">
+              <h5>技术与量化分析师 · <span class="muted">看空 (35/100)</span></h5>
+              <p>TSLA短线遭受重挫，股价跌破MA20及多条核心均线，短期均线空头排列加剧。布林带下轨（$342.56）附近面临生死考验，RSI14超卖但未现底背离，量化动能持续走弱。</p>
+              <ul><li>收盘价$349.02，单日大跌4.30%，5日累计跌幅达17.8% [S58]</li><li>乖离率显著偏负，Bias20达-10.19%，短线超卖严重但动能未见反转</li><li>20日年化波动率高达72.94%，下行风险和回撤压力未见见底信号</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>基本面与SEC分析师 · <span class="muted">中性 (45/100)</span></h5>
+              <p>由于SpaceX与Tesla合并谈判最终破裂，市场预期的强强联合溢价迅速消散。传统汽车制造与能源主业估值高企（Trailing PE达387.8），缺乏短期催化剂修补基本面盈利承压状态。</p>
+              <ul><li>SpaceX合并谈判破裂，消除了短期内的资本故事想象空间 [S107]</li><li>估值指标依旧极端，Trailing PE为387.8，Forward PE为161.21，盈利增速同比下滑43.6% [S62]</li><li>主业面临immense future cash burn（巨大未来现金流消耗）风险 [S108]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>新闻与舆情分析师 · <span class="muted">看空 (40/100)</span></h5>
+              <p>舆论核心完全聚焦于特斯拉与SpaceX合并流产事件。华尔街机构（如摩根士丹利、德意志银行）纷纷发声解析合并失败原因及后续对特斯拉现金流的压力，市场情绪由极度乐观转向戒备。</p>
+              <ul><li>媒体持续报道SpaceX合并谈判因价格分歧及市值差距告吹 [S105, S107]</li><li>分析师指出没有SpaceX兜底，特斯拉将独自面对高额资本开支与现金消耗压力 [S108]</li><li>情绪虽有部分散户尝试抄底，但机构普遍保持谨慎观望</li></ul>
+            </div>
+            
+                </div>
+              </details>
+            </section>
+            
+            <section class="card stock-card">
+              <div class="card-head">
+                <div>
+                  <h3>CRM <span class="muted">· Salesforce, Inc.</span></h3>
+                  <div class="muted">引擎: quant-fallback (LLM error fallback) · 空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50)</div>
+                </div>
+                <div class="score-wrap">
+                  <span class="badge badge-hold">观望</span>
+                  <span class="score-num">55<span>/100</span></span>
+                </div>
+              </div>
+              <p class="conclusion">CRM 综合评分 55/100（观望），处于下行趋势，理想关注区间 $167.04-$173.90，止损 $153.31。</p>
+              <div class="memory-pill">🕒 较上次 (2026-12-08 · 观望 @ $183.38) 涨跌 <strong>-4.70%</strong></div>
+              
+              <div class="sniper-grid">
+                <div><span class="lbl">最新收盘</span><strong>$174.77 <small class="neg">(-4.70%)</small></strong></div>
+                <div><span class="lbl">理想买点</span><strong>$167.04 - $173.90</strong></div>
+                <div><span class="lbl">止损防守</span><strong>$153.31</strong></div>
+                <div><span class="lbl">目标价位</span><strong>$220.00</strong></div>
+                <div><span class="lbl">盈亏比 / 仓位上限</span><strong>2.89:1 · 8%</strong></div>
+              </div>
+              <div class="advice-grid">
+                <div class="advice-box"><strong>空仓建议</strong><p>耐心等待回踩 $167.04-$173.90 区间企稳再分批介入，止损设于 $153.31。</p></div>
+                <div class="advice-box"><strong>持仓建议</strong><p>持仓可沿 MA20($193.66) 或止损位 $153.31 保护利润，目标看 $220.00。</p></div>
+              </div>
+              <details>
+                <summary>展开多空辩论、专家报告与检查清单</summary>
+                <div class="details-body">
+                  <h4>交易纪律检查清单</h4>
+                  <ul class="checklist"><li class="ck-warn"><strong>趋势与均线结构</strong> [WARN]: 下行趋势 (空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50))</li><li class="ck-warn"><strong>量能配合度</strong> [WARN]: 量比 0.87</li><li class="ck-pass"><strong>盈亏比评估</strong> [PASS]: 预期盈亏比 2.89:1</li><li class="ck-pass"><strong>短线防追高检查</strong> [PASS]: 5日乖离率 -3.06%, RSI14 28.8</li></ul>
+                  <h4>多空研究辩论 (势均力敌)</h4>
+                  <div class="debate-grid">
+                    <div class="bull-box"><strong>🐂 多头 (Bull)</strong><p>CRM 具备「下行趋势」结构与基本面/事件支撑，若回踩理想买点区间具备博弈赔率。</p><ul><li>RSI(14)=28.8 进入超卖区，存在技术反抽窗口[S60]</li><li>净利润率 21.2%，盈利能力强[S64]</li><li>ROE 达 19.0%，资本回报优异[S64]</li><li>利好消息：Is Globant (GLOB) Undervalued Following Its New AI Services Launch? (Simply Wall St.)[S88]</li></ul></div>
+                    <div class="bear-box"><strong>🐻 空头 (Bear)</strong><p>需警惕 CRM 的潜在回撤、估值兑现压力及宏观利率/VIX波动带来的估值压缩风险。</p><ul><li>股价位于 20 日均线 $193.66 下方，短期承压[S60]</li><li>MACD 柱状图为负 (-0.493)，短线动能偏弱[S60]</li><li>关注估值倍数变化及行业竞争格局演绎[S64]</li><li>负面/风险消息：Salesforce stock sinks 10% on weak earnings and revenue forecast - CNBC (CNBC)[S96]</li></ul></div>
+                  </div>
+                  <p class="muted"><strong>辩论裁决：</strong>综合技术(35)、基本面(78)与舆情(52)，当前多空博弈结论为「势均力敌」，总评分 55/100。</p>
+                  <h4>专家团队分项报告</h4>
+                  
+            <div class="sub-box">
+              <h5>技术与量化分析师 (Technical &amp; Quant) · <span class="muted">看空 (35/100)</span></h5>
+              <p>CRM 当前收报 $174.77 (-4.70%)，处于「下行趋势」状态，空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50)。</p>
+              <ul><li>RSI(14)=28.8 进入超卖区，存在技术反抽窗口[S60]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>基本面与SEC文件分析师 (Fundamentals &amp; SEC) · <span class="muted">看多 (78/100)</span></h5>
+              <p>Salesforce, Inc. 基本面与估值综合评分 78/100，前瞻PE 10.900975，目标价空间 44.38%。</p>
+              <ul><li>净利润率 21.2%，盈利能力强[S64]</li><li>ROE 达 19.0%，资本回报优异[S64]</li><li>前瞻市盈率 Forward P/E 10.9x，估值相对克制[S64]</li><li>华尔街一致性目标均价 $252.34（潜在空间 +44.4%）[S64]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>新闻与舆情分析师 (News &amp; Sentiment) · <span class="muted">中性 (52/100)</span></h5>
+              <p>聚合 12 条最新新闻/8-K公告，整体舆情「中性」(+0.08)。</p>
+              <ul><li>利好消息：Is Globant (GLOB) Undervalued Following Its New AI Services Launch? (Simply Wall St.)[S88]</li><li>利好消息：Salesforce (CRM) Unveiled Geminiforce For AI Workflows Across Enterprise Apps (Simply Wall St.)[S91]</li></ul>
+            </div>
+            
+                </div>
+              </details>
+            </section>
+            
+            <section class="card stock-card">
+              <div class="card-head">
+                <div>
+                  <h3>AVGO <span class="muted">· Broadcom Inc.</span></h3>
+                  <div class="muted">引擎: quant-fallback (LLM error fallback) · 空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50)</div>
+                </div>
+                <div class="score-wrap">
+                  <span class="badge badge-hold">观望</span>
+                  <span class="score-num">60<span>/100</span></span>
+                </div>
+              </div>
+              <p class="conclusion">AVGO 综合评分 60/100（观望），处于下行趋势，理想关注区间 $299.60-$314.79，止损 $271.12。</p>
+              <div class="memory-pill">🕒 较上次 (2026-12-08 · 观望 @ $312.04) 涨跌 <strong>+1.39%</strong></div>
+              
+              <div class="sniper-grid">
+                <div><span class="lbl">最新收盘</span><strong>$316.37 <small class="pos">(+1.39%)</small></strong></div>
+                <div><span class="lbl">理想买点</span><strong>$299.60 - $314.79</strong></div>
+                <div><span class="lbl">止损防守</span><strong>$271.12</strong></div>
+                <div><span class="lbl">目标价位</span><strong>$369.82</strong></div>
+                <div><span class="lbl">盈亏比 / 仓位上限</span><strong>1.74:1 · 8%</strong></div>
+              </div>
+              <div class="advice-grid">
+                <div class="advice-box"><strong>空仓建议</strong><p>耐心等待回踩 $299.60-$314.79 区间企稳再分批介入，止损设于 $271.12。</p></div>
+                <div class="advice-box"><strong>持仓建议</strong><p>持仓可沿 MA20($328.55) 或止损位 $271.12 保护利润，目标看 $369.82。</p></div>
+              </div>
+              <details>
+                <summary>展开多空辩论、专家报告与检查清单</summary>
+                <div class="details-body">
+                  <h4>交易纪律检查清单</h4>
+                  <ul class="checklist"><li class="ck-warn"><strong>趋势与均线结构</strong> [WARN]: 下行趋势 (空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50))</li><li class="ck-pass"><strong>量能配合度</strong> [PASS]: 量比 1.22</li><li class="ck-pass"><strong>盈亏比评估</strong> [PASS]: 预期盈亏比 1.74:1</li><li class="ck-pass"><strong>短线防追高检查</strong> [PASS]: 5日乖离率 -1.13%, RSI14 46.2</li></ul>
+                  <h4>多空研究辩论 (多头占优)</h4>
+                  <div class="debate-grid">
+                    <div class="bull-box"><strong>🐂 多头 (Bull)</strong><p>AVGO 具备「下行趋势」结构与基本面/事件支撑，若回踩理想买点区间具备博弈赔率。</p><ul><li>RSI(14)=46.2 处于健康偏强区间[S111]</li><li>营收同比增速 96.7%，成长动能突出[S112]</li><li>净利润率 42.7%，盈利能力强[S112]</li><li>利好消息：Broadcom CEO Hock Tan Is Only Counting on 60% of AI Data Centers Coming Online in 2028: Here&#x27;s Why AI Demand Will Get a &#x27;Haircut&#x27; (Benzinga)[S114]</li></ul></div>
+                    <div class="bear-box"><strong>🐻 空头 (Bear)</strong><p>需警惕 AVGO 的潜在回撤、估值兑现压力及宏观利率/VIX波动带来的估值压缩风险。</p><ul><li>股价位于 20 日均线 $328.55 下方，短期承压[S111]</li><li>中长期处于空头压制（MA50 &lt; MA200）[S111]</li><li>关注估值倍数变化及行业竞争格局演绎[S112]</li><li>舆情面暂无极端利空冲击，StockTwits近期20条(看多11/看空3)</li></ul></div>
+                  </div>
+                  <p class="muted"><strong>辩论裁决：</strong>综合技术(31)、基本面(90)与舆情(65)，当前多空博弈结论为「多头占优」，总评分 60/100。</p>
+                  <h4>专家团队分项报告</h4>
+                  
+            <div class="sub-box">
+              <h5>技术与量化分析师 (Technical &amp; Quant) · <span class="muted">看空 (31/100)</span></h5>
+              <p>AVGO 当前收报 $316.37 (+1.39%)，处于「下行趋势」状态，空头排列 (MA5&lt;MA10&lt;MA20&lt;MA50)。</p>
+              <ul><li>RSI(14)=46.2 处于健康偏强区间[S111]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>基本面与SEC文件分析师 (Fundamentals &amp; SEC) · <span class="muted">看多 (90/100)</span></h5>
+              <p>Broadcom Inc. 基本面与估值综合评分 90/100，前瞻PE 16.405046，目标价空间 60.39%。</p>
+              <ul><li>营收同比增速 96.7%，成长动能突出[S112]</li><li>净利润率 42.7%，盈利能力强[S112]</li><li>ROE 达 46.9%，资本回报优异[S112]</li><li>前瞻市盈率 Forward P/E 16.4x，估值相对克制[S112]</li></ul>
+            </div>
+            
+            <div class="sub-box">
+              <h5>新闻与舆情分析师 (News &amp; Sentiment) · <span class="muted">看多 (65/100)</span></h5>
+              <p>聚合 12 条最新新闻/8-K公告，整体舆情「偏多」(+0.62)。</p>
+              <ul><li>利好消息：Broadcom CEO Hock Tan Is Only Counting on 60% of AI Data Centers Coming Online in 2028: Here&#x27;s Why AI Demand Will Get a &#x27;Haircut&#x27; (Benzinga)[S114]</li><li>利好消息：Broadcom CEO Hock Tan Just Delivered Great News for AI Investors (Motley Fool)[S115]</li></ul>
+            </div>
+            
+                </div>
+              </details>
+            </section>
+            
+
+  <section class="card">
+    <h2>📚 数据来源索引</h2>
+    <ul><li><code>[S1]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">US Market Indices, VIX, Treasury Yields, Cross-Asset &amp; SPDR Sector ETFs</a> <span class="muted">(2026-12-09)</span></li><li><code>[S2]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/AAPL" target="_blank" rel="noopener">AAPL Historical OHLCV &amp; Options Chain</a> <span class="muted">(2026-12-09)</span></li><li><code>[S3]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/GOOGL" target="_blank" rel="noopener">GOOGL Historical OHLCV &amp; Options Chain</a> <span class="muted">(2026-12-09)</span></li><li><code>[S4]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/MSFT" target="_blank" rel="noopener">MSFT Historical OHLCV &amp; Options Chain</a> <span class="muted">(2026-12-09)</span></li><li><code>[S5]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/NVDA" target="_blank" rel="noopener">NVDA Historical OHLCV &amp; Options Chain</a> <span class="muted">(2026-12-09)</span></li><li><code>[S6]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/AAPL/key-statistics" target="_blank" rel="noopener">AAPL Valuation, Consensus &amp; Financial Metrics</a></li><li><code>[S7]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/NVDA/key-statistics" target="_blank" rel="noopener">NVDA Valuation, Consensus &amp; Financial Metrics</a></li><li><code>[S8]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/MSFT/key-statistics" target="_blank" rel="noopener">MSFT Valuation, Consensus &amp; Financial Metrics</a></li><li><code>[S9]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/GOOGL/key-statistics" target="_blank" rel="noopener">GOOGL Valuation, Consensus &amp; Financial Metrics</a></li><li><code>[S10]</code> <strong>Zacks</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/bull-day-two-interactive-ttwo-080000264.html" target="_blank" rel="noopener">Bull of the Day: Take-Two Interactive (TTWO)</a> <span class="muted">(2026-12-10T08:00)</span></li><li><code>[S11]</code> <strong>TheStreet</strong>: <a href="https://www.thestreet.com/investing/stocks/investors-are-bailing-on-marvell-but-its-ceo-isnt" target="_blank" rel="noopener">Investors are bailing on Marvell, but its CEO isn&#x27;t</a> <span class="muted">(2026-12-10T02:03)</span></li><li><code>[S12]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/technology/ai/articles/core-scientific-corz-names-brittany-011745233.html" target="_blank" rel="noopener">Core Scientific (CORZ) Names Brittany Miller COO For AI Data Center Push</a> <span class="muted">(2026-12-10T01:17)</span></li><li><code>[S13]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/two-interactive-software-ttwo-bringing-011706996.html" target="_blank" rel="noopener">Take Two Interactive Software (TTWO) Is Bringing Grand Theft Auto VI To Smart TVs</a> <span class="muted">(2026-12-10T01:17)</span></li><li><code>[S14]</code> <strong>MarketBeat</strong>: <a href="https://www.marketbeat.com/instant-alerts/event-microsoft-says-large-copilot-deployments-rose-eightfold-as-companies-embrace-ai-2026-12-09/?utm_source=yahoofinance&amp;utm_medium=yahoofinance" target="_blank" rel="noopener">Microsoft Says Large Copilot Deployments Rose Eightfold as Companies Embrace AI</a> <span class="muted">(2026-12-10T00:13)</span></li><li><code>[S15]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/microsoft-security-shock-puts-check-221100798.html" target="_blank" rel="noopener">Microsoft Security Shock Puts Check Point Stock In Focus</a> <span class="muted">(2026-12-09T22:11)</span></li><li><code>[S16]</code> <strong>Motley Fool</strong>: <a href="https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-nasdaq-gains-as-micron-soars-11-despite-fed-s-warning-of-more-rate-hikes/" target="_blank" rel="noopener">Stock Market Today, Dec. 9: Nasdaq Gains as Micron Soars 11% Despite Fed&#x27;s Warning of More Rate Hikes</a> <span class="muted">(2026-12-09T22:01)</span></li><li><code>[S17]</code> <strong>TipRanks</strong>: <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQMTRLTXQ2S1hTV3Z3WDBHd1dyR3pfWVBBVmxGek0xZ3pZR3RwcU4zRlQtRmhUUnJVSEZ2eWEzMjEzM3dQOHU2QmQzbXNjV09PZHJEWm1JSF9TNTc0dGFFRVpnVUZsM0xZNllwTEpoQjRMOVl3aDFRYXg4Q2sxTjE3Q2dCUE1vMi1nSkQ0aVlBejZvdmc2Z1Njak9POTBfV1JSbWlYanVqSFNsM0pselR6UA?oc=5" target="_blank" rel="noopener">Microsoft Stock (NASDAQ:MSFT) Sinks as it Warns About New AI-Only Language: Neuralese - TipRanks</a> <span class="muted">(2026-12-09 18:14)</span></li><li><code>[S18]</code> <strong>Benzinga</strong>: <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxOaG9LRFo3THFDdlJRV2FDMmhjR05vMzZNNFB6RFp5UkpQN2J4emk2M2JSWUpPZVNuQUU5NW1uVmJIZTVTZncyczd1TTlJeXB1dlE2bXV2NWF0dmlVb1ppRWRzZUtPdUljc0ozQnZYR2RaQkNuYVg5cWcxaWlPbzVkLXZQOVNqc3ZaNFF4WWFHdnd5OGNMOGkwTEt1Z1ZsZWc?oc=5" target="_blank" rel="noopener">Microsoft Stock Jumps: What&#x27;s Happening? - Benzinga</a> <span class="muted">(2026-12-08 16:34)</span></li><li><code>[S19]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxQWkFMUURWU1NkRHQtT3lpM0N5bF9jQWs4QkxiS2hyRUVoU21RdFEtS1lCQkdXUnNrUlVYRkhhbFVPMV9OREduSUQ3UGF3RWdOYzlTczBteGl1U3NPTXhMOEtXeWhXdmVxQS1lQTZZN1I4c2l3WUVRdW9hNGdMTTBGck5DaUV5a0UtR2tucWFyelpINmtLZG9qMG5DRFM?oc=5" target="_blank" rel="noopener">Microsoft (MSFT) Stock Dips While Market Gains: Key Facts - Yahoo Finance</a> <span class="muted">(2026-12-09 21:45)</span></li><li><code>[S20]</code> <strong>Seeking Alpha</strong>: <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxOOTZiUndhWk8wVWZLanQ4VllqTjVob2dYQ3E4V2dRUUlUamQxUGFkLTZpeHhrZk4ybkF5Ykl2Nkh0SVY3eVFGcmxMWGZfX3pCQzhjOXZ4LUxpZ19IaGJ6dU5NUFlJU0pzZXV3UHRVVE9udF9OdWUwcnhZQXRMNk00Uk53SmZINDZ3dGFwRlMycGl0eWFZYUtn?oc=5" target="_blank" rel="noopener">Microsoft shares fall as Cleveland Research highlights Microsoft 365, Copilot concerns (MSFT:NASDAQ) - Seeking Alpha</a> <span class="muted">(2026-12-09 16:36)</span></li><li><code>[S21]</code> <strong>TipRanks</strong>: <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQWkdYSDhkdU81ZHNnRDZfREtxRXE0enkxV1BQSGJuMmZ6WW5FcGtNbDZCUml0OUl5R1hrRWRNV3A2RWJId2lTbVFwZjhoRHMtTGswS2Y2ZVFfc1lRM0pJMjZMZERPUk0zNFp0R1d6bklRcW5ab3BVTUt4N1RzamgzTUhKYWl3YUxLZ2p6ZkdtVjNJdHNkLXBJaUpDWTNNaXFLVi11WUpSampMaUw1dUR1LUNISQ?oc=5" target="_blank" rel="noopener">Brad Reback Believes He Knows Cause of Microsoft Stock (NASDAQ:MSFT) Losses This Month - TipRanks</a> <span class="muted">(2026-12-07 18:03)</span></li><li><code>[S22]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/technology/article/nvidia-files-delayed-10-q-revealing-multiple-securities-lawsuits-related-to-megaspeed-jensen-huangs-salary-falls-to-1-221136843.html" target="_blank" rel="noopener">Nvidia files delayed 10-Q revealing &#x27;multiple securities lawsuits&#x27; related to Megaspeed, Jensen Huang&#x27;s salary falls to $1</a> <span class="muted">(2026-12-09T21:57)</span></li><li><code>[S23]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/technology/article/nvidia-lists-losing-jensen-huang-investigations-as-new-risk-factors-in-delayed-10-q-filing-224819578.html" target="_blank" rel="noopener">Nvidia lists losing Jensen Huang, investigations as new risk factors in delayed 10-Q filing</a> <span class="muted">(2026-12-09T22:48)</span></li><li><code>[S24]</code> <strong>Yahoo Finance Video</strong>: <a href="https://finance.yahoo.com/video/nvidia-board-cuts-ceo-jensen-huangs-salary-to-1-amid-investigations-221408494.html" target="_blank" rel="noopener">Nvidia board cuts CEO Jensen Huang&#x27;s salary to $1 amid investigations</a> <span class="muted">(2026-12-09T22:14)</span></li><li><code>[S25]</code> <strong>Yahoo Finance Video</strong>: <a href="https://finance.yahoo.com/video/the-feds-rate-hike-puts-ais-debt-fueled-boom-under-pressure-220545128.html" target="_blank" rel="noopener">The Fed&#x27;s rate hike puts AI&#x27;s debt-fueled boom under pressure</a> <span class="muted">(2026-12-09T22:05)</span></li><li><code>[S26]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/technology/article/how-nvidias-chips-move-across-the-world-203746274.html" target="_blank" rel="noopener">How Nvidia&#x27;s chips move across the world</a> <span class="muted">(2026-12-09T20:37)</span></li><li><code>[S27]</code> <strong>Yahoo Finance Video</strong>: <a href="https://finance.yahoo.com/video/deirdre-bosa-on-what-the-feds-25-bps-hike-means-for-ai-stocks-212403622.html" target="_blank" rel="noopener">Deirdre Bosa on what the Fed&#x27;s 25 bps hike means for AI stocks</a> <span class="muted">(2026-12-09T21:24)</span></li><li><code>[S28]</code> <strong>Yahoo Finance Video</strong>: <a href="https://finance.yahoo.com/video/trump-weighs-in-on-interest-rate-decision-ai-concerns-piling-up-nvidia-faces-test-with-auditor-184053741.html" target="_blank" rel="noopener">Trump weighs in on interest rate decision, AI concerns piling up, Nvidia faces test with auditor</a> <span class="muted">(2026-12-09T18:40)</span></li><li><code>[S29]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxNb1Jpd1Y5YmtZaUo2TUJ4bzFuYWd4bHQ1bE84eGc0X1VZWlFzZ2g3RjFQMGh3MUtXUlVyU0FHUURZV3V5ZVRFQlB3RFdrTlNSVkhJRXhwbDZWdnBjdzFzVmxudG52ZUJhaDdfVEl1bkdaSnpwUi1Yc3gxeFVTUHpXbTQwbEptWkhWTEFHai1HdTRhN2Nqbk1sSlFVd0FqWkxJYTAxYm50QzBQdjVCS0x2TF9BbDhGXzRTUjRXRkRSS2xkcTBRbG1mTXV2RXo1Q1UwdW1vSkRMVkVDSEM0dFE?oc=5" target="_blank" rel="noopener">Nvidia stock poised to snap 5-day losing streak as investors await financial 10-Q report - Yahoo Finance</a> <span class="muted">(2026-12-09 15:02)</span></li><li><code>[S30]</code> <strong>Investor&#x27;s Business Daily</strong>: <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPaFZ2cnQ1dlY2QzZSNFJoSVFpVzNkQ3RzbXY3VmtKYjNqaU54dTNoYU5GVE9yOEs5UUdVZ3lhS3R2SXJReWxqLTFXTHJZTFlaam55RWE5TVZFQXlUcmtOeERfa0xFeUJ4R2sxLUs3RDBvRG9saGFfd3RPX1JwSDVzdlc2WkVuMUx4RXBxU1VJMDlVWE5zS2VNVnY3RjdNZUduVWpSZXFxMkRwODhnNDRWUERxdko5RTZOVDBoWUk1Tkl5WHZjby1B?oc=5" target="_blank" rel="noopener">Dow Jones Futures Fall; Nvidia Files 10-Q, Broadcom Earnings Strong After Stocks Erase Fed Losses - Investor&#x27;s Business Daily</a> <span class="muted">(2026-12-10 04:08)</span></li><li><code>[S31]</code> <strong>CNBC</strong>: <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOd1V3S1YwcG9LbU13T3F5ellfWUNjbWwxLWs4Y2lYalVHaURCM0xfTTRDSzg2QnlPSTY4N2RXU1hlajNWNHQzZHZvRGdyV0YzZ0VsWkpLY2NvbU1SQ0IxMGhBNTJVMkgxRFBUOEJwbzRlUkl0QnI5NDg2QkJPbllWODB0MEpoYzVNNlA5Y24zT0liUdIBlwFBVV95cUxQRGJhYlFoTEozZ3BXOUVLVW5QUWQ2ZXp4c2hpZEEya2c0dzB0WDQwM0gtdnI1dmdYSDNBVHRBb3RsUEVkVEtXT0tTRUN3cGhuZndxVWJtdVZhd3d5M0J4dkdEeUJvSWE3eVJxVmZmZFNWcUx2UHI0WUNFSklyaHRlSU5ud3dneThRcHh2RHRuNnEtYjAxb0Jz?oc=5" target="_blank" rel="noopener">Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed and others - CNBC</a> <span class="muted">(2026-12-09 21:42)</span></li><li><code>[S32]</code> <strong>Barron&#x27;s</strong>: <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE1fZkk3ZTQ1SkpPbERKdU1EeDE3cS1PN0VXenMxNHZLc19IZS1nWVRLNTcwdm5lRHpPWVZTZncxcGctajZBb0lXZFIwTFpIZmVLNFBPMldaUUItd1FDQ0xsTG9PQ1VGYXRTd2JEMG1sMWh4bnRuMG1od3E2emctZw?oc=5" target="_blank" rel="noopener">Nvidia’s 10-Q and Huang Baggage Are ‘Distractions,’ Why the Stock Will Still Double - Barron&#x27;s</a> <span class="muted">(2026-12-09 17:45)</span></li><li><code>[S33]</code> <strong>Nasdaq</strong>: <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNdERieVlGdktkdDZUSzBLTUJsMlA5OWl0YTVFOWx4UWN3RFNMaUtqcXBpRlRmNHpRS05PWXh1Q0VYbU9Ic2ozVldfMHBBMDVPYUctSTJuZ3NVZVJGMHpqdzNGTFBUVENsMDU2MWV2bEMtVG5GVmFwa19HcHNCNUlhM1RmclpzNFJsZWlLNVpHaVA0VFd0eVhqZHcyNTQxZmVrZG9yV2Z1czlnWmtwLVhQd2dLOA?oc=5" target="_blank" rel="noopener">Here’s How Much Nvidia Stock Will Be Worth by the End of 2027, According to Wall Street Analysts - Nasdaq</a> <span class="muted">(2026-12-09 15:05)</span></li><li><code>[S34]</code> <strong>Oilprice.com</strong>: <a href="https://finance.yahoo.com/energy/articles/google-backs-upgrade-16-hydropower-081500774.html" target="_blank" rel="noopener">Google Backs Upgrade of 16 Hydropower Plants in Japan</a> <span class="muted">(2026-12-10T08:15)</span></li><li><code>[S35]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/fervo-energy-frvo-could-55-081256111.html" target="_blank" rel="noopener">Fervo Energy (FRVO) Could Be 55% Undervalued Following Its Google Power Deal</a> <span class="muted">(2026-12-10T08:12)</span></li><li><code>[S36]</code> <strong>Stocktwits</strong>: <a href="https://stocktwits.com/news-articles/markets/equity/morningstar-sees-value-in-avgo-mrvl-amat-stocks-communication-services-and-technology-most-undervalued/cN5ZHoVR9Dx" target="_blank" rel="noopener">Morningstar Sees Value In AVGO, MRVL, AMAT Stocks: ‘Communication-Services And Technology Most Undervalued’</a> <span class="muted">(2026-12-10T07:38)</span></li><li><code>[S37]</code> <strong>Zacks</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/zacks-earnings-trends-highlights-nvidia-052500450.html" target="_blank" rel="noopener">Zacks Earnings Trends Highlights: Nvidia Micron and Alphabet</a> <span class="muted">(2026-12-10T05:25)</span></li><li><code>[S38]</code> <strong>Motley Fool</strong>: <a href="https://www.fool.com/investing/2026/12/09/anthropic-is-public-but-its-still-losing-money-this-1-profitable-ai-stock-is-the-safer-way-to-play-2027/" target="_blank" rel="noopener">Anthropic Is Public, but It&#x27;s Still Losing Money. This 1 Profitable AI Stock Is the Safer Way to Play 2027.</a> <span class="muted">(2026-12-10T04:26)</span></li><li><code>[S39]</code> <strong>Stocktwits</strong>: <a href="https://stocktwits.com/news-articles/markets/cryptocurrency/btc-coin-mstr-asst-hood-jump-google-research-bitcoin-quantum-threat/cN5ZZsIR9DB" target="_blank" rel="noopener">BTC, COIN, MSTR, ASST, HOOD Jump: Google Research Says Bitcoin Quantum Threat Requires 13 Machines Yet To Be Developed</a> <span class="muted">(2026-12-10T01:26)</span></li><li><code>[S40]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxONnRlOUR0VEJvdEVrTzZqcUJWQ0hFYjhmU2xnbF8tb082T0pqaFdwR0ZobjlKanhkQzVvdk9ydk10by0wczlDRXU3cDNYQTViUVRpYW1hbi1lNV90eWx3LTlOMFdsLU94clpjaGhwV0w5N2hwVjF3LXF2ak9zekEyMWlZWmNVTDZwV0Z3VW1IaG14SnFWV3c?oc=5" target="_blank" rel="noopener">Is Alphabet Inc. (GOOGL) One of the Best AI Investments to Buy for 2027? - Yahoo Finance</a> <span class="muted">(2026-12-09 22:48)</span></li><li><code>[S41]</code> <strong>The Motley Fool</strong>: <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQT0pfTk1FVGVEVjZKYWpmMDdrWTVZVlR2OEhLR0NRX0hhUEVZSER3RWl3Y2l1Y1p0dWJiZG5DakNqR3B0X1piWk0xS2Rlc3FJc003V3hBNkMxTTlYbWIxWDdMOFIwMFZsT3c3NVZjT3FRdVNJUDRtMlVhQzZRNjhsa2hyLWhoUzltTVBXaEU2TlVCQXcwakpZZTB1U0hfU2FYaE9oMG9odHBoMGc?oc=5" target="_blank" rel="noopener">Prediction: This Will Be Alphabet&#x27;s Stock Price at the End of 2027 - The Motley Fool</a> <span class="muted">(2026-12-09 18:05)</span></li><li><code>[S42]</code> <strong>TradingView</strong>: <a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxPcGY1Vjg0NThCZ0hCOF94XzlEaE9TcGJWVjdpYjUzeUUtQUplY3ZxeHNPdlNtR3RFYmxrZnEwSkFHeTFCSG4xNkhpVllLblluakV0b0x0RUk4MUdNM1NkRXdsOUttWUpwcWloVlRPM1loRUZCZWNVazZEVEs1dUVZSmotMzd1MnNGOTdjY29XX3VmM1pOcFBnaDNmTEQ2dGhpanBkZk5QWWUxUjZ4SE1rWTRHZXJJRGJpb2FPSzhLbkhXQjNVYk1uWQ?oc=5" target="_blank" rel="noopener">Key facts: Alphabet posts $112B profit; Gemini rollout; permit rejected - TradingView</a> <span class="muted">(2026-12-10 08:00)</span></li><li><code>[S43]</code> <strong>Investor&#x27;s Business Daily</strong>: <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPX2VWUkcyQmRTMGlvOUkwaHZsVDljcDJOXzNEYl9JTktjcWNqd3BNM05URFJvMnRvb0ZKY3QycVNJaV9LSFBDZmRKMlBoRFpMMHBtS2ZuY0xqMkRBcFBkSFVZTmxwaFI3TW1BLTlHNE9SREtRTXM5eHNhaDRoOGt1VTJEd1IwdnE5UmdZYmpyWHNvZkZUMjRpMzU4SQ?oc=5" target="_blank" rel="noopener">Google Quantum Computing Push Advances With MIT Deal. IBM On Deck. - Investor&#x27;s Business Daily</a> <span class="muted">(2026-12-09 17:09)</span></li><li><code>[S44]</code> <strong>Moomoo</strong>: <a href="https://news.google.com/rss/articles/CBMixwNBVV95cUxPNVRfRTNNS0ZUWGFlUzR5Rl9oSDJtTDhiU21QRnNna0Q0TTFqc2l0LV9DYkhGWUdsVkhycWVTV3E5ZXZCbUx5dmdQRFdwY3ZramVGakpNbUltQjFTVW9JV2EyUW9yUGU5QUIxRnpLcTlGTlFfclZIa2xDV1czM1F2ZTB6NUlvVXFLbTlwVmVrU05QWnFFbjB0S1FtNHFHdl9kUm9PeDJKekFQQ2NSZU5YVXZpUVZLbTFWM2tWUzExdXNiaFRxRzhMTkZOcERJb0tFM2pPQWVOdHZ4YVRZbFRzb2ZqMkpJM2J3am9ERVZ5cmdjaVFDVlRxdjFoV2hXMEFORmswQzlPSnB1NE9kMFRYYTByMlZpR3VyMHc1RUFlRmJoWTJPdkJtaGYyeFhRWW43TmVyWlF4RVdCUzgyXzFTU2I2eFZnMHhqQS1Vb2t0MHdkRGxYQ1V4alJNb3JGSjUwbWtEdVBvWTNiY1cycnZZc05FM2ZWb1FFbEItZFBWelVQQkJtZ1Z4SE9GbExRM1hRUTlJRTZkTkRlNXpaVGc3OTE2OU5IMkxoa1gyUkFUbWpPSk9scENzcDZ5TVBPbE02RkFtcEE4RQ?oc=5" target="_blank" rel="noopener">Alphabet-A (GOOGL) Stock Forum and Discussion - Moomoo</a> <span class="muted">(2026-12-08 18:55)</span></li><li><code>[S45]</code> <strong>Stocktwits</strong>: <a href="https://stocktwits.com/news-articles/markets/equity/apple-and-gta-6-maker-take-two-analyst-december-stocks-to-sell/cN5ZD4YR9xb" target="_blank" rel="noopener">Apple And GTA 6 Maker Take-Two Are Among This Analyst’s December Stocks To Sell — Here’s Why</a> <span class="muted">(2026-12-10T08:34)</span></li><li><code>[S46]</code> <strong>Stocktwits</strong>: <a href="https://stocktwits.com/news-articles/markets/equity/tsmc-november-sales-jumps-64-but-stock-keeps-sliding/cN5ZH3OR9Du" target="_blank" rel="noopener">TSMC November Sales Jumps 64%, But Stock Keeps Sliding</a> <span class="muted">(2026-12-10T07:17)</span></li><li><code>[S47]</code> <strong>Insider Monkey</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/why-billionaire-richard-chilton-betting-225148825.html" target="_blank" rel="noopener">Why Is Billionaire Richard Chilton Betting $127 Million on Cintas Corporation (CTAS) Stock?</a> <span class="muted">(2026-12-09T22:51)</span></li><li><code>[S48]</code> <strong>Insider Monkey</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/mastercard-incorporated-ma-one-best-225051509.html" target="_blank" rel="noopener">Is Mastercard Incorporated (MA) One of the Best Payment Stocks to Buy for 2027?</a> <span class="muted">(2026-12-09T22:50)</span></li><li><code>[S49]</code> <strong>Insider Monkey</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/why-apple-inc-aapl-attracting-224958601.html" target="_blank" rel="noopener">Why Is Apple Inc. (AAPL) Attracting Billionaire Investors Despite Its Expensive Valuation?</a> <span class="muted">(2026-12-09T22:49)</span></li><li><code>[S50]</code> <strong>Insider Monkey</strong>: <a href="https://finance.yahoo.com/technology/ai/articles/alphabet-inc-googl-one-best-224852642.html" target="_blank" rel="noopener">Is Alphabet Inc. (GOOGL) One of the Best AI Investments to Buy for 2027?</a> <span class="muted">(2026-12-09T22:48)</span></li><li><code>[S51]</code> <strong>Insider Monkey</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/why-billionaire-richard-chilton-betting-224809852.html" target="_blank" rel="noopener">Why Is Billionaire Richard Chilton Betting Nearly $168 Million on Amphenol Corporation (APH)?</a> <span class="muted">(2026-12-09T22:48)</span></li><li><code>[S52]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQeVFBYlJLdnRQcnRFV3VsemdHZmRleF82eWM1dlV3M0RUMGdVb2RMekhXZE9jTXNiSmpNZXMyaVdZb3ZUVUhpcVFOMW1ORExxWExjVnNadkF1X3IwSnpRNk5wSTdvVHZLa3NiWjRlNG9oYVJzNXJGRl8xTDR5LTk0ZEFETkUxaXlCa1hWbHJvN1FfbDh2YlQwQVJmSW1zUG5DbUE?oc=5" target="_blank" rel="noopener">Apple Stock Could Be Approaching a Major Turning Point. Here’s My Price Prediction - Yahoo Finance</a> <span class="muted">(2026-12-09 14:33)</span></li><li><code>[S53]</code> <strong>Decrypt</strong>: <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE1XQlpvVTZjT0MxSTFxWFJFeVFyM2N0NzFPR19hMWJObHlpUG5sb1hJNlFOaFNGMmdiX1Z1VDR6Uy1qZUxoanBPX0M1ZkRnc2JnYUhhd28yaHRFX2VROTFVeVB0Z0NkSHZqa09KejFNb2Z1YnRqcGhlX1doNA?oc=5" target="_blank" rel="noopener">Apple (AAPL) closes above ___ on December 9? - Decrypt</a> <span class="muted">(2026-12-08 13:00)</span></li><li><code>[S54]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOcEwzSXZtOXlRS3ZZUjJUcC1rNUI0OWI4TG5LMktIcU1GaXJ0UkJMX3ZQeEM1dnRFSHc1cnBhT3p0ZXNqX2wxTjFGYW5MeGIzYllUOERfWmYxUnFwVS1Za3JzNU8wU3cyQmNKdE5FSkhyTnFZTklwWkE4eV9xbXZBb2lEd3FXeWVoZUh1ODlXc3BBeDBsVDN4RFVNZ0pYdw?oc=5" target="_blank" rel="noopener">Apple (AAPL) Is Fast Tracking A HomeView Robot For 2027 - Yahoo Finance</a> <span class="muted">(2026-12-09 16:10)</span></li><li><code>[S55]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxOeEM0OTFvQ3c1RnhaNG1wU1B4QnJsVlNqMjhwU3dTejg1TVZOVi1EamdoQ0JPVjBoa0ZuVlR2bTdFV0k3eDY1dzZPQ00wZ2l2YWJwZUhkY2J3emtwRnZLMUZxUERPdU4xZ1M1US1zMnhDODlpTWpHZ1hxN0lhbnNsb2NYcnE5NlRHdGhZSmgzMUd5RlptLVcycmpETlJrdzd6ckNQTndkZ0RTVmw5V0s2Uzljdy15U1RJaGNfMTZTdGtGZkdsU3J1QTRrN21xVGxaUDBOa2JyOXRMUFNVYUVBSVZINnA?oc=5" target="_blank" rel="noopener">Is Apple the new Coca-Cola? Wall Street analyst gives tech stock a surprising new label. - Yahoo Finance</a> <span class="muted">(2026-12-07 12:22)</span></li><li><code>[S56]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPZ0JJYUk0eWdRNGlaYkZaeFlWNU11YkVPYVpLQVF4YmtUYW1WdUFNV3gzdGRoTF9Yb1lBaGg2b3ZVVHFOM2JVN3dwUUU2M1dUcG8zdkItZDBQNzZPTXpsbmVmUnR3Z0FnT2pjZFNBMWlGMHlqNWlzQk9PbnZtSGV4b3JoNm1pVGtMNDR0cTlBang4OGlQOVY4?oc=5" target="_blank" rel="noopener">Apple (AAPL) Faces IPhone Duo Repair Part Shortages Six Weeks After Launch - Yahoo Finance</a> <span class="muted">(2026-12-06 15:09)</span></li><li><code>[S57]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/AMZN" target="_blank" rel="noopener">AMZN Historical OHLCV &amp; Options Chain</a> <span class="muted">(2026-12-09)</span></li><li><code>[S58]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/TSLA" target="_blank" rel="noopener">TSLA Historical OHLCV &amp; Options Chain</a> <span class="muted">(2026-12-09)</span></li><li><code>[S59]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/META" target="_blank" rel="noopener">META Historical OHLCV &amp; Options Chain</a> <span class="muted">(2026-12-09)</span></li><li><code>[S60]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/CRM" target="_blank" rel="noopener">CRM Historical OHLCV &amp; Options Chain</a> <span class="muted">(2026-12-09)</span></li><li><code>[S61]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/AMZN/key-statistics" target="_blank" rel="noopener">AMZN Valuation, Consensus &amp; Financial Metrics</a></li><li><code>[S62]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/TSLA/key-statistics" target="_blank" rel="noopener">TSLA Valuation, Consensus &amp; Financial Metrics</a></li><li><code>[S63]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/META/key-statistics" target="_blank" rel="noopener">META Valuation, Consensus &amp; Financial Metrics</a></li><li><code>[S64]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/CRM/key-statistics" target="_blank" rel="noopener">CRM Valuation, Consensus &amp; Financial Metrics</a></li><li><code>[S65]</code> <strong>Retail Insight Network</strong>: <a href="https://www.retail-insight-network.com/news/amazon-widens-same-day-grocery-delivery/" target="_blank" rel="noopener">Amazon widens same-day grocery delivery to 3,000-plus US cities and towns</a> <span class="muted">(2026-12-10T09:29)</span></li><li><code>[S66]</code> <strong>Motley Fool</strong>: <a href="https://www.fool.com/investing/2026/12/10/is-buying-amazon-stock-now-a-brilliant-move-or-a-disaster-waiting-to-happen/" target="_blank" rel="noopener">Is Buying Amazon Stock Now a Brilliant Move or a Disaster Waiting to Happen?</a> <span class="muted">(2026-12-10T08:35)</span></li><li><code>[S67]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/3-cash-flow-stocks-48-081337251.html" target="_blank" rel="noopener">3 Cash Flow Stocks With Up To 48% Discount To Fair Value</a> <span class="muted">(2026-12-10T08:13)</span></li><li><code>[S68]</code> <strong>The Wall Street Journal</strong>: <a href="https://www.wsj.com/politics/policy/mamdani-and-nyc-council-agree-on-bill-set-to-upend-amazon-delivery-business-12eed28b?siteid=yhoof2&amp;yptr=yahoo" target="_blank" rel="noopener">Mamdani and NYC Council Agree on Bill Set to Upend Amazon Delivery Business</a> <span class="muted">(2026-12-10T05:40)</span></li><li><code>[S69]</code> <strong>Motley Fool</strong>: <a href="https://www.fool.com/earnings/takeaways/2026/12/09/synopsys-3-key-takeaways-for-long-term-investors/" target="_blank" rel="noopener">Synopsys: 3 Key Takeaways for Long-Term Investors</a> <span class="muted">(2026-12-10T04:39)</span></li><li><code>[S70]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/technology/ai/articles/fortinet-ftnt-unveils-ai-security-031240551.html" target="_blank" rel="noopener">Fortinet (FTNT) Unveils New AI Security Tools For Cloud Workloads</a> <span class="muted">(2026-12-10T03:12)</span></li><li><code>[S71]</code> <strong>TheStreet</strong>: <a href="https://www.thestreet.com/technology/ibm-aws-quantum-encryption-fix" target="_blank" rel="noopener">Tech giant that warned about your passwords now sells the fix</a> <span class="muted">(2026-12-10T02:47)</span></li><li><code>[S72]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5wLXdlSm5MT0hsWEI2RjNWUHB6R3FYWEYzbi0ydDM4NGFScjNIZmYwYlpGQzRVWmdrVHJHcnRJdFdrMkxFczJqYnE2VFNWQQ?oc=5" target="_blank" rel="noopener">META_TITLE_QUOTE - Yahoo Finance</a> <span class="muted">(2026-12-10 09:53)</span></li><li><code>[S73]</code> <strong>Business Insider</strong>: <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpemVOOTNqMjU5LXluNW1PakI2Q01ncWRhOGl3enJjQkVrRklTenpSOXg5cmFVWng3NFNoS0hrVk54ZlNQSWZPb0YzUlA5c2paU2J1LWRMaGN0d3FodHB0U0VOSVp5emxh?oc=5" target="_blank" rel="noopener">Amazon.Com Inc (AMZN) Stock Price and Data - Business Insider</a> <span class="muted">(2026-12-07 14:32)</span></li><li><code>[S74]</code> <strong>InsuranceNewsNet</strong>: <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxNQ3k4bXdvVkxvcUU0UG5RX3lyb29TemtNOXQzbUFVLVB2YVl5UFBHM2pZX095aUdJb0JENVVnRUhMdGxXb0Z0bEttOTRhSWVRenA5eGNISm9ubE16cVZxN09GM1pjOU5WUGhSUXlzbG9DWWR1dEtvTC1rejlUX19aWmRsNnEtS0pjaFpMUUN5WDJkU29DalB2YnhDU3NXWTljSG9XbUVlS3AtZUdLZ0hPVXhzRnMwVXc?oc=5" target="_blank" rel="noopener">Amazon.com, Inc. $AMZN Stock Holdings Trimmed by Impax Asset Management Group plc - InsuranceNewsNet</a> <span class="muted">(2026-12-06 15:53)</span></li><li><code>[S75]</code> <strong>Moomoo</strong>: <a href="https://news.google.com/rss/articles/CBMimwJBVV95cUxQdmJpaTFBcE12Vkhja1FmeGwtM2ZSZTVCaXpaRXhJSlY2S2pkQUF5dmc4bjc3TVZhclpqRkltYWU5WDIzTGloS0FyY1Z4UHEtWDB3c1h5SG9zYXdBOE4za2JZZjBsUlprdS1tOHFxU1VGZnktTjNKUnBsaW5EcW82Y3hGXzQ5UmZYVU5uQ19qUC1FelhYODQwU213S3lRdkF3RkxoVElNS1hHNFZYdk5IYkhTZTJ5T2puMS1YZzJ3cXpfWjNMeVBvLW5ZTDgtZURCMUZEV0dGWUs1MlpKZ2NkaDlZT19SNTVUa0NUeWFFdVZlUW55MnhabkpHTWpFQmYxVEdwYmF1QzRwWDRpWWZoVFpZd1RQaUZNakNB?oc=5" target="_blank" rel="noopener">Amazon(AMZN) Stock Price Today | Quotes &amp; News - Moomoo</a> <span class="muted">(2026-12-08 21:00)</span></li><li><code>[S76]</code> <strong>TradingView</strong>: <a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxQbUt0RGUyTUhHRGFKOGpaLWRYdnRYYlI5dTdzYU51UWJOcExLeWhmWHdGcXZsOEdlTklPS0FNdlJlczFQTHFUZ1RSaHZCZFdjN1FhOWlTdGpKeXk4N0ZYZE9pRVM4VU5XRUFLWTQ5dm5mOGZ5cVRJd3pLaFJ0c2hQOGNiNlFPNXZfR2JwVG9MT2VtU1dYaTBMalpCbDZEVDg4eW9jV1dWVm1EdDZnemtvczEwUTRfMEt1RWMyelN1T1BBMC1NdVF0N214X0YzTmgxanNfbzhCV1pGOHRPeWszcHh1UlYxdWNEeHc?oc=5" target="_blank" rel="noopener">TD Cowen Names AMZN Stock Its Top 2027 Mega-Cap Internet Pick — Here’s What The Analyst Expects - TradingView</a> <span class="muted">(2026-12-07 11:43)</span></li><li><code>[S77]</code> <strong>International Business Times</strong>: <a href="https://www.ibtimes.com/uk-antitrust-probe-meta-whatsapp-ai-assistants-3810702" target="_blank" rel="noopener">Meta Faces UK Antitrust Probe Over Alleged Restrictions on Rival AI Assistants in WhatsApp</a> <span class="muted">(2026-12-10T01:34)</span></li><li><code>[S78]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/markets/article/broadcom-gives-upbeat-outlook-tops-revenue-and-earnings-estimates-213922487.html" target="_blank" rel="noopener">Broadcom gives upbeat outlook, tops revenue and earnings estimates</a> <span class="muted">(2026-12-09T18:34)</span></li><li><code>[S79]</code> <strong>Zacks</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/meta-platforms-meta-stock-sinks-214505599.html" target="_blank" rel="noopener">Meta Platforms (META) Stock Sinks As Market Gains: Here&#x27;s Why</a> <span class="muted">(2026-12-09T21:45)</span></li><li><code>[S80]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/technology/ai/articles/meta-platforms-meta-moves-deeper-211330219.html" target="_blank" rel="noopener">Meta Platforms (META) Moves Deeper Into AI Coding Tools</a> <span class="muted">(2026-12-09T21:13)</span></li><li><code>[S81]</code> <strong>TipRanks</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/cathie-wood-ark-invest-buys-203553332.html" target="_blank" rel="noopener">Cathie Wood’s ARK Invest Buys AMD, RKLB, and More; Offloads NVDA Shares</a> <span class="muted">(2026-12-09T20:35)</span></li><li><code>[S82]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/technology/ai/articles/check-point-software-technologies-chkp-201136383.html" target="_blank" rel="noopener">What Check Point Software Technologies (CHKP)&#x27;s Board Appointment Means For Shareholders</a> <span class="muted">(2026-12-09T20:11)</span></li><li><code>[S83]</code> <strong>Barron&#x27;s</strong>: <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9IS2FfbUIwT0FxZjV1MkxHbDFTclh6c19DcXJEYTJCUVJ2a2I5Z0xDUkdZMmpuWjlwSlB6SzFwY0JYdDJsa0FDODJrWVhyVHVJUFV4aWdTZ2tOTkxGaGZmT0RPREU2ejBEZDI0Uw?oc=5" target="_blank" rel="noopener">Meta Stock May Have Lost Its Muse Pop, but the AI Agent Hasn’t Lost Momentum - Barron&#x27;s</a> <span class="muted">(2026-12-07 14:53)</span></li><li><code>[S84]</code> <strong>Trefis</strong>: <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQYkhBNHhHeVA1Z1ZVVVdDRFZhY0loY2gwRHhwV1RTYlhlV1lzYWQ3VEF0Q0pEU2hBeklEWG9QblpZX2lKS1U0bEg3aUJMeDRfcUx2bmY1X2ptcHVWUU9rSTFWcFJ5dHFqYl85TlRfQVdCM2lPTFdiMjhJSWtmQk9MMDZrVHdYUlFjQW1ZUWYxdUloU2VVSG5XM2IwY3loYTd6RUlGaGl3MEk1V0swT281dUN0V2pWT0Nh?oc=5" target="_blank" rel="noopener">If Meta Sells New Shares, What Happens To Your Meta Stock? - Trefis</a> <span class="muted">(2026-12-09 17:04)</span></li><li><code>[S85]</code> <strong>Benzinga</strong>: <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxOWE9oSW5uQXY4UkpsUndiZjRKWVFPRHV5TlVlWk80a3RwcWpQd3JFYjlaLTFqOTVnbmNfb1RNMGhKbXdSdlh1QUZRaTFFdHFPZkROQXlKREV6dkcwY0R6eFNRVU1LVXQ2cEM0cXM0bUw2QmkxSkU5UzkwcWhjRjNUcnpFNHFOSGlRZXpENzFidHQtTGF1bmo4?oc=5" target="_blank" rel="noopener">Meta Stock Jumps: What&#x27;s Going On? - Benzinga</a> <span class="muted">(2026-12-07 15:31)</span></li><li><code>[S86]</code> <strong>WSJ</strong>: <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOZEJ0d1R6RzFyMDNfMnJ4NkNxMTBzVWRFSVBpNGNsTnhjdm0xSm9rVG9GRzNMZndZRFlpZTZ4bkZCc2tkaDJYMFNiWGo4VERvTXV0eG5JYzA1eUlVTElqSlRXR1RsczNrdDFlYmg1bjI0ZmJ5dEt5RU0xczlVTTY0elE1RnlJU25sbDRPZDEzSlo?oc=5" target="_blank" rel="noopener">Meta Faces U.K. Antitrust Scrutiny Over AI Agents - WSJ</a> <span class="muted">(2026-12-09 17:39)</span></li><li><code>[S87]</code> <strong>The Motley Fool</strong>: <a href="https://news.google.com/rss/articles/CBMihAJBVV95cUxNSEJSTi10T05GaEpXMzVJcTNoRnpmYUh4ZUd4WV9YN01laWx0ZjdxSE5WcjJfYmNtcFcwanRkV09VMTNkd1dCVmxXbmdhbDFYWXB1N19OSzFwMFpSVWJnaU4wT1FNWU9DV0NpNTZrQXB1SDN3NDY5eElBMGVnMl9kbnBTQ0ZyOHMtbVd2WVJpVGVoV0xOMm5VeTVmc3BSbXpWRHVDWWpmbXFVMWZiS1dENE1qUVFQNjJFRnZHNzdJTk1KX181MHNLT0JobWcyVVgzQmhhS0VSSDhveHhWLUZOaFZtX1MxWXIwV25rY3o1dkF0S1hVRlp2ckpITWlqUE9XLTU1LQ?oc=5" target="_blank" rel="noopener">Prediction: This Underrated Artificial Intelligence (AI) Stock Will Soar 101% in 2027 (Hint: Meta, Google, Amazon, and AMD Are Its Customers) - The Motley Fool</a> <span class="muted">(2026-12-10 09:20)</span></li><li><code>[S88]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/globant-glob-undervalued-following-ai-021516748.html" target="_blank" rel="noopener">Is Globant (GLOB) Undervalued Following Its New AI Services Launch?</a> <span class="muted">(2026-12-10T02:15)</span></li><li><code>[S89]</code> <strong>TIKR</strong>: <a href="https://www.tikr.com/blog/adobe-sinks-6-as-software-slides-before-q4-earnings-morgan-stanley-sees-limited-catalysts?ref=yahoofinance&amp;tlnk=yf-261209-r2fqrf6j" target="_blank" rel="noopener">Adobe Sinks 6% as Software Slides Before Q4 Earnings: Morgan Stanley Sees “Limited Catalysts”</a> <span class="muted">(2026-12-10T01:16)</span></li><li><code>[S90]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/braze-brze-stock-could-undervalued-011601205.html" target="_blank" rel="noopener">Braze (BRZE) Stock Could Be Undervalued On Its 44% Run</a> <span class="muted">(2026-12-10T01:16)</span></li><li><code>[S91]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/technology/ai/articles/salesforce-crm-unveiled-geminiforce-ai-221249261.html" target="_blank" rel="noopener">Salesforce (CRM) Unveiled Geminiforce For AI Workflows Across Enterprise Apps</a> <span class="muted">(2026-12-09T22:12)</span></li><li><code>[S92]</code> <strong>Proactive</strong>: <a href="https://www.proactiveinvestors.com/companies/news/1103271/braze-revenue-grows-24-as-salesforce-takeover-offer-puts-focus-on-deal-completion-ubs-says-1103271.html" target="_blank" rel="noopener">Braze revenue grows 24% as Salesforce takeover offer puts focus on deal completion, UBS says</a> <span class="muted">(2026-12-09T20:59)</span></li><li><code>[S93]</code> <strong>Investing.com</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/braze-earnings-analysis-questions-answered-202618188.html" target="_blank" rel="noopener">Braze earnings analysis: questions answered and next catalysts</a> <span class="muted">(2026-12-09T20:26)</span></li><li><code>[S94]</code> <strong>Benzinga</strong>: <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbnUtOGt4YTBSVnp1eU5vOVZOUDIwXzZXWk5Bdkc4N29VSHFia0pQaDlaazc5dnZha2plZjlUeWF1THhCWGRteW1lOUY5c3ZmOXZQT1J2S01uaVpUMWw4YXc3ejg1c21uakVGU3hQNTZPNG4zM0ktQUtpcFVvLU5RSmtzZXE1b1MxZnB1bktzSEhnZW5hbWUxbDg0eExRb0h5aTJrOUNLY28wUUU?oc=5" target="_blank" rel="noopener">Why Is Salesforce Stock Falling on Wednesday? - Benzinga</a> <span class="muted">(2026-12-09 18:55)</span></li><li><code>[S95]</code> <strong>TipRanks</strong>: <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPem1GNmpHMmRUYkdEQkZBeW9uQXRMLXVzcFhFU2VFLXlGclpLclpWSkdUazJlcHp6TnFKUlNWTDE1cy1QV0c0eE1SeV8yYUlfNV83N2hGTExiNGdjX3phcFdoNUZ4bEMzX0FoZU9HMENEV3ExbUdvd3M2VW5sSDNlMncwbU9RSDFONWtLOEN3RFhfYjc0LTBTeXpEZmEzVGs?oc=5" target="_blank" rel="noopener">Salesforce Stock’s (CRM) Sell-Off Could Be a Buying Opportunity - TipRanks</a> <span class="muted">(2026-12-07 12:10)</span></li><li><code>[S96]</code> <strong>CNBC</strong>: <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOLTUzR01IcmZ2eVJQSEpzRFZta0xkZGtHTEVmMXFmNThkcnVtVWFyV1BmRWlPTE9KbkNuY2xfbEhfMlBlcGFaMFZQN1ZKRVBoaGF1Z3ZLdEJrZ0VhMkFTamc4TFpVa1JkUmh3RmZ1ZUNoZTJyOXVIcFMwVC1mYzMxNdIBhgFBVV95cUxObENDTTgxSDlmNVo4cFVzWnF5bVBhd0NzeW1XQ3JvN3pBMzViZjg3ZnNqLTZibl91aTl5cS1PY2xWYjd1bF9NZTJ2REEwelVmS3BTX0cwa29lMk9sUnBWOC0weDJoZ0NWOTJHZzRxSkJ3U2JSWno5NTRmYm9sUmFVZ1FwRm9CQQ?oc=5" target="_blank" rel="noopener">Salesforce stock sinks 10% on weak earnings and revenue forecast - CNBC</a> <span class="muted">(2026-12-02 08:00)</span></li><li><code>[S97]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxPQTV5b3hqeXhPdEpHX2ZTZFdHNW1KSFU3dldYTTMxZGQxOXFWOHItRHZmLS1FQXE0ZXZXUUZFWnF1N1JfUENtNF9xcnNlSmFBcW8zVGc3ZkJJNGlvMS1QVllNMS1WNk42N2JxdlR6Y21nWmdpdS16NTBGZlNTZTI2NVJiZktiSHU3N29PTFhRc3puZ0tPc2dvR05kZU5lMjhwd3RKM0ZJNng0LTJkeDRtN1lUenNrOHlvdjA3eVFVT0J5bXJPNHJDSE40R3VOYVNN?oc=5" target="_blank" rel="noopener">Salesforce stock falls sharply after Q4 revenue, profit guidance miss estimates - Yahoo Finance</a> <span class="muted">(2026-12-03 10:35)</span></li><li><code>[S98]</code> <strong>24/7 Wall St.</strong>: <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbnVpQ0RMZEZINmh5ZXNQY2NFZTZ3VzY1WUdOZWRTWnVob1JDQVJfVmw4aFFtakVkbnBfbzRCWDJ2T2RRVTNVYWJfRGp4cjFDYnVmN3psOVMycnl0MW9ZUGtjUFRJN29IZlZhcVRpU1ZhYUJIRm0wT1prMDZOaTlib3RfQTh6eWVhNE93QkhJX0Vjd3pfNUFoYV9wNEEteENwX3FaTS1GUEFhMWYzX2lLNDRyM2o3OEhp?oc=5" target="_blank" rel="noopener">Sam Altman Showed Up on Salesforce’s Earnings Call. CRM Stock Still Sank 10% - 24/7 Wall St.</a> <span class="muted">(2026-12-03 12:57)</span></li><li><code>[S99]</code> <strong>Motley Fool</strong>: <a href="https://www.fool.com/investing/2026/12/10/are-tesla-rivian-and-lucid-chasing-an-opportunity-detroit-was-smart-to-abandon/" target="_blank" rel="noopener">Are Tesla, Rivian, and Lucid Chasing an Opportunity Detroit Was Smart to Abandon?</a> <span class="muted">(2026-12-10T08:53)</span></li><li><code>[S100]</code> <strong>Stocktwits</strong>: <a href="https://stocktwits.com/news-articles/markets/equity/morgan-stanley-spacex-lead-tesla-merger-talks-gary-black-no-chance-musk-shares/cN5ZHt1R9DU" target="_blank" rel="noopener">Morgan Stanley Says SpaceX May Need $1T Lead For Tesla Merger Talks — Gary Black Sees ‘No Chance’ Musk Gives Up Shares</a> <span class="muted">(2026-12-10T07:42)</span></li><li><code>[S101]</code> <strong>TheStreet</strong>: <a href="https://www.thestreet.com/investing/stocks/deutsche-bank-sees-a-spacex-stock-win-in-the-dead-tesla-deal" target="_blank" rel="noopener">Deutsche Bank sees a SpaceX stock win in the dead Tesla deal</a> <span class="muted">(2026-12-10T05:03)</span></li><li><code>[S102]</code> <strong>TheStreet</strong>: <a href="https://www.thestreet.com/investing/stocks/michael-dell-elon-musk-spacex-stock-giveaway" target="_blank" rel="noopener">Michael Dell sends urgent message on Elon Musk’s SpaceX stock giveaway</a> <span class="muted">(2026-12-10T03:33)</span></li><li><code>[S103]</code> <strong>Simply Wall St.</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/space-exploration-technologies-spcx-undervalued-031236719.html" target="_blank" rel="noopener">Is Space Exploration Technologies (SPCX) Undervalued After Tesla Halted Merger Talks?</a> <span class="muted">(2026-12-10T03:12)</span></li><li><code>[S104]</code> <strong>Motley Fool</strong>: <a href="https://www.fool.com/investing/2026/12/09/spacex-is-buying-gas-turbines-building-its-own-pipeline-and-ordering-43-gigawatts-of-fuel-cells-is-spacex-becoming-a-power-company/" target="_blank" rel="noopener">SpaceX Is Buying Gas Turbines, Building Its Own Pipeline, and Ordering 4.3 Gigawatts of Fuel Cells. Is SpaceX Becoming a Power Company?</a> <span class="muted">(2026-12-10T01:20)</span></li><li><code>[S105]</code> <strong>TIKR</strong>: <a href="https://www.tikr.com/blog/tesla-falls-4-as-morgan-stanley-says-spacex-merger-revival-may-need-a-1t-market-cap-gap?ref=yahoofinance&amp;tlnk=yf-261209-hxcpc5fp" target="_blank" rel="noopener">Tesla Falls 4% as Morgan Stanley Says SpaceX Merger Revival May Need a “$1T Market Cap Gap”</a> <span class="muted">(2026-12-10T01:05)</span></li><li><code>[S106]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxNb2djNWhBd1psMUtyemtEdUFYQnpCSndNMzBmaUo3TENtb09na0JNQ29aT0M0Mk5YY0gySlNMbU9mZ3hkbW1iOGxDRmNHMHY3eHV4ek85SXAtcTNia3ROSHM1ZU1LWjl2T0Y5alh5U21CUmFiTTBUcVYtQVd3R3k2M3VOM04tMGVMekpkZ183UFZMd0hETnYw?oc=5" target="_blank" rel="noopener">Tesla Stock (TSLA) May Have Become Too Expensive Even for Elon Musk - Yahoo Finance</a> <span class="muted">(2026-12-09 21:41)</span></li><li><code>[S107]</code> <strong>SiliconANGLE</strong>: <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQV3JLaHF3MjhIZm5meVhqU0ZiX19ReVBmV1gwZ2NwUU5VQXlORnlkQ2xiM0llUDZUbVdqQmppU3Utem5wa09Sdl83NzJHLWFFc2t3VnZ2NGw5ZzZWVGxQVlR0UWVUaGJMNllkdk5BbnE2S1JXbHdLM1FLdlRHSzBvUEtmbVN1MGh3blByajd4WmgzQ1RIVUs4?oc=5" target="_blank" rel="noopener">SpaceX, Tesla end merger talks after price disagreements, TSLA stock dives - SiliconANGLE</a> <span class="muted">(2026-12-07 21:15)</span></li><li><code>[S108]</code> <strong>Investor&#x27;s Business Daily</strong>: <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRE5qWVJQRzNWdHZfdGZfQm5idzhaRXZGOW9WTTI0eTRhb29NLWttcHltdGw3VXVtdTRDNWNGNllCQWZ1X01VdHNmc3FrSjhGQ1RDZkhGNTV2ZTNUYnpJMTk1U2N0WHFJOElkTlJfODdIX3BPLWFHUlhjVGN5Y0NQWkNIb0RXT2dQUmRn?oc=5" target="_blank" rel="noopener">Without A SpaceX Merger, Tesla Faces Pressure From &#x27;Immense Future Cash Burn&#x27; - Investor&#x27;s Business Daily</a> <span class="muted">(2026-12-09 14:41)</span></li><li><code>[S109]</code> <strong>Electrek</strong>: <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQLVY1MFZCYWVkYkdvd2NIOWk1ZTdvR3hseEhzOU9xbHVHWUwwc1JJanBCY00ySXY4Q0ZWWmhzazJXNjQ3V1NEeEc3SW5TSF8zQXk1M0ZOeDM5U2gwS0tyUWdaSVhCcDFWRmF4RjFpbkV3Sl9VRDVyUDNFaXNTREk5NUxTN3gyOTA?oc=5" target="_blank" rel="noopener">Tesla (TSLA) stock crashes 10% as SpaceX merger talks collapse - Electrek</a> <span class="muted">(2026-12-07 14:27)</span></li><li><code>[S110]</code> <strong>Gotrade</strong>: <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9GWXhwVFYzRU1xZnVjdDVzRUN6aXdTb1NoTlZENFkzOHU2djg1Mm9MdkkzbkRSSEMwOWd0V0xNUVhENGQ1QmtLZTdnaWh0clpyelhlMW1fcnA2QXB1eHR5ZEpva1AwYm9qc0JVakhvOEpiQTIwTmNzOXV2SmFQRmM?oc=5" target="_blank" rel="noopener">Tesla Stock (TSLA) Falls 4.3% After SpaceX Merger Talks End (Dec 9) - Gotrade</a> <span class="muted">(2026-12-10 03:15)</span></li><li><code>[S111]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/AVGO" target="_blank" rel="noopener">AVGO Historical OHLCV &amp; Options Chain</a> <span class="muted">(2026-12-09)</span></li><li><code>[S112]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/quote/AVGO/key-statistics" target="_blank" rel="noopener">AVGO Valuation, Consensus &amp; Financial Metrics</a></li><li><code>[S113]</code> <strong>Yahoo Finance</strong>: <a href="https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html" target="_blank" rel="noopener">Stock market today: Dow slips, S&amp;P 500 and Nasdaq eke out gains as Fed signals more rate hikes in 2027</a> <span class="muted">(2026-12-09T09:17)</span></li><li><code>[S114]</code> <strong>Benzinga</strong>: <a href="https://finance.yahoo.com/technology/ai/articles/broadcom-ceo-hock-tan-only-074134865.html" target="_blank" rel="noopener">Broadcom CEO Hock Tan Is Only Counting on 60% of AI Data Centers Coming Online in 2028: Here&#x27;s Why AI Demand Will Get a &#x27;Haircut&#x27;</a> <span class="muted">(2026-12-10T07:41)</span></li><li><code>[S115]</code> <strong>Motley Fool</strong>: <a href="https://www.fool.com/investing/2026/12/10/broadcom-ceo-hock-tan-just-delivered-great-news-for-ai-investors/" target="_blank" rel="noopener">Broadcom CEO Hock Tan Just Delivered Great News for AI Investors</a> <span class="muted">(2026-12-10T06:51)</span></li><li><code>[S116]</code> <strong>Benzinga</strong>: <a href="https://finance.yahoo.com/technology/ai/articles/broadcom-propping-two-ai-startups-064840324.html" target="_blank" rel="noopener">Broadcom Is Propping Up Two AI Startups, but Hock Tan Expects Them to Walk Soon: &#x27;We Expect Them to Be Independent…&#x27;</a> <span class="muted">(2026-12-10T06:48)</span></li><li><code>[S117]</code> <strong>Investing.com</strong>: <a href="https://finance.yahoo.com/markets/stocks/articles/sk-hynix-samsung-shares-jump-050554902.html" target="_blank" rel="noopener">SK Hynix, Samsung shares jump tracking Micron rally, Broadcom earnings</a> <span class="muted">(2026-12-10T05:05)</span></li><li><code>[S118]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQQkhiYzNVYlhYM1hMdlNHc0l0RmNUbzBiSWFFSWgwWC00VzdRU0ZTa1ppLVBjazNDYnU3a0pYMjdHVUxCYnA2TGJQUy14N1pEaTVYUmk4cDlPRlRGX0M0em9wZUpFdXFiYldjMjBtU2trT09STjdidWxNMm5Ib2ZqWjVPRzBlVjZsZl9GdklRQklGUnlxbHpV?oc=5" target="_blank" rel="noopener">AVGO Set to Report Q4 Earnings: Buy, Sell or Hold Broadcom Stock? - Yahoo Finance</a> <span class="muted">(2026-12-08 14:21)</span></li><li><code>[S119]</code> <strong>Yahoo Finance</strong>: <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPZ3RDWFZKb1FHM05wSlNGTkFHLVRhY21WWnd5bVQyZ2hqemRJdmd6T0tTVERrcWlGdW01YlFYVHJ0UVZXVzVrV1lseTNld25zU0lhUHgtQ0kwR2lNREhid1l5ZnE5VURlVmVSOTVZU2ZlN1VrVW4xSGF2TlpYRU1OeHNRbi1PbHljaWI5emp6UkhtUDJxR3dGX0tWLTA?oc=5" target="_blank" rel="noopener">Can Adobe or Broadcom Stock Rebound as Q4 Earnings Approach? - Yahoo Finance</a> <span class="muted">(2026-12-08 21:30)</span></li><li><code>[S120]</code> <strong>Benzinga</strong>: <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOX28tdGZKeS1jWXBEd0VqV3hJbWpCb2xveldrVEgwZzA2XzEtSGlJY0NxMU0wMUN3eXlHbTY0OXExNGZBVXNvdWx6YnFSbVVKUXJMYjZLdTVqeWp2NU1XMFV6UmZ0ckF4RTZLd3doOEVhb3pRUXR0OTQtbUp3NHVpa2t2Y0xCTHN4MFNV?oc=5" target="_blank" rel="noopener">Broadcom Q4 2026 Earnings Call Transcript - Benzinga</a> <span class="muted">(2026-12-09 23:12)</span></li><li><code>[S121]</code> <strong>Nasdaq</strong>: <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQWUxnVVNvaWR3WHRnblcyMHh2b2w1SkQ5aXBlLVpNbm9kUS1sdjl3ZW5UX2ZyN3pNYjk0SGpIdExxbkU0azllSFYyUWxyMmFqNmE0QnQ4Y0liMEVmZjN1b2FzTTNMUW04eGRiaHVpS1JVNVJiUkwxLVpZdnh5UUo3cWR3eFZrbTlNa01ENXd2TjZOdw?oc=5" target="_blank" rel="noopener">Broadcom Inc. (AVGO) Tops Q4 Earnings and Revenue Estimates - Nasdaq</a> <span class="muted">(2026-12-09 21:35)</span></li><li><code>[S122]</code> <strong>ChartMill</strong>: <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQNGJ6X3JpUkFyaFRKMHpTTUF3LUpYSUdxUW5zN1FWc3pHYk1QQlUxenAwaVhQSzdvNVNaQkZta0VWRjVabzBObkZZZjNpZUZDbUVCcXgtNEdVbGtlTzBaQ0tydjF3WTNWZFl4TXk0Rm1KV1BoUUlQbkUtaExUQ3BxaU5WNlZvbktaMnlPUFFxd2hFbXNsRUVPUjJfajVKc0xGNEtWNFlnOXV0QnRhNFA3YjV5eU5QTENiOWNwOHNBek1lcmVCeGFF?oc=5" target="_blank" rel="noopener">Broadcom (NASDAQ:AVGO) Rises After In-Line Q4, Solid Q1 Guidance, and $20B Buyback - ChartMill</a> <span class="muted">(2026-12-09 23:01)</span></li></ul>
+  </section>
+
+  <footer>免责声明：本报告基于公开免费数据（Yahoo Finance、SEC EDGAR、FRED、Google News）生成，仅供研究与学习参考，不构成投资建议。</footer>
+</div>
+</body>
+</html>
