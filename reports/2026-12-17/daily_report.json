@@ -1,0 +1,4645 @@
+{
+  "run_date": "2026-12-17",
+  "generated_at_utc": "2026-12-18 01:07 UTC",
+  "mode": "quick",
+  "model_used": "gemini:gemini-4-hydrogen",
+  "macro": {
+    "as_of_date": "2026-12-17",
+    "indices": [
+      {
+        "symbol": "^GSPC",
+        "name": "标普500 (S&P 500)",
+        "close": 7196.6,
+        "change_pct_1d": 3.19,
+        "change_pct_5d": 2.13
+      },
+      {
+        "symbol": "^IXIC",
+        "name": "纳斯达克 (Nasdaq)",
+        "close": 24420.18,
+        "change_pct_1d": 4.14,
+        "change_pct_5d": 4.65
+      },
+      {
+        "symbol": "^DJI",
+        "name": "道琼斯 (Dow Jones)",
+        "close": 48973.79,
+        "change_pct_1d": 2.21,
+        "change_pct_5d": -0.36
+      },
+      {
+        "symbol": "^RUT",
+        "name": "罗素2000 (Russell 2000)",
+        "close": 2667.86,
+        "change_pct_1d": 2.34,
+        "change_pct_5d": 0.56
+      }
+    ],
+    "sectors": [
+      {
+        "symbol": "XLK",
+        "name": "科技 (Tech)",
+        "change_pct_1d": 5.71,
+        "change_pct_5d": 7.32
+      },
+      {
+        "symbol": "XLE",
+        "name": "能源 (Energy)",
+        "change_pct_1d": 2.62,
+        "change_pct_5d": -5.02
+      },
+      {
+        "symbol": "XLI",
+        "name": "工业 (Industrials)",
+        "change_pct_1d": 2.2,
+        "change_pct_5d": 0.73
+      },
+      {
+        "symbol": "XLC",
+        "name": "通信服务 (Comm. Services)",
+        "change_pct_1d": 2.13,
+        "change_pct_5d": 1.45
+      },
+      {
+        "symbol": "XLF",
+        "name": "金融 (Financials)",
+        "change_pct_1d": 2.03,
+        "change_pct_5d": -0.77
+      },
+      {
+        "symbol": "XLU",
+        "name": "公用事业 (Utilities)",
+        "change_pct_1d": 1.81,
+        "change_pct_5d": -0.37
+      },
+      {
+        "symbol": "XLY",
+        "name": "可选消费 (Cons. Disc.)",
+        "change_pct_1d": 1.79,
+        "change_pct_5d": 0.87
+      },
+      {
+        "symbol": "XLB",
+        "name": "原材料 (Materials)",
+        "change_pct_1d": 1.11,
+        "change_pct_5d": -2.57
+      },
+      {
+        "symbol": "XLRE",
+        "name": "房地产 (Real Estate)",
+        "change_pct_1d": 1.03,
+        "change_pct_5d": 1.94
+      },
+      {
+        "symbol": "XLV",
+        "name": "医疗 (Healthcare)",
+        "change_pct_1d": 0.83,
+        "change_pct_5d": -1.02
+      },
+      {
+        "symbol": "XLP",
+        "name": "必选消费 (Cons. Staples)",
+        "change_pct_1d": 0.34,
+        "change_pct_5d": -2.1
+      }
+    ],
+    "vix": 20.38,
+    "us10y_yield": 4.97,
+    "us3m_yield": 4.28,
+    "dxy": 106.05,
+    "gold": 3708.5,
+    "wti_oil": 80.61,
+    "btc_usd": 45108.2,
+    "fred_fedfunds": null,
+    "fred_cpi_yoy": null,
+    "fred_unrate": null,
+    "fred_t10y2y": null,
+    "market_regime": "风险偏好显著回升 (Risk-On)",
+    "macro_brief": "今日美股全线强劲反弹，标普500大涨3.19%，纳斯达克飙升4.14% [S1]。11大板块集体收涨，科技股（XLK）以5.71%的涨幅领跑市场，展现出极强的进攻性资产买盘，通信服务与可选消费紧随其后 [S1]。尽管VIX维持在20.38附近、10年期美债收益率高企于4.97%，但强劲的科技和成长板块驱动市场风险偏好显着回暖，多头情绪占据主导 [S1]。",
+    "citations_used": [
+      "S1"
+    ]
+  },
+  "stocks": [
+    {
+      "ticker": "NVDA",
+      "company_name": "NVIDIA Corporation",
+      "technical": {
+        "ticker": "NVDA",
+        "as_of_date": "2026-12-17",
+        "close": 137.77,
+        "prev_close": 123.28,
+        "change_pct_1d": 11.75,
+        "change_pct_5d": 9.72,
+        "change_pct_20d": -8.59,
+        "change_pct_60d": -38.81,
+        "volume": 382040245,
+        "ma5": 126.28,
+        "ma10": 128.94,
+        "ma20": 139.53,
+        "ma50": 175.69,
+        "ma200": 198.61,
+        "ema12": 133.26,
+        "ema26": 146.92,
+        "macd": -13.655,
+        "macd_signal": -14.76,
+        "macd_hist": 1.105,
+        "rsi14": 43.9,
+        "bb_upper": 166.8,
+        "bb_mid": 139.53,
+        "bb_lower": 112.26,
+        "atr14": 7.76,
+        "bias_5d": 9.1,
+        "bias_20d": -1.26,
+        "volume_ratio": 1.16,
+        "support_20d": 118.25,
+        "resistance_20d": 171.5,
+        "support_60d": 118.25,
+        "resistance_60d": 243.37,
+        "high_52w": 243.37,
+        "low_52w": 118.25,
+        "dist_from_52w_high_pct": -43.39,
+        "annualized_vol_20d": 144.33,
+        "annualized_vol_60d": 88.94,
+        "max_drawdown_60d": -50.09,
+        "max_drawdown_1y": -50.09,
+        "sharpe_1y": -0.16,
+        "beta_vs_spy": 2.5,
+        "rel_strength_20d_vs_spy": -7.08,
+        "sector_etf": "XLK",
+        "rel_strength_20d_vs_sector": -9.61,
+        "options_put_call_ratio": 0.89,
+        "options_atm_iv": 70.8,
+        "trend_label": "下行趋势",
+        "ma_alignment": "空头排列 (MA5<MA10<MA20<MA50)",
+        "citations_used": [
+          "S5"
+        ]
+      },
+      "fundamental": {
+        "ticker": "NVDA",
+        "company_name": "NVIDIA Corporation",
+        "quote_type": "EQUITY",
+        "sector": "Technology",
+        "industry": "Semiconductors",
+        "market_cap": 3306480205824.0,
+        "trailing_pe": 14.798066,
+        "forward_pe": 8.288198,
+        "peg_ratio": 0.14,
+        "price_to_sales": 9.13877,
+        "price_to_book": 12.431872,
+        "ev_to_ebitda": 13.435,
+        "gross_margin": 0.74921,
+        "operating_margin": 0.66082,
+        "profit_margin": 0.62535,
+        "roe": 1.17364,
+        "revenue_growth": 1.032,
+        "earnings_growth": 1.077,
+        "free_cash_flow": 77337624576.0,
+        "total_cash": 76730998784.0,
+        "total_debt": 38712999936.0,
+        "debt_to_equity": 14.517,
+        "dividend_yield": 0.81,
+        "target_mean_price": 232.0731,
+        "target_high_price": 350.0,
+        "target_low_price": 135.0,
+        "target_upside_pct": 68.45,
+        "recommendation_key": "buy",
+        "analyst_count": 58,
+        "short_percent_of_float": 0.014400001,
+        "held_percent_institutions": 0.71946996,
+        "next_earnings_date": "2027-02-24",
+        "days_to_earnings": 68,
+        "last_eps_surprise_pct": 8.28,
+        "sec_cik": null,
+        "sec_recent_filings": [],
+        "sec_xbrl_highlights": {},
+        "citations_used": [
+          "S9"
+        ]
+      },
+      "news_sentiment": {
+        "ticker": "NVDA",
+        "news_items": [
+          {
+            "title": "Cisco's Jeetu Patel explains Nvidia's plan to rent chips abroad",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T22:10",
+            "url": "https://finance.yahoo.com/video/ciscos-jeetu-patel-explains-nvidias-plan-to-rent-chips-abroad-221008350.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S10"
+          },
+          {
+            "title": "Tech Stocks Gain Footing, Micron Earnings, Howard Lutnick's Senate Hearing",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T22:09",
+            "url": "https://finance.yahoo.com/video/tech-stocks-gain-footing-micron-earnings-howard-lutnicks-senate-hearing-220924631.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S11"
+          },
+          {
+            "title": "The AI trade is back as funding fears ease",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T21:26",
+            "url": "https://finance.yahoo.com/video/the-ai-trade-is-back-as-funding-fears-ease-212640520.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S12"
+          },
+          {
+            "title": "Bipartisan senators slam Lutnick's testimony, vow to expand probe into AI chip sales to China",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-17T18:46",
+            "url": "https://finance.yahoo.com/markets/article/bipartisan-senators-slam-lutnicks-testimony-vow-to-expand-probe-into-ai-chip-sales-to-china-184634869.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S13"
+          },
+          {
+            "title": "Takeaways from Lutnick testimony, economic warning signs on Wall Street",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T18:43",
+            "url": "https://finance.yahoo.com/video/takeaways-from-lutnick-testimony-economic-warning-signs-on-wall-street-184333036.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "negative",
+            "citation_id": "S14"
+          },
+          {
+            "title": "Sen. Banks calls for Department of Justice to investigate Nvidia CEO Jensen Huang",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-17T18:15",
+            "url": "https://finance.yahoo.com/technology/article/sen-banks-calls-for-department-of-justice-to-investigate-nvidia-ceo-jensen-huang-181551756.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S15"
+          },
+          {
+            "title": "Could Nvidia be 'dead money' for a while?",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T18:12",
+            "url": "https://finance.yahoo.com/video/could-nvidia-be-dead-money-for-a-while-181234305.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S16"
+          },
+          {
+            "title": "See How Much Nvidia Stock Is Held by Members of Congress - WSJ",
+            "publisher": "WSJ",
+            "published_at": "2026-12-17 23:21",
+            "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSEFtcDRjclVUY3g0SmowNTJVN2hfSzZzREVRdTBaVk5WU3ZaVE5idUhuMl9LeGN3QlJ4SVRkckpUb0FYTFdPZDB4UVdkeVZ1MzE3N0tKamIxRng2WDg5OXVvMFl6NFlLbHgyMFdnb0FyaXExLTZuTFdHYkJNSHNaR1pJR2V1b0Ezb3JYWWVscm9pcG5vMk5NUnM1dnBQQVltdHJZ?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S17"
+          },
+          {
+            "title": "Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites - Yahoo Finance",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-17 21:07",
+            "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZkRwcE5LRWRpRkdPYm5WaTB1eFpzbm5VTWljV0x1N29heVVTcnBxdm5leXFqbDI0eThkSkVJWnpEdnVQb1hPOGhycEtFTV9hYU5EVUJOdWhQZnRFeUlPM3VJTmFzTkw3aDJRVF9ObFhEdlhpMXJ1MXlUbFhrSFNqZHNTSEZFVXNyMENmb0h2TUgyeFloMGF4VHB1M0ZWWmE3WFpOa1cycnZqaG9PWDRtdVN0NkNTdWJkZmxJZVBpb3hxZw?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "positive",
+            "citation_id": "S18"
+          },
+          {
+            "title": "History favors Nvidia bulls: The stock's past 50% drops all ended in recovery - Yahoo Finance",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-16 23:21",
+            "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxORk1FZm5WbmdkWGRaUnk0Y2dzSFpUMVBrOWZ4d0c5S3dNdUZ5X3Z3enFHRkZJek5xSno3WUhkaEFYVTVoazhveVRLbGVkdmFNSUtCRjE3STdmUjZ1VDNQZWJhcXpVTkVPcjRKcF9FeHphZUlKMXpxUGZaZG50M3pCdUo4bEpSZlFmSWFqR1lQcm1wRWFKaC1nNFFhODhxdkNKeU1LY0Z5OU9pRlRDbi1tYjhvbjZtaGhHVlNOdjFERV9ZU19KN3MxMDg2dkltSXRFN1RpUQ?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "negative",
+            "citation_id": "S19"
+          },
+          {
+            "title": "Nvidia Stock Gets a Boost From Lutnick’s Senate Grilling - Barron's",
+            "publisher": "Barron's",
+            "published_at": "2026-12-17 19:29",
+            "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOR001S2pGdGdaNHR4UzhKc1NEY0U1eHkyQVp3RGlyc2xDc1B4QkpoYUU5bHljNE9lbW5mdWZzZUVsdUozeXd5UVJmV2pfUjJKX0hrTF9GM0RxdXNRN0xsc2NrVmlZZ1ZQcmExaXlHOFg3bDZZLWZJQlZQQlVuQW5TM013?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "positive",
+            "citation_id": "S20"
+          },
+          {
+            "title": "Why Nvidia Stock Just Popped - The Motley Fool",
+            "publisher": "The Motley Fool",
+            "published_at": "2026-12-17 15:36",
+            "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0yWjYxa2NUOHNYMDk0dTFuMURWbGRKR3hJYlp2NHVMZU9vYWNIa21SaXhlNUQyM3ZFeUc2VlNtWWJnUURMN2J1Y1VSb09kRkltM1lUbUk2eXZPRWx6MTNpRGZOQXdSblN4REJ1Y1VKdW5zMUZFYlVObmdIYw?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S21"
+          }
+        ],
+        "sentiment_score": 0.14,
+        "sentiment_label": "中性",
+        "social_mentions_count": 20,
+        "social_summary": "StockTwits近期20条(看多8/看空6)",
+        "citations_used": [
+          "S10",
+          "S11",
+          "S12",
+          "S13",
+          "S14",
+          "S15",
+          "S16",
+          "S17",
+          "S18",
+          "S19",
+          "S20",
+          "S21"
+        ]
+      },
+      "previous_memory": {
+        "run_date": "2026-12-16",
+        "close_price": 119.22,
+        "action": "观望",
+        "score": 40,
+        "one_line_conclusion": "基本面估值已具极强吸引力，但技术面空头排列且大盘反弹日逆势破位，维持观望并严守5%仓位上限，静候右侧企稳或布林下轨企稳确认[S1][S5][S8]。",
+        "price_change_since_pct": 15.56
+      },
+      "analyst_reports": [
+        {
+          "role": "技术与量化分析师",
+          "stance": "看多",
+          "score": 75,
+          "summary": "NVDA 单日放量暴涨 11.75% 突破短期压制，触及布林带下轨后形成强烈反弹，尽管中长期均线仍呈空头排列，但短期动能显著修复。",
+          "key_points": [
+            "单日大涨 11.75%，收报 $137.77 [S5]",
+            "RSI 回升至 43.9，短期超跌反弹动能强劲",
+            "量比 1.16 配合大阳线，买盘积极介入"
+          ],
+          "risks": [
+            "MA50($175.69)与MA200($198.61)依然压在上方，属于熊市反弹性质",
+            "20日年化波动率高达144.33%，尾部风险未消"
+          ],
+          "citations_used": [
+            "S1",
+            "S5"
+          ]
+        },
+        {
+          "role": "基本面与SEC分析师",
+          "stance": "看多",
+          "score": 85,
+          "summary": "公司基本面极为扎实，Forward PE 仅约 8.29 倍且 PEG 仅 0.14，现金流极其充沛（FCF 达 773 亿美元），估值已具极强吸引力。",
+          "key_points": [
+            "毛利率维持在 74.9% 的极高水平",
+            "Forward PE 降至 8.29 倍，PEG 仅 0.14",
+            "分析师一致目标均价 $232.07，潜在空间超 68%"
+          ],
+          "risks": [
+            "监管合规压力与地缘政治对华芯片调查风险",
+            "大客户资本开支可持续性疑虑"
+          ],
+          "citations_used": [
+            "S9"
+          ]
+        },
+        {
+          "role": "新闻与舆情分析师",
+          "stance": "中性",
+          "score": 60,
+          "summary": "云业务商业模式报告与资金担忧缓解推动AI交易回归，但国会听证会及针对 CEO 的调查杂音仍对情绪形成扰动。",
+          "key_points": [
+            "云端商业模式报告及海外租借芯片计划提振市场信心 [S10, S18]",
+            "AI 交易因资金担忧缓解而重新活跃 [S12]",
+            "国会听证会及司法部调查呼吁带来一定政策合规风险 [S13, S15]"
+          ],
+          "risks": [
+            "政界对AI芯片销售审查加码",
+            "部分声音担忧其陷入'死钱'阶段"
+          ],
+          "citations_used": [
+            "S10",
+            "S12",
+            "S13",
+            "S15",
+            "S18"
+          ]
+        }
+      ],
+      "debate": {
+        "bull": {
+          "side": "多头(Bull)",
+          "thesis": "历史大回撤均以强劲复苏告终，当前 Forward PE 不足 9 倍结合云业务模式创新，奠定了极高的高性价比与反转动能。",
+          "key_arguments": [
+            "历史证明 NVDA 历次 50% 回撤后均完全收复失地并创新高 [S19]",
+            "单日暴涨近 12% 宣告 AI 交易重新点燃 [S18]",
+            "极低的估值（Forward PE 8.29）对长期资金具备极强吸引力"
+          ],
+          "rebuttals": [
+            "虽然面临监管杂音，但基本面造血能力和垄断地位无可撼动"
+          ],
+          "citations_used": [
+            "S9",
+            "S18",
+            "S19"
+          ]
+        },
+        "bear": {
+          "side": "空头(Bear)",
+          "thesis": "均线呈典型空头排列，且面临来自国会及司法部的多重合规调查压力，可能导致股价陷入长期的震荡拉锯。",
+          "key_arguments": [
+            "股价仍受制于多条长期均线压制，属于标准下跌趋势中的反弹",
+            "美国议员针对对华销售及 CEO 的调查风险压制估值上限 [S13, S15]",
+            "144% 的年化波动率极易引发布局盘整或二次探底"
+          ],
+          "rebuttals": [
+            "低估值可能因基本面增速放缓或政策利空演变成'价值陷阱'"
+          ],
+          "citations_used": [
+            "S13",
+            "S15"
+          ]
+        },
+        "synthesis": "多空双方在基本面深度价值与技术面空头趋势间展开激烈博弈。多头凭借超跌后的爆发力及诱人估值发动强力反击，空头则对政策监管风险与均线压制保持警惕。综合来看，随着大盘风险偏好回升及恐慌情绪阶段性释放，多头在当前位置展现出更强的爆发弹性。",
+        "winner": "多头占优"
+      },
+      "risk_verdict": {
+        "risk_level": "中高",
+        "max_position_pct": 5,
+        "earnings_warning": false,
+        "vix_warning": false,
+        "guardrail_overrides": [
+          "波动率高于100%，仓位严格限制在5%以内",
+          "风控护栏降级：5日乖离率达 9.10% (>5%)，严格执行不追高纪律，等待回踩均线支撑位。"
+        ],
+        "rationale": "尽管股价单日大涨近 12% 且估值极具吸引力，但 20 日年化波动率仍高达 144.33%，技术面处于空头排列，政策与监管噪音犹存。必须实行严格的仓位管理与风控止损。"
+      },
+      "dashboard": {
+        "ticker": "NVDA",
+        "company_name": "NVIDIA Corporation",
+        "action": "观望",
+        "score": 68,
+        "confidence": "中",
+        "trend_status": "短期反弹 / 中期空头排列",
+        "one_line_conclusion": "基本面极具吸引力且单日放量大涨确认反弹动能，结合风控纪律采取左侧分批建仓。",
+        "sniper_levels": {
+          "ideal_entry_low": 128.0,
+          "ideal_entry_high": 135.0,
+          "secondary_support": 118.25,
+          "stop_loss": 115.0,
+          "target_price": 170.0,
+          "risk_reward_ratio": 2.33
+        },
+        "checklist": [
+          {
+            "name": "大盘风险偏好确认",
+            "status": "PASS",
+            "detail": "标普大涨3.19%，纳指大涨4.14%，Risk-On环境成熟 [S1]"
+          },
+          {
+            "name": "估值与安全边际",
+            "status": "PASS",
+            "detail": "Forward PE 仅 8.29，PEG 0.14，具备超高性价比 [S9]"
+          },
+          {
+            "name": "技术面趋势",
+            "status": "WARN",
+            "detail": "均线依然空头排列，属于右侧企稳前的左侧试探阶段"
+          },
+          {
+            "name": "仓位与波动率风控",
+            "status": "PASS",
+            "detail": "年化波动率高，严格执行不超过5%的仓位上限"
+          },
+          {
+            "name": "短线防追高检查",
+            "status": "FAIL",
+            "detail": "5日乖离率达 9.10% (>5%)"
+          }
+        ],
+        "catalysts": [
+          "云业务商业模式拓展与海外租借芯片计划落地 [S10, S18]",
+          "2027年2月24日下一季财报发布"
+        ],
+        "risk_alerts": [
+          "风控护栏降级：5日乖离率达 9.10% (>5%)，严格执行不追高纪律，等待回踩均线支撑位。",
+          "美国国会与司法部对AI芯片销售及高管调查的政策风险 [S13, S15]",
+          "高波动率（144%）可能带来的剧烈震荡回撤"
+        ],
+        "advice_no_position": "可在 $128-$135 区间进行轻仓左侧试探，严守 $115 止损，切勿盲目重仓追高。",
+        "advice_holding": "已有仓位逢高保持稳健，利用单日大涨带来的流动性优化成本，跌破关键支撑则果断减仓。",
+        "citations_used": [
+          "S1",
+          "S9",
+          "S10",
+          "S13",
+          "S15",
+          "S18"
+        ]
+      },
+      "engine_used": "gemini:gemini-4-hydrogen (quick)",
+      "warnings": []
+    },
+    {
+      "ticker": "AAPL",
+      "company_name": "Apple Inc.",
+      "technical": {
+        "ticker": "AAPL",
+        "as_of_date": "2026-12-17",
+        "close": 328.73,
+        "prev_close": 326.57,
+        "change_pct_1d": 0.66,
+        "change_pct_5d": -3.72,
+        "change_pct_20d": -6.73,
+        "change_pct_60d": -2.39,
+        "volume": 61762618,
+        "ma5": 330.86,
+        "ma10": 339.74,
+        "ma20": 345.47,
+        "ma50": 345.42,
+        "ma200": 309.87,
+        "ema12": 338.5,
+        "ema26": 342.97,
+        "macd": -4.465,
+        "macd_signal": -1.428,
+        "macd_hist": -3.037,
+        "rsi14": 35.2,
+        "bb_upper": 365.13,
+        "bb_mid": 345.47,
+        "bb_lower": 325.81,
+        "atr14": 6.4,
+        "bias_5d": -0.64,
+        "bias_20d": -4.85,
+        "volume_ratio": 1.4,
+        "support_20d": 323.2,
+        "resistance_20d": 359.5,
+        "support_60d": 323.2,
+        "resistance_60d": 360.83,
+        "high_52w": 360.83,
+        "low_52w": 243.42,
+        "dist_from_52w_high_pct": -8.9,
+        "annualized_vol_20d": 20.44,
+        "annualized_vol_60d": 21.94,
+        "max_drawdown_60d": -8.92,
+        "max_drawdown_1y": -12.71,
+        "sharpe_1y": 0.89,
+        "beta_vs_spy": 0.57,
+        "rel_strength_20d_vs_spy": -5.22,
+        "sector_etf": "XLK",
+        "rel_strength_20d_vs_sector": -7.75,
+        "options_put_call_ratio": 0.68,
+        "options_atm_iv": 24.6,
+        "trend_label": "震荡偏弱",
+        "ma_alignment": "短线空头 (MA5<MA10<MA20)",
+        "citations_used": [
+          "S3"
+        ]
+      },
+      "fundamental": {
+        "ticker": "AAPL",
+        "company_name": "Apple Inc.",
+        "quote_type": "EQUITY",
+        "sector": "Technology",
+        "industry": "Consumer Electronics",
+        "market_cap": 4777164406784.0,
+        "trailing_pe": 36.606907,
+        "forward_pe": 31.091637,
+        "peg_ratio": 3.69,
+        "price_to_sales": 9.976661,
+        "price_to_book": 42.620255,
+        "ev_to_ebitda": 28.078,
+        "gross_margin": 0.48786,
+        "operating_margin": 0.33009997,
+        "profit_margin": 0.27604,
+        "roe": 1.42257,
+        "revenue_growth": 0.117,
+        "earnings_growth": 0.141,
+        "free_cash_flow": 105658376192.0,
+        "total_cash": 56722001920.0,
+        "total_debt": 94478999552.0,
+        "debt_to_equity": 84.286,
+        "dividend_yield": 0.33,
+        "target_mean_price": 350.33212,
+        "target_high_price": 425.0,
+        "target_low_price": 250.0,
+        "target_upside_pct": 6.57,
+        "recommendation_key": "buy",
+        "analyst_count": 38,
+        "short_percent_of_float": 0.0114,
+        "held_percent_institutions": 0.66543,
+        "next_earnings_date": "2027-01-28",
+        "days_to_earnings": 41,
+        "last_eps_surprise_pct": 5.8,
+        "sec_cik": null,
+        "sec_recent_filings": [],
+        "sec_xbrl_highlights": {},
+        "citations_used": [
+          "S6"
+        ]
+      },
+      "news_sentiment": {
+        "ticker": "AAPL",
+        "news_items": [
+          {
+            "title": "Apple stock could be in serious trouble in 2027 as these risks loom",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-17T11:57",
+            "url": "https://finance.yahoo.com/markets/article/apple-stock-could-be-in-serious-trouble-in-2027-as-these-risks-loom-115726156.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S34"
+          },
+          {
+            "title": "Micron Technology Q1 Earnings Call Highlights",
+            "publisher": "MarketBeat",
+            "published_at": "2026-12-18T00:12",
+            "url": "https://www.marketbeat.com/instant-alerts/transcript-micron-technology-q1-earnings-call-highlights-2026-12-17/?utm_source=yahoofinance&utm_medium=yahoofinance",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S35"
+          },
+          {
+            "title": "CNBC’s Scott Wapner Says the Nasdaq Just Did Something It Hasn’t Done Since 2008",
+            "publisher": "24/7 Wall St.",
+            "published_at": "2026-12-18T00:07",
+            "url": "https://247wallst.com/investing/2026/12/17/cnbcs-scott-wapner-says-the-nasdaq-just-did-something-it-hasnt-done-since-2008/",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S36"
+          },
+          {
+            "title": "How Investors Are Reacting To Apple (AAPL) $8.5 Billion Chip Partnership",
+            "publisher": "Simply Wall St.",
+            "published_at": "2026-12-17T23:19",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-apple-aapl-8-231925046.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S37"
+          },
+          {
+            "title": "Stock Market Today, Dec. 17: Apple Rises Amid Micron Deal as Tech Stocks Rebound",
+            "publisher": "Motley Fool",
+            "published_at": "2026-12-17T23:07",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-apple-rises-amid-micron-deal-as-tech-stocks-rebound/",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S26"
+          },
+          {
+            "title": "Buffett’s Death Brings Change to Berkshire’s Board. Tim Cook Would Be Good Addition.",
+            "publisher": "Barrons.com",
+            "published_at": "2026-12-17T22:57",
+            "url": "https://www.barrons.com/articles/buffett-berkshire-board-cook-8ec87cc3?siteid=yhoof2&yptr=yahoo",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S38"
+          },
+          {
+            "title": "Growth Stocks? Value Stocks? Why Long-Term Investors Shouldn’t Care.",
+            "publisher": "Barrons.com",
+            "published_at": "2026-12-17T22:16",
+            "url": "https://www.barrons.com/advisor/articles/growth-stocks-value-stocks-investing-60c61def?siteid=yhoof2&yptr=yahoo",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S39"
+          },
+          {
+            "title": "Is Now a Good Time to Buy Apple (AAPL) Stock? - The Motley Fool",
+            "publisher": "The Motley Fool",
+            "published_at": "2026-12-14 14:15",
+            "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMV9oR1RKMjc1UFNIZFJHMnBxbFdfM21BbDFMTlh3TGFtRUFZcUxXODJtXzZidWZraXZWbUdJOTc2WmxmRHhUU1NhaFYyWjZwT3VkM0d6STl1TG53Z210ZXJ1VHFJUzJaTm9xVVYwRDJNNlFGWWhUTGE2X1VYMGFwZGFGUWVodEVTcnBkOWZ3?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S40"
+          },
+          {
+            "title": "Apple’s Four-Month Uptrend Is Over: Where Could AAPL Fall Next? - Coinpedia",
+            "publisher": "Coinpedia",
+            "published_at": "2026-12-17 13:10",
+            "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYzA0ajZfMUJwV1BpVEJaWXY1dGdnTE44bExVRGV4Wk1LY2ljOTdzME0xa3ZIeGNYRjloWC1nNi1HcVZ0YktxVUV1MFRpd05TblBLWDBaTjdkMFZxMFYzQUpzaFBuQndEVlRycU1HZTBBQlVRNnJNazROVGVHNGhnTTN5S1VkNUVlZENPenkyMVRqb0FjWS1UUzdFQkprOVXSAaQBQVVfeXFMTmFjYU9scjVHR2d0ZlVRWWtMSlVpM1Z6bXl3akg1eV93eWg0Qmh5YjJDcWJHX09HUnJwdDBJWldCSkFlTEFhbHhZRTFya012VFdTcVpfOWtrbFlmTHdBVEx3ODZmTVZaTFdJVEhSTzVpSDY4VV9kblJJdlROVVZ5WnpDWlJ1NVFvSk9OdE9aRmtNTExoc0ZTMGVrWlFYQUhZU25VMV8?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S41"
+          },
+          {
+            "title": "Apple Tokenized Stock (Robinhood) price today, AAPL to USD live price, marketcap and chart - CoinMarketCap",
+            "publisher": "CoinMarketCap",
+            "published_at": "2026-12-15 12:41",
+            "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE84cXVGZDloVFBTNnpQR2JzdlFoWDl1dmFUNG5USDBNVGZIR29kQmN1cy1PWjA4LXlpal92X2dpNldqdFJvXzhpME1BMXg3NGRDdW1iNkFpWlFJZ0dXLVlLQXh3bTN1TFdMSXR4Q01CVlVfeFhWeExxcQ?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S42"
+          },
+          {
+            "title": "Apple Rises 25% in a Year: Buy, Sell or Hold the AAPL Stock? - Zacks Investment Research",
+            "publisher": "Zacks Investment Research",
+            "published_at": "2026-12-14 16:32",
+            "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPX0xhTHF6cXI0LTBxcDRfU2RTNl9DTGdwUjU1R2Z1SGdGa1RXNldndjZhWjF3a1hReFpERXQyQ3JFN1lrTWs1MHp4Zml6V1l6Wk5oOEJDQi1TcE1DbjhVRU9BbjBBMWdiSm1nSHpmUmRyTXU2UWFobmxrVUNkSm9kVkZyTkRGM19aRkN4MVVEQ0hmSThwWDRCV0dGRnlCUQ?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S43"
+          },
+          {
+            "title": "Apple (AAPL) Stock: Analysts Warn Safe-Haven Bet Faces Hidden Risks - GuruFocus",
+            "publisher": "GuruFocus",
+            "published_at": "2026-12-17 14:06",
+            "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcFpWd21kWlVGN2xRZVZobE1DcHpBdzV6LXg0UmpuTEVmNW1TSGRGVk9BWGtxajRsZ3cyTGVxeTZBdjhlNjVHRUtZV3pLZkNRWTFjM1ZSX2VlM19kTWM2QUUxaXZOck9LRDl2VGl6Y3hIamRIUDByN0xJeTVFUWNVcEdzUFFJaFRhbTkzRnRCekVqSjhkb21NaExSN3lkSVB1TEJnOQ?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S44"
+          }
+        ],
+        "sentiment_score": 0.4,
+        "sentiment_label": "偏多",
+        "social_mentions_count": 20,
+        "social_summary": "StockTwits近期20条(看多4/看空2)",
+        "citations_used": [
+          "S34",
+          "S35",
+          "S36",
+          "S37",
+          "S26",
+          "S38",
+          "S39",
+          "S40",
+          "S41",
+          "S42",
+          "S43",
+          "S44"
+        ]
+      },
+      "previous_memory": {
+        "run_date": "2026-12-16",
+        "close_price": 327.68,
+        "action": "观望",
+        "score": 46,
+        "one_line_conclusion": "基本面韧性与供应链合作利好难敌高利率及技术面破位压制，建议继续观望并等待315-325美元区间企稳信号[S1][S2][S6][S49]。",
+        "price_change_since_pct": 0.32
+      },
+      "analyst_reports": [
+        {
+          "role": "技术与量化分析师",
+          "stance": "中性",
+          "score": 45,
+          "summary": "AAPL短期呈现空头排列（MA5<MA10<MA20），收盘价328.73元运行于布林带中轨下方，逼近20日支撑位323.2元。RSI14处于35.2的弱势区域，动能指标MACD持续为负，短期震荡偏弱且相对大盘表现落后。",
+          "key_points": [
+            "短线均线空头排列，MA5/10/20依次向下压制",
+            "RSI14为35.2，接近超卖区但未出现明确底背离",
+            "布林带下轨在325.81元构成第一道技术支撑"
+          ],
+          "risks": [
+            "若跌破323.2元关键支撑，可能引发量化盘加速止损",
+            "短线反弹动能不足，未能跑赢标普500和科技板块"
+          ],
+          "citations_used": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "role": "基本面与SEC专家",
+          "stance": "看多",
+          "score": 75,
+          "summary": "公司基本面极为稳健，拥有超过1050亿美元的自由现金流及强大的盈利能力（毛利率48.78%，ROE高达1.42）。近期公布85亿美元芯片合作案进一步巩固供应链生态，虽动态估值（Trailing PE 36.6）偏高，但具备长期护城河。",
+          "key_points": [
+            "年化自由现金流超1050亿美元，财务安全垫极高",
+            "与美光等达成85亿美元芯片合作，深化硬件生态",
+            "分析师一致预期目标价350.33美元，具备一定上涨空间"
+          ],
+          "risks": [
+            "Trailing PE达36.6倍，估值面临高利率环境的宏观压制",
+            "营收增速（11.7%）与PEG（3.69）显示成长动能受到考验"
+          ],
+          "citations_used": [
+            "S6",
+            "S26",
+            "S37"
+          ]
+        },
+        {
+          "role": "新闻与舆情分析师",
+          "stance": "中性",
+          "score": 55,
+          "summary": "情绪面温和偏多（得分0.4）。市场对85亿美元芯片合作反应积极，但华尔街对其2027年潜在风险及四个月上升趋势终结的担忧并存，整体舆论处于多空博弈的胶着期。",
+          "key_points": [
+            "85亿美元芯片合作案提振短期供应链情绪",
+            "市场热议2027年潜在宏观及反垄断等合规风险",
+            "社交媒体多空分歧温和，未形成单边一致预期"
+          ],
+          "risks": [
+            "长期四个月上升趋势宣告结束，媒体警示安全避险属性面临隐性威胁",
+            "宏观10年期美债收益率逼近5%对高估值科技股形成压制"
+          ],
+          "citations_used": [
+            "S1",
+            "S34",
+            "S37",
+            "S41"
+          ]
+        }
+      ],
+      "debate": {
+        "bull": {
+          "side": "多头(Bull)",
+          "thesis": "苹果具备无可比拟的自由现金流创造能力、深厚的生态壁垒以及85亿美元芯片新合作带来的业务增量，当前回调提供长线布局良机。",
+          "key_arguments": [
+            "公司拥有超1050亿美元的充沛自由现金流与极强股东回报能力",
+            "85亿美元芯片伙伴关系确保了核心硬件供应链的长期稳定性",
+            "分析师一致目标均价350.33美元，提供约6.5%以上的潜在空间"
+          ],
+          "rebuttals": [
+            "虽然技术面短期破位，但科技股总体处于Risk-On大周期，系统性强反弹将带动作风稳健的龙头股回补",
+            "高现金流能够有效抵御高利率环境下的财务冲击"
+          ],
+          "citations_used": [
+            "S1",
+            "S6",
+            "S37"
+          ]
+        },
+        "bear": {
+          "side": "空头(Bear)",
+          "thesis": "技术面已结束四个月上升趋势并呈现短线空头排列，加上36.6倍的较高市盈率与高企的10年期美债收益率（4.97%），下行压力依然沉重。",
+          "key_arguments": [
+            "技术面跌破多条核心均线（MA5<MA10<MA20），相对大盘明显走弱",
+            "Trailing PE达36.6倍，PEG高达3.69，在当前4.97%的高利率背景下估值性价比不足",
+            "市场频繁警告2027年宏观隐藏风险，避险情绪难言彻底解除"
+          ],
+          "rebuttals": [
+            "基本面强劲不能直接对冲短线技术面破位引发的量化盘抛压",
+            "在323-325元强支撑未经验证前，贸然进场存在摸底风险"
+          ],
+          "citations_used": [
+            "S1",
+            "S3",
+            "S6",
+            "S41",
+            "S44"
+          ]
+        },
+        "synthesis": "当前多空双方主要围绕‘基本面现金牛与生态合作（多头）’与‘技术面下行破位与高利率估值压制（空头）’展开博弈。尽管宏观Risk-On情绪回暖，但苹果短线技术走势偏弱，且估值处于相对高位。战术上应尊重技术面的调整惯性，等待价格逼近核心支撑区域再行决策。",
+        "winner": "势均力敌"
+      },
+      "risk_verdict": {
+        "risk_level": "中",
+        "max_position_pct": 5,
+        "earnings_warning": false,
+        "vix_warning": false,
+        "guardrail_overrides": [],
+        "rationale": "VIX处于20.38中等水平，未触发极端恐慌，但10年期美债收益率达4.97%，高估值科技股面临估值重估风险。鉴于AAPL短线处于震荡偏弱通道，风控要求控制总仓位在5%以内，严格执行止损纪律。"
+      },
+      "dashboard": {
+        "ticker": "AAPL",
+        "company_name": "Apple Inc.",
+        "action": "观望",
+        "score": 52,
+        "confidence": "中",
+        "trend_status": "短线震荡偏弱，中期上升趋势受考验",
+        "one_line_conclusion": "基本面稳健与现金流充沛难敌短线技术面破位与高利率估值压制，建议保持观望并等待320-325美元区间的企稳确认。",
+        "sniper_levels": {
+          "ideal_entry_low": 320.0,
+          "ideal_entry_high": 325.0,
+          "secondary_support": 310.0,
+          "stop_loss": 312.0,
+          "target_price": 350.0,
+          "risk_reward_ratio": 2.62
+        },
+        "checklist": [
+          {
+            "name": "宏观环境检查",
+            "status": "PASS",
+            "detail": "市场风险偏好回升(Risk-On)，大盘强势反弹，宏观流动性整体支持科技股 [S1]"
+          },
+          {
+            "name": "技术面趋势检查",
+            "status": "WARN",
+            "detail": "短线均线空头排列(MA5<MA10<MA20)，上升趋势阶段性受阻 [S3]"
+          },
+          {
+            "name": "估值与财务检查",
+            "status": "PASS",
+            "detail": "自由现金流超1050亿美元，ROE极高，基本面无重大瑕疵 [S6]"
+          },
+          {
+            "name": "风控盈亏比检查",
+            "status": "PASS",
+            "detail": "理想建仓位320-325区间，止损312，目标350，盈亏比超过3"
+          },
+          {
+            "name": "短线防追高检查",
+            "status": "PASS",
+            "detail": "5日乖离率 -0.64%, RSI14 35.2"
+          }
+        ],
+        "catalysts": [
+          "2027年1月28日即将公布的下一季度财报业绩 [S6]",
+          "85亿美元芯片伙伴关系带来的后续供应链与成本优化进展 [S37]"
+        ],
+        "risk_alerts": [
+          "10年期美债收益率高企于4.97%对高PE科技股构成的估值压力 [S1]",
+          "跌破20日支撑位(323.2元)引发的进一步技术性抛压 [S3]"
+        ],
+        "advice_no_position": "当前空仓者切勿盲目左侧抄底，建议耐性等待股价回落至320-325美元理想建仓区间并出现企稳信号后再择机吸纳。",
+        "advice_holding": "现有持仓者建议根据风险承受能力进行部分仓位动态风控，若跌破312美元止损位则果断执行纪律减仓，未破位前可保持底仓观望。",
+        "citations_used": [
+          "S1",
+          "S3",
+          "S6",
+          "S37"
+        ]
+      },
+      "engine_used": "gemini:gemini-4-hydrogen (quick)",
+      "warnings": []
+    },
+    {
+      "ticker": "MSFT",
+      "company_name": "Microsoft Corporation",
+      "technical": {
+        "ticker": "MSFT",
+        "as_of_date": "2026-12-17",
+        "close": 439.2,
+        "prev_close": 422.29,
+        "change_pct_1d": 4.0,
+        "change_pct_5d": -0.54,
+        "change_pct_20d": -13.43,
+        "change_pct_60d": -12.09,
+        "volume": 35083352,
+        "ma5": 430.37,
+        "ma10": 443.68,
+        "ma20": 464.87,
+        "ma50": 502.63,
+        "ma200": 447.73,
+        "ema12": 447.77,
+        "ema26": 469.23,
+        "macd": -21.456,
+        "macd_signal": -18.49,
+        "macd_hist": -2.966,
+        "rsi14": 37.2,
+        "bb_upper": 516.49,
+        "bb_mid": 464.87,
+        "bb_lower": 413.25,
+        "atr14": 14.84,
+        "bias_5d": 2.05,
+        "bias_20d": -5.52,
+        "volume_ratio": 1.23,
+        "support_20d": 418.67,
+        "resistance_20d": 526.49,
+        "support_60d": 418.67,
+        "resistance_60d": 559.15,
+        "high_52w": 559.15,
+        "low_52w": 349.2,
+        "dist_from_52w_high_pct": -21.45,
+        "annualized_vol_20d": 37.17,
+        "annualized_vol_60d": 33.17,
+        "max_drawdown_60d": -23.88,
+        "max_drawdown_1y": -27.38,
+        "sharpe_1y": -0.08,
+        "beta_vs_spy": 0.96,
+        "rel_strength_20d_vs_spy": -11.91,
+        "sector_etf": "XLK",
+        "rel_strength_20d_vs_sector": -14.45,
+        "options_put_call_ratio": 1.32,
+        "options_atm_iv": 48.4,
+        "trend_label": "下行趋势",
+        "ma_alignment": "空头排列 (MA5<MA10<MA20<MA50)",
+        "citations_used": [
+          "S2"
+        ]
+      },
+      "fundamental": {
+        "ticker": "MSFT",
+        "company_name": "Microsoft Corporation",
+        "quote_type": "EQUITY",
+        "sector": "Technology",
+        "industry": "Software - Infrastructure",
+        "market_cap": 3261584637952.0,
+        "trailing_pe": 22.922756,
+        "forward_pe": 18.12793,
+        "peg_ratio": 1.34,
+        "price_to_sales": 9.414437,
+        "price_to_book": 6.932803,
+        "ev_to_ebitda": 16.194,
+        "gross_margin": 0.67657,
+        "operating_margin": 0.47104,
+        "profit_margin": 0.41169998,
+        "roe": 0.34221,
+        "revenue_growth": 0.188,
+        "earnings_growth": 0.323,
+        "free_cash_flow": 2994125056.0,
+        "total_cash": 64509001728.0,
+        "total_debt": 133930999808.0,
+        "debt_to_equity": 28.465,
+        "dividend_yield": 0.93,
+        "target_mean_price": 634.695,
+        "target_high_price": 870.0,
+        "target_low_price": 440.0,
+        "target_upside_pct": 44.51,
+        "recommendation_key": "strong_buy",
+        "analyst_count": 54,
+        "short_percent_of_float": 0.0108,
+        "held_percent_institutions": 0.76982003,
+        "next_earnings_date": "2027-01-27",
+        "days_to_earnings": 40,
+        "last_eps_surprise_pct": 3.59,
+        "sec_cik": null,
+        "sec_recent_filings": [],
+        "sec_xbrl_highlights": {},
+        "citations_used": [
+          "S7"
+        ]
+      },
+      "news_sentiment": {
+        "ticker": "MSFT",
+        "news_items": [
+          {
+            "title": "Why Microsoft could be the 'best cybersecurity company in the world'",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T19:48",
+            "url": "https://finance.yahoo.com/video/why-microsoft-could-be-the-best-cybersecurity-company-in-the-world-194827189.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S22"
+          },
+          {
+            "title": "OpenAI “Owes About $750 Billion” in Computing Contracts, per Kara Swisher. Oracle Holders Are First in Line",
+            "publisher": "TIKR",
+            "published_at": "2026-12-17T23:22",
+            "url": "https://www.tikr.com/blog/openai-owes-about-750-billion-in-computing-contracts-per-kara-swisher-oracle-holders-are-first-in-line?ref=yahoofinance&tlnk=yf-261217-p8p63g3m",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S23"
+          },
+          {
+            "title": "Cerebras Systems (CBRS) Stock Fair Value Edges Lower As AI Multiple Resets Hit Targets",
+            "publisher": "Simply Wall St.",
+            "published_at": "2026-12-17T23:17",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/cerebras-systems-cbrs-stock-fair-231725926.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S24"
+          },
+          {
+            "title": "Raydium executive says pairing meme coins with tokenized stocks brought Wall Street to traders without brokerage accounts",
+            "publisher": "TheStreet",
+            "published_at": "2026-12-17T23:17",
+            "url": "https://www.thestreet.com/crypto/markets/raydium-executive-says-pairing-meme-coins-with-tokenized-stocks-brought-wall-street-to-traders-without-brokerage-accounts",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S25"
+          },
+          {
+            "title": "Stock Market Today, Dec. 17: Apple Rises Amid Micron Deal as Tech Stocks Rebound",
+            "publisher": "Motley Fool",
+            "published_at": "2026-12-17T23:07",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-apple-rises-amid-micron-deal-as-tech-stocks-rebound/",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S26"
+          },
+          {
+            "title": "Return on Invested Capital “Moves to the Forefront” in 2027, per Eric Sheridan. Meta and Microsoft Have to Show It",
+            "publisher": "TIKR",
+            "published_at": "2026-12-17T23:02",
+            "url": "https://www.tikr.com/blog/return-on-invested-capital-moves-to-the-forefront-in-2027-per-eric-sheridan-meta-and-microsoft-have-to-show-it?ref=yahoofinance&tlnk=yf-261217-p824mpcc",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S27"
+          },
+          {
+            "title": "FTC, DOJ tighten antitrust oversight on reverse acquihire transactions",
+            "publisher": "Investing.com",
+            "published_at": "2026-12-17T22:53",
+            "url": "https://finance.yahoo.com/technology/ai/articles/ftc-doj-tighten-antitrust-oversight-225350075.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "negative",
+            "citation_id": "S28"
+          },
+          {
+            "title": "Microsoft Stock (MSFT) Slips amid a GTA VI Achievement Ban Controversy - TipRanks",
+            "publisher": "TipRanks",
+            "published_at": "2026-12-14 18:02",
+            "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQclRZZXI0YW5wY01WMlBkTFJReVpDXzN3WFlqMDAyeGFmUmJGNnBkNWRtcFFpQkhEQXVXYy1wTE8xRjdtOVd4ZUpqRm1ILThFV3N0YWh1XzBPODJrdUtXZDlLMnF1cTV2TUxfOU5ITXZ2TlRvLXJRWk53NHExZ0V0Y1Q4RURJZnJFX1kzZ2trMkdYcmdoeU93UmVGVlhiTk0?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S29"
+          },
+          {
+            "title": "$10,000 in Microsoft Stock vs. $10,000 in Tesla: Which Could Be Worth More by 2030? - 24/7 Wall St.",
+            "publisher": "24/7 Wall St.",
+            "published_at": "2026-12-16 14:17",
+            "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZFp6N2luRFo0QW1YMGtnUmwzMzZxclEtWEVLRGtrMmk3U1Z4RzZEbE5PbXdZdVpyUDk5RjJMcGJqX2pTTlVGNmdNaFNYUDJsQW15d2RCRWpyVExRRFd3TEtPLXRFeHdTM2JfQklGUTRDRUZSek1Ea191dXM3Zlo0cEloeTdqQXEwSjJjTTFBYzdfQkNwSGhZMjBFYTJKaTE4d3R6d3JuRFh5eGVwUV81VmFyYmJrMG9hQklHQQ?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S30"
+          },
+          {
+            "title": "How to Play MSFT Stock as Microsoft Faces a Perfect Storm - Yahoo Finance",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-15 11:43",
+            "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMUYtd3VsZ0FGUF9BWjV2TUd4RVBQUTZZMXFnZm95azFpWV9ZbGJLLTFidzV0T0pvZ0tQY1JfVzd3ejVpeVlNSkVGQlZUeEVRNlhUay1NWnBDanhzemVMUl9MZEdVU1U1N1RPRWVxNnJZbXVBVFQyQVB0Xzh5TW9WQXBLSTVFV0NySDVHUVZ0WmM4ME9MNzNmZ1NrbU0?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S31"
+          },
+          {
+            "title": "Microsoft Reportedly Invited to Sign Super Intelligence Accords, Microsoft Stock (NASDAQ:MSFT) Gains - TipRanks",
+            "publisher": "TipRanks",
+            "published_at": "2026-12-17 18:10",
+            "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZVJxQnUwQmtIR05nMXNNSEdTdUJxTTh4NEFQcGI3TEhOYk1TdTlpTmNjWnpSWHd0N2Uyb2VNLUJ1c2ttZjFoTXpxamJkZk5mLUdpUUVQZ0NKWFc3b0duUXQtMUc0cm9pc2dDOE5aQW4tdlJOVk1VMlJIOGNTVnBreGc4bThoLWRsd3VBbmhjQ3JXdlRaeDh2RmlGcDdHd0pyYnlzVmR0VE5RWEdOYzltcmVBWHpzbU9EY05WSUtYWWtiUQ?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S32"
+          },
+          {
+            "title": "80 Million Active Weekly Copilot Users Helps Microsoft Stock (NASDAQ:MSFT) Tick Up - TipRanks",
+            "publisher": "TipRanks",
+            "published_at": "2026-12-16 18:05",
+            "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTVpCVi02Z1U3WFltaGhpY2gtWGQzSVlidnZhQjJ2SGxXZGJsSEtaYWxZSXBmeTBoeTFSenpSTlZqTV9CeENfcDh1NHpOTGJ1SkpITGxJdmk2TkpwYUdpZnNxdlZwRExseDQ1dHlSTEcwcUxPSjRkZGgtOWtoNkNteWJPS0J2UF9oeTdqVzljMWFGTVF2Y2RrU2RaU0JZa19CX0ZaZWs3VERveC1Sc2c?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S33"
+          }
+        ],
+        "sentiment_score": 0.33,
+        "sentiment_label": "偏多",
+        "social_mentions_count": 20,
+        "social_summary": "StockTwits近期20条(看多6/看空2)",
+        "citations_used": [
+          "S22",
+          "S23",
+          "S24",
+          "S25",
+          "S26",
+          "S27",
+          "S28",
+          "S29",
+          "S30",
+          "S31",
+          "S32",
+          "S33"
+        ]
+      },
+      "previous_memory": {
+        "run_date": "2026-12-16",
+        "close_price": 422.28,
+        "action": "观望",
+        "score": 54,
+        "one_line_conclusion": "基本面估值已具备强吸引力，但技术面空头惯性与宏观高息压制未除，建议右侧突破或极值支撑确认后再行介入。",
+        "price_change_since_pct": 4.01
+      },
+      "analyst_reports": [
+        {
+          "role": "技术与量化分析师",
+          "stance": "中性",
+          "score": 45,
+          "summary": "技术形态处于空头排列，短期虽随市场大盘强劲反弹，但未扭转整体下行趋势。",
+          "key_points": [
+            "价格虽反弹至439.2，但仍处于MA5、MA10及MA20下方 [S2]",
+            "RSI 37.2处于超卖区边缘回升，MACD负值收窄，趋势反转需进一步放量确认",
+            "Beta 0.96与大盘相关性高，受纳指反弹驱动明显"
+          ],
+          "risks": [
+            "下方支撑位413.25若失守，将打开进一步回调空间",
+            "均线系统呈现倒三角压制，上档抛压沉重"
+          ],
+          "citations_used": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "role": "基本面与SEC分析师",
+          "stance": "看多",
+          "score": 78,
+          "summary": "基本面指标稳健，盈利增速高达32.3%，PEG 1.34显示估值已回归合理配置区间。",
+          "key_points": [
+            "净利率41.17%，ROE 34.22%，显示极强的盈利韧性 [S7]",
+            "分析师一致目标价仍有超40%的潜在上行空间",
+            "ROIC指标将成为2027年关注焦点，MSFT需证明其AI基础设施的高额投入产出比 [S27]"
+          ],
+          "risks": [
+            "监管层对反垄断审查力度加强 [S28]",
+            "OpenAI潜在高额计算合同带来的债务与成本压力 [S23]"
+          ],
+          "citations_used": [
+            "S7",
+            "S23",
+            "S27",
+            "S28"
+          ]
+        },
+        {
+          "role": "新闻与舆情分析师",
+          "stance": "中性",
+          "score": 55,
+          "summary": "舆情多空交织，AI领域的领军地位与监管压力带来的不确定性抵消。",
+          "key_points": [
+            "Copilot活跃用户达8000万，商业变现能力获市场认可 [S33]",
+            "面临反垄断审查与潜在并购合规挑战 [S28]",
+            "市场情绪受科技股整体强劲反弹带动，处于情绪回暖期 [S1]"
+          ],
+          "risks": [
+            "网络安全与数据治理层面的声誉风险",
+            "宏观层面美债利率维持高位限制了成长股估值上限"
+          ],
+          "citations_used": [
+            "S1",
+            "S28",
+            "S33"
+          ]
+        }
+      ],
+      "debate": {
+        "bull": {
+          "side": "多头(Bull)",
+          "thesis": "基本面估值优势与AI增长引擎足以支撑股价反弹。",
+          "key_arguments": [
+            "PEG 1.34具备极佳的防御与进攻平衡",
+            "Copilot生态系统持续贡献营收增长动力 [S33]",
+            "作为科技领军者，具备抵御宏观环境挑战的盈利质量"
+          ],
+          "rebuttals": [
+            "当前空头排列属超跌反弹，而非基本面恶化"
+          ],
+          "citations_used": [
+            "S7",
+            "S33"
+          ]
+        },
+        "bear": {
+          "side": "空头(Bear)",
+          "thesis": "技术面趋势破位与监管不确定性导致中期波动加剧。",
+          "key_arguments": [
+            "MA排列显示明确的下行趋势 [S2]",
+            "监管层对反垄断的 tightening 风险上升 [S28]",
+            "AI资本开支转化为财务回报的过程存在不确定性 [S27]"
+          ],
+          "rebuttals": [
+            "虽然基本面优异，但市场偏好转换与高息环境下资金倾向于流向更具动能的品种"
+          ],
+          "citations_used": [
+            "S2",
+            "S27",
+            "S28"
+          ]
+        },
+        "synthesis": "双方分歧在于'价值底'与'趋势性'的选择。短期看多力量占据市场情绪主导，但长期趋势需待均线修复。",
+        "winner": "势均力敌"
+      },
+      "risk_verdict": {
+        "risk_level": "中",
+        "max_position_pct": 15,
+        "earnings_warning": false,
+        "vix_warning": true,
+        "guardrail_overrides": [
+          "仅在突破MA20前维持中等仓位",
+          "若VIX突破25则自动降仓"
+        ],
+        "rationale": "标的具备较强的基本面支撑，但技术面处于下降通道，当前风险主要来自于宏观利率波动，限制仓位比例以进行防守性参与。"
+      },
+      "dashboard": {
+        "ticker": "MSFT",
+        "company_name": "Microsoft Corporation",
+        "action": "买入",
+        "score": 62,
+        "confidence": "中",
+        "trend_status": "超跌反弹，短期震荡偏弱",
+        "one_line_conclusion": "基本面极具吸引力，技术面虽未逆转但存在反弹契机，采取分批低吸策略。",
+        "sniper_levels": {
+          "ideal_entry_low": 425.0,
+          "ideal_entry_high": 435.0,
+          "secondary_support": 413.0,
+          "stop_loss": 405.0,
+          "target_price": 475.0,
+          "risk_reward_ratio": 1.8
+        },
+        "checklist": [
+          {
+            "name": "技术面突破",
+            "status": "WARN",
+            "detail": "MA20趋势未有效翻转"
+          },
+          {
+            "name": "基本面估值",
+            "status": "PASS",
+            "detail": "PEG 1.34 估值合理"
+          },
+          {
+            "name": "市场风险偏好",
+            "status": "PASS",
+            "detail": "今日大盘Risk-On情绪强劲"
+          },
+          {
+            "name": "短线防追高检查",
+            "status": "PASS",
+            "detail": "5日乖离率 2.05%, RSI14 37.2"
+          }
+        ],
+        "catalysts": [
+          "AI业务营收表现持续超预期",
+          "科技股整体情绪回暖",
+          "机构对ROIC增长的认可"
+        ],
+        "risk_alerts": [
+          "FTC与DOJ反垄断调查 [S28]",
+          "利率持续上行压制高估值资产"
+        ],
+        "advice_no_position": "建议在425-435区间进行初次建仓，严守405止损线。",
+        "advice_holding": "持仓者可根据今日反弹减掉部分波动风险，长线持有者建议忽略短期噪声等待均线回踩完成。",
+        "citations_used": [
+          "S1",
+          "S2",
+          "S7",
+          "S28",
+          "S33"
+        ]
+      },
+      "engine_used": "gemini:gemini-4-hydrogen (quick)",
+      "warnings": []
+    },
+    {
+      "ticker": "GOOGL",
+      "company_name": "Alphabet Inc.",
+      "technical": {
+        "ticker": "GOOGL",
+        "as_of_date": "2026-12-17",
+        "close": 279.92,
+        "prev_close": 266.0,
+        "change_pct_1d": 5.23,
+        "change_pct_5d": 2.92,
+        "change_pct_20d": -0.82,
+        "change_pct_60d": -17.08,
+        "volume": 35127656,
+        "ma5": 268.79,
+        "ma10": 275.59,
+        "ma20": 278.97,
+        "ma50": 298.62,
+        "ma200": 333.82,
+        "ema12": 275.74,
+        "ema26": 282.77,
+        "macd": -7.026,
+        "macd_signal": -6.987,
+        "macd_hist": -0.039,
+        "rsi14": 47.8,
+        "bb_upper": 300.48,
+        "bb_mid": 278.97,
+        "bb_lower": 257.46,
+        "atr14": 9.51,
+        "bias_5d": 4.14,
+        "bias_20d": 0.34,
+        "volume_ratio": 0.93,
+        "support_20d": 259.0,
+        "resistance_20d": 301.68,
+        "support_60d": 259.0,
+        "resistance_60d": 359.4,
+        "high_52w": 408.61,
+        "low_52w": 259.0,
+        "dist_from_52w_high_pct": -31.49,
+        "annualized_vol_20d": 49.48,
+        "annualized_vol_60d": 42.77,
+        "max_drawdown_60d": -25.72,
+        "max_drawdown_1y": -34.65,
+        "sharpe_1y": -0.04,
+        "beta_vs_spy": 1.26,
+        "rel_strength_20d_vs_spy": 0.7,
+        "sector_etf": "XLC",
+        "rel_strength_20d_vs_sector": -6.07,
+        "options_put_call_ratio": 0.84,
+        "options_atm_iv": 44.8,
+        "trend_label": "震荡筑底",
+        "ma_alignment": "均线交织（站上MA20）",
+        "citations_used": [
+          "S4"
+        ]
+      },
+      "fundamental": {
+        "ticker": "GOOGL",
+        "company_name": "Alphabet Inc.",
+        "quote_type": "EQUITY",
+        "sector": "Communication Services",
+        "industry": "Internet Content & Information",
+        "market_cap": 3441336516608.0,
+        "trailing_pe": 14.617233,
+        "forward_pe": 18.168142,
+        "peg_ratio": 0.47,
+        "price_to_sales": 7.304927,
+        "price_to_book": 5.2179103,
+        "ev_to_ebitda": 18.029,
+        "gross_margin": 0.60857,
+        "operating_margin": 0.33321,
+        "profit_margin": 0.50031,
+        "roe": 0.44286,
+        "revenue_growth": 0.247,
+        "earnings_growth": -0.262,
+        "free_cash_flow": -1162499968.0,
+        "total_cash": 265098002432.0,
+        "total_debt": 150330998784.0,
+        "debt_to_equity": 22.187,
+        "dividend_yield": 0.33,
+        "target_mean_price": 391.43307,
+        "target_high_price": 500.0,
+        "target_low_price": 300.0,
+        "target_upside_pct": 39.84,
+        "recommendation_key": "strong_buy",
+        "analyst_count": 55,
+        "short_percent_of_float": 0.0149,
+        "held_percent_institutions": 0.80867994,
+        "next_earnings_date": "2027-02-03",
+        "days_to_earnings": 47,
+        "last_eps_surprise_pct": -29.54,
+        "sec_cik": null,
+        "sec_recent_filings": [],
+        "sec_xbrl_highlights": {},
+        "citations_used": [
+          "S8"
+        ]
+      },
+      "news_sentiment": {
+        "ticker": "GOOGL",
+        "news_items": [
+          {
+            "title": "Nasdaq Futures Ease After Micron Earnings Fail To Impress Following Strong AI Bounce — NVDA, MU, MRNA, GOOG In Focus",
+            "publisher": "Stocktwits",
+            "published_at": "2026-12-18T00:29",
+            "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-futures-ease-after-micron-earnings-fail-to-impress-following-strong-ai-bounce-nvda-mu-mrna-goog-in-focus/cNdd5hjRa26",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S45"
+          },
+          {
+            "title": "Nvidia Sold $6.5 Billion of Intel Stock and Bought More SpaceX Stock. Here’s Which One I’d Buy.",
+            "publisher": "Motley Fool",
+            "published_at": "2026-12-18T00:26",
+            "url": "https://www.fool.com/investing/2026/12/17/nvidia-sold-about-usd6-5-billion-of-intel-and-bought-more-spacex-here-s-which-one-i-d-buy/",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S46"
+          },
+          {
+            "title": "Amazon’s Mix of Enterprise, Frontier Models and Custom Chips Is “Underappreciated by the Market,” per Eric Sheridan. Time to Buy?",
+            "publisher": "TIKR",
+            "published_at": "2026-12-17T23:13",
+            "url": "https://www.tikr.com/blog/amazons-mix-of-enterprise-frontier-models-and-custom-chips-is-underappreciated-by-the-market-per-eric-sheridan-time-to-buy?ref=yahoofinance&tlnk=yf-261217-cpj446gr",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S47"
+          },
+          {
+            "title": "Stock Market Today, Dec. 17: Apple Rises Amid Micron Deal as Tech Stocks Rebound",
+            "publisher": "Motley Fool",
+            "published_at": "2026-12-17T23:07",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-apple-rises-amid-micron-deal-as-tech-stocks-rebound/",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S26"
+          },
+          {
+            "title": "FTC, DOJ tighten antitrust oversight on reverse acquihire transactions",
+            "publisher": "Investing.com",
+            "published_at": "2026-12-17T22:53",
+            "url": "https://finance.yahoo.com/technology/ai/articles/ftc-doj-tighten-antitrust-oversight-225350075.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "negative",
+            "citation_id": "S28"
+          },
+          {
+            "title": "Dow soars 1,000 points as investors rush back to AI, tech trade following Lutnick’s defense of Jensen Huang",
+            "publisher": "NY Post",
+            "published_at": "2026-12-17T22:36",
+            "url": "https://nypost.com/2026/12/17/business/dow-soars-1000-points-as-investors-rush-back-to-ai-tech-trade-following-lutnicks-defense-of-jensen-huang/",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S48"
+          },
+          {
+            "title": "Deepwater’s Munster Shifts From ‘Cautious To Cautiously Optimistic’ On Alphabet As Google Clamps Down On Rival AI Agents",
+            "publisher": "Stocktwits",
+            "published_at": "2026-12-17T22:01",
+            "url": "https://stocktwits.com/news-articles/markets/equity/deepwater-s-munster-shifts-from-cautious-to-cautiously-optimistic-on-alphabet-as-google-clamps-down-on-rival-ai-agents/cNdcurFRa2x",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S49"
+          },
+          {
+            "title": "Alphabet (GOOGL) Stock Could Be Undervalued After $1 Billion FTC Settlement - Yahoo Finance",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-17 13:14",
+            "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNT0t2ZjYxUkJQZ2lSYWJNTjltTWo1LUZSSENnU25BU0xHUzdPUy0xZDdVeFFZcm9kcVpmVjBBZVFJSndfTVhrLXZNQ2xUZnFKdHdpeXRudHpvb2M0UVFnaTJyNVJfbmc2d2V3YTB1MXd4cDdCenFtT25DX3FRWXFPdThpVkFfbU9PZW53Wl95aVlYdkY2ZzhUaUU3Mm9sRnRvd0FnV2FB?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S50"
+          },
+          {
+            "title": "Why Alphabet Stock Is Rallying Off a 52-Week Low Today - Barron's",
+            "publisher": "Barron's",
+            "published_at": "2026-12-17 18:29",
+            "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1Ec3BzWkl3TVNRN1gtbkI0c2FMbnFyVHpRS2Etemh2MlVTMFY2THZWWU0ySy0wa1dvbV8zcnBfU0pSeDZ6cW9qeXBXQ3MyaHlTeVl6S0FiVlJseTQ4X3VIc2g0ajVELTdWTGpVOV9wU2xVYUpaTWJoVw?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S51"
+          },
+          {
+            "title": "Alphabet: Market's Pessimism Creates A Clear Mispricing (NASDAQ:GOOGL) - Seeking Alpha",
+            "publisher": "Seeking Alpha",
+            "published_at": "2026-12-17 21:05",
+            "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPS0FHVHJfTnczR29BSW5ENEhxVnh0czV2aVBLLTBDMmYyZjk1ME8xajMtN0FQaXRzd3V6cmlyUWV4X2NZMzEwcHd1NFV3dzZLam5NWnhTd2VBXzJmVkhvTmJZeG85T3RuUEN3cnVDN2NOX21xdWxPVW0xM2p3SnIyNFZJNTVoZk1mb1ZIT1FDU3ByZFpTQXN6UnF3?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S52"
+          },
+          {
+            "title": "Alphabet (NASDAQ:GOOGL) Fits GARP Investing With Growth at a Reasonable Price - ChartMill",
+            "publisher": "ChartMill",
+            "published_at": "2026-12-17 12:40",
+            "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOUHhMdEhMcDZsVkoySXExbHl5UDh6NzgxdmRaZDI5MjRWYTFMTkZxV0ZkQ2FQa1FvTUNnaU1IbFpwX0ZDTW5fenBNRVk1QUJNcllEd1RHNjRpeDV4a05iU2E0TEpCbEtZMTRfdGY2dGE5U3pWdnp3Zll0Uk1jOC1zbHpHay0zM0F1TFdudlNyTW9iOEY3VERPdUZOekhiY1phSE01R0kzZXFfd3ZTR0ZiTGlKd1AyN0ZBZkVLRHpQemN3NnlWenc?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "positive",
+            "citation_id": "S53"
+          },
+          {
+            "title": "What Anthropic’s $121 Billion Bill Means For Google Stock - Trefis",
+            "publisher": "Trefis",
+            "published_at": "2026-12-17 10:44",
+            "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQalJhYW1IS1lBNFoxa1BjRC1zTXhTSkNOQUJYWks0UV9OYUpEcmxkWWJ2TWdBdzMzTWJ1YzlLRjRpNEU2WkJtQ3AzN0FwendvdVloR2M4R08xLWFad3dBTzFncm9iRWVja3ZwTTItaS1jVXVTa3ZqeFdyTXpaM1pEc1BsbHU2U1ZSYjlSOGt4UExscF81d0licC1fS19aMU92S2o3WUtvcW9IVjV3WGVCVEd2bmlJYVU3bGc?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S54"
+          }
+        ],
+        "sentiment_score": 0.4,
+        "sentiment_label": "偏多",
+        "social_mentions_count": 20,
+        "social_summary": "StockTwits近期20条(看多2/看空1)",
+        "citations_used": [
+          "S45",
+          "S46",
+          "S47",
+          "S26",
+          "S28",
+          "S48",
+          "S49",
+          "S50",
+          "S51",
+          "S52",
+          "S53",
+          "S54"
+        ]
+      },
+      "previous_memory": {
+        "run_date": "2026-12-16",
+        "close_price": 262.57,
+        "action": "买入",
+        "score": 68,
+        "one_line_conclusion": "估值见历史罕见吸引力，技术面临近强支撑，建议在255-262美元区间左侧分批右侧确认吸纳。",
+        "price_change_since_pct": 6.61
+      },
+      "analyst_reports": [
+        {
+          "role": "技术与量化分析师",
+          "stance": "看多",
+          "score": 75,
+          "summary": "GOOGL在触及52周低点$259.0后强劲反弹，单日大涨5.23%报收于$279.92 [S4, S51]。均线系统处于交织震荡筑底阶段，股价已成功收复MA20（$278.97），RSI14回升至47.8的中性偏强区域。尽管60日跌幅较深且面临上方MA50压制，但短期超跌反弹动能正伴随大盘Risk-On情绪急剧释放。",
+          "key_points": [
+            "股价自52周低点$259.0企稳反弹，单日涨幅5.23% [S4, S51]",
+            "成功收复MA20（$278.97），短线呈现震荡筑底结构",
+            "Put/Call比为0.84，期权情绪偏向乐观"
+          ],
+          "risks": [
+            "上方MA50（$298.62）及布林中上轨构筑密集阻力区",
+            "20日年化波动率高达49.48%，短期震荡加剧"
+          ],
+          "citations_used": [
+            "S1",
+            "S4",
+            "S51"
+          ]
+        },
+        {
+          "role": "基本面与SEC分析师",
+          "stance": "看多",
+          "score": 82,
+          "summary": "公司估值安全边际极其显著，Trailing PE仅14.6倍，Forward PE为18.2倍，PEG低至0.47，完美契合GARP（合理价格成长）投资逻辑 [S8, S53]。虽然上季EPS表现逊于预期，但庞大的现金储备（2,650亿美元）及极高的ROE（44.29%）支撑起强大的基本面护城河，分析师一致目标价高达$391.43 [S8]。",
+          "key_points": [
+            "PEG仅为0.47，估值具备罕见的深度吸引力 [S8, S53]",
+            "现金储备高达2651亿美元，财务结构稳健",
+            "分析师平均目标价$391.43，潜在上升空间近40% [S8]"
+          ],
+          "risks": [
+            "近期面临FTC反垄断监管及10亿美元和解带来的潜在扰动 [S28, S50]",
+            "营收增速与盈利增速在宏观波动下阶段性承压"
+          ],
+          "citations_used": [
+            "S8",
+            "S28",
+            "S50",
+            "S53"
+          ]
+        },
+        {
+          "role": "新闻与舆情分析师",
+          "stance": "中性",
+          "score": 68,
+          "summary": "市场舆情正从极度悲观向‘谨慎乐观’转变。Deepwater分析师Munster等业内观察人士指出Google正在通过打击竞争对手AI代理来巩固自身壁垒 [S49]，加之FTC反垄断不确定性落地预期，市场逐渐消化前期过度悲观的情绪，整体情绪得分回暖至0.4 [S50, S52]。",
+          "key_points": [
+            "Deepwater等机构由谨慎转为‘谨慎乐观’，认可Google的AI防守策略 [S49]",
+            "FTC反垄断与10亿美元和解等利空消息逐步被市场定价并消化 [S28, S50]",
+            "宏观科技股整体迎来强劲买盘支撑板块回暖 [S1]"
+          ],
+          "risks": [
+            "反垄断监管收紧（如FTC/DOJ联合对逆向收购合规监管）仍具后续隐患 [S28]",
+            "AI赛道竞争激烈，Anthropic等对手的资本开支战对利润率产生长期审视压力 [S54]"
+          ],
+          "citations_used": [
+            "S1",
+            "S28",
+            "S49",
+            "S50",
+            "S52",
+            "S54"
+          ]
+        }
+      ],
+      "debate": {
+        "bull": {
+          "side": "多头(Bull)",
+          "thesis": "GOOGL遭遇了长达数月的市场超跌，当前估值已具备历史罕见的极高性价比，且AI和反垄断利空已充分消化，大盘Risk-On环境下估值修复空间巨大。",
+          "key_arguments": [
+            "Forward PE仅18.1倍且PEG低至0.47，估值优势在大型科技股中遥遥领先 [S8, S53]",
+            "自52周低点$259强劲反弹，成交量与资金回流迹象明显 [S51]",
+            "分析师一致目标价高达$391.43，空间接近40% [S8]"
+          ],
+          "rebuttals": [
+            "反垄断和FTC罚单虽然存在，但10亿美元和解相对其2650亿现金储备微不足道 [S50]",
+            "AI代理布局和云业务盈利能力的持续兑现将粉碎市场上关于其落后的伪命题"
+          ],
+          "citations_used": [
+            "S8",
+            "S50",
+            "S51",
+            "S53"
+          ]
+        },
+        "bear": {
+          "side": "空头(Bear)",
+          "thesis": "技术面均线依然交织且受压于多重阻力位，宏观高利率环境下高波动和监管政策将持续压制估值回升的流畅度。",
+          "key_arguments": [
+            "10年期美债收益率高企于4.97%，压制高估值成长股估值上限 [S1]",
+            "FTC和DOJ持续收紧对科技巨头反垄断及逆向收购的监管 [S28]",
+            "60日最大回撤超25%，反弹尚未完全确认为反转，可能面临二次探底风险"
+          ],
+          "rebuttals": [
+            "当前反弹主要归功于大盘整体的Risk-On情绪，自身内生动能尚需财报验证",
+            "下一次财报（2027年2月）来临前的业绩空白期内，股价易受情绪扰动"
+          ],
+          "citations_used": [
+            "S1",
+            "S28"
+          ]
+        },
+        "synthesis": "多空双方在估值与宏观监管风险上展开博弈。多头凭借极具吸引力的GARP估值（PEG 0.47）与超跌反弹动能占据基本面主导 [S53]；空头则对宏观高利率（10Y=4.97%）与反垄断监管心存忌惮 [S1, S28]。综合权衡，由于股价已经筑底并出现放量企稳迹象，多头逻辑在强风险偏好下更具爆发力。",
+        "winner": "多头占优"
+      },
+      "risk_verdict": {
+        "risk_level": "中",
+        "max_position_pct": 12,
+        "earnings_warning": false,
+        "vix_warning": true,
+        "guardrail_overrides": [],
+        "rationale": "VIX维持在20.38的温和震荡区间，个股20日年化波动率达49.48%，属于中等偏高波动标的。考虑其高达2650亿美元的现金安全垫与强劲反弹趋势，将单仓位上限控制在12%，并严格执行止损纪律。"
+      },
+      "dashboard": {
+        "ticker": "GOOGL",
+        "company_name": "Alphabet Inc.",
+        "action": "买入",
+        "score": 76,
+        "confidence": "中",
+        "trend_status": "震荡筑底反弹",
+        "one_line_conclusion": "估值安全边际极高且市场情绪从冰点回暖，建议在合理区间左侧吸纳、右侧确认右行。",
+        "sniper_levels": {
+          "ideal_entry_low": 272.0,
+          "ideal_entry_high": 278.0,
+          "secondary_support": 259.0,
+          "stop_loss": 254.5,
+          "target_price": 330.0,
+          "risk_reward_ratio": 2.68
+        },
+        "checklist": [
+          {
+            "name": "估值安全边际",
+            "status": "PASS",
+            "detail": "Forward PE 18.1倍，PEG 0.47，远低于历史中枢 [S8, S53]"
+          },
+          {
+            "name": "技术趋势确认",
+            "status": "WARN",
+            "detail": "站上MA20但上方MA50仍有压制，处于震荡筑底阶段 [S4]"
+          },
+          {
+            "name": "宏观环境匹配",
+            "status": "WARN",
+            "detail": "美债收益率4.97%，VIX 20.38，宏观仍存扰动 [S1]"
+          },
+          {
+            "name": "基本面健康度",
+            "status": "PASS",
+            "detail": "ROE 44.29%，现金流与现金储备充沛 [S8]"
+          },
+          {
+            "name": "短线防追高检查",
+            "status": "PASS",
+            "detail": "5日乖离率 4.14%, RSI14 47.8"
+          }
+        ],
+        "catalysts": [
+          "2027年2月3日即将发布的季度财报 [S8]",
+          "AI代理生态落地及商业化加速进展 [S49]",
+          "FTC反垄断和解方案落地带来的估值不确定性消除 [S50]"
+        ],
+        "risk_alerts": [
+          "美债收益率持续维持在高位对成长股估值形成压制 [S1]",
+          "司法部与FTC针对科技巨头的反垄断审查趋紧 [S28]"
+        ],
+        "advice_no_position": "建议在$272.0至$278.0区间进行左侧分批建仓，跌破$254.5严格执行风控止损。",
+        "advice_holding": "维持原有持仓，依托MA20支撑继续持有，长线看至$330以上目标位 [S8]。汇聚风险偏好回暖红利。",
+        "citations_used": [
+          "S1",
+          "S4",
+          "S8",
+          "S28",
+          "S49",
+          "S50",
+          "S51",
+          "S53"
+        ]
+      },
+      "engine_used": "gemini:gemini-4-hydrogen (quick)",
+      "warnings": []
+    },
+    {
+      "ticker": "AMZN",
+      "company_name": "Amazon.com, Inc.",
+      "technical": {
+        "ticker": "AMZN",
+        "as_of_date": "2026-12-17",
+        "close": 259.43,
+        "prev_close": 250.29,
+        "change_pct_1d": 3.65,
+        "change_pct_5d": 3.82,
+        "change_pct_20d": -3.1,
+        "change_pct_60d": 4.08,
+        "volume": 47356451,
+        "ma5": 253.25,
+        "ma10": 254.29,
+        "ma20": 254.79,
+        "ma50": 256.39,
+        "ma200": 249.48,
+        "ema12": 254.79,
+        "ema26": 255.66,
+        "macd": -0.867,
+        "macd_signal": -0.674,
+        "macd_hist": -0.194,
+        "rsi14": 53.3,
+        "bb_upper": 264.55,
+        "bb_mid": 254.79,
+        "bb_lower": 245.03,
+        "atr14": 7.3,
+        "bias_5d": 2.44,
+        "bias_20d": 1.82,
+        "volume_ratio": 1.09,
+        "support_20d": 235.96,
+        "resistance_20d": 274.0,
+        "support_60d": 229.36,
+        "resistance_60d": 275.34,
+        "high_52w": 287.2,
+        "low_52w": 196.0,
+        "dist_from_52w_high_pct": -9.67,
+        "annualized_vol_20d": 37.85,
+        "annualized_vol_60d": 36.01,
+        "max_drawdown_60d": -9.76,
+        "max_drawdown_1y": -19.64,
+        "sharpe_1y": 0.56,
+        "beta_vs_spy": 1.22,
+        "rel_strength_20d_vs_spy": -1.59,
+        "sector_etf": "XLY",
+        "rel_strength_20d_vs_sector": 0.12,
+        "options_put_call_ratio": 0.61,
+        "options_atm_iv": 45.8,
+        "trend_label": "震荡筑底",
+        "ma_alignment": "均线交织（站上MA20）",
+        "citations_used": [
+          "S55"
+        ]
+      },
+      "fundamental": {
+        "ticker": "AMZN",
+        "company_name": "Amazon.com, Inc.",
+        "quote_type": "EQUITY",
+        "sector": "Consumer Cyclical",
+        "industry": "Internet Retail",
+        "market_cap": 2805252227072.0,
+        "trailing_pe": 20.638823,
+        "forward_pe": 23.732658,
+        "peg_ratio": 0.55,
+        "price_to_sales": 3.517756,
+        "price_to_book": 4.57089,
+        "ev_to_ebitda": 16.307,
+        "gross_margin": 0.51374,
+        "operating_margin": 0.13087,
+        "profit_margin": 0.16900998,
+        "roe": 0.27416,
+        "revenue_growth": 0.121,
+        "earnings_growth": -0.031,
+        "free_cash_flow": -34731749376.0,
+        "total_cash": 114226003968.0,
+        "total_debt": 304840998912.0,
+        "debt_to_equity": 49.681,
+        "dividend_yield": 0.0,
+        "target_mean_price": 327.2036,
+        "target_high_price": 405.0,
+        "target_low_price": 230.0,
+        "target_upside_pct": 26.12,
+        "recommendation_key": "strong_buy",
+        "analyst_count": 61,
+        "short_percent_of_float": 0.010299999,
+        "held_percent_institutions": 0.6913,
+        "next_earnings_date": "2027-02-04",
+        "days_to_earnings": 48,
+        "last_eps_surprise_pct": -3.47,
+        "sec_cik": null,
+        "sec_recent_filings": [],
+        "sec_xbrl_highlights": {},
+        "citations_used": [
+          "S60"
+        ]
+      },
+      "news_sentiment": {
+        "ticker": "AMZN",
+        "news_items": [
+          {
+            "title": "NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-17T21:21",
+            "url": "https://finance.yahoo.com/technology/article/nyc-passes-mamdani-backed-bill-that-amazon-said-will-make-it-move-delivery-operations-out-of-the-city-212134148.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S85"
+          },
+          {
+            "title": "NYC's Amazon bill could do more harm than good, fmr. Instacart president explains",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T17:52",
+            "url": "https://finance.yahoo.com/video/nycs-amazon-bill-could-do-more-harm-than-good-fmr-instacart-president-explains-175244747.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S86"
+          },
+          {
+            "title": "Amazon doubles down on threat to move delivery operations out of NYC if Mamdani-backed bill passes",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-15T22:17",
+            "url": "https://finance.yahoo.com/technology/article/amazon-doubles-down-on-threat-to-move-delivery-operations-out-of-nyc-if-mamdani-backed-bill-passes-221757328.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S87"
+          },
+          {
+            "title": "Amazon faces new NYC delivery curbs as lawmakers pass Mamdani-backed bill",
+            "publisher": "Investing.com",
+            "published_at": "2026-12-17T23:28",
+            "url": "https://finance.yahoo.com/economy/policy/articles/amazon-faces-nyc-delivery-curbs-232854571.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S88"
+          },
+          {
+            "title": "Amazon’s Mix of Enterprise, Frontier Models and Custom Chips Is “Underappreciated by the Market,” per Eric Sheridan. Time to Buy?",
+            "publisher": "TIKR",
+            "published_at": "2026-12-17T23:13",
+            "url": "https://www.tikr.com/blog/amazons-mix-of-enterprise-frontier-models-and-custom-chips-is-underappreciated-by-the-market-per-eric-sheridan-time-to-buy?ref=yahoofinance&tlnk=yf-261217-cpj446gr",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S47"
+          },
+          {
+            "title": "Return on Invested Capital “Moves to the Forefront” in 2027, per Eric Sheridan. Meta and Microsoft Have to Show It",
+            "publisher": "TIKR",
+            "published_at": "2026-12-17T23:02",
+            "url": "https://www.tikr.com/blog/return-on-invested-capital-moves-to-the-forefront-in-2027-per-eric-sheridan-meta-and-microsoft-have-to-show-it?ref=yahoofinance&tlnk=yf-261217-p824mpcc",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S27"
+          },
+          {
+            "title": "FTC, DOJ tighten antitrust oversight on reverse acquihire transactions",
+            "publisher": "Investing.com",
+            "published_at": "2026-12-17T22:53",
+            "url": "https://finance.yahoo.com/technology/ai/articles/ftc-doj-tighten-antitrust-oversight-225350075.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "negative",
+            "citation_id": "S28"
+          },
+          {
+            "title": "Amazon (AMZN) Stock May Be A Bargain Despite Fresh AI Chip Spending - Yahoo Finance",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-17 11:13",
+            "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPdGhCRVotcVlkMjdFdEFXQlNaZ05zaWNHYncyOF9tRVprd0M1M3FyMHVSRDVOYnc4MEVtMEkzazNEWkctMlJBU0lqUXAwZVEtM1lhX2pFM2tkQUNKWWU3c0lBLXUxei1nYVB2YlpXRUVZbzZkRW9ESGVDQzRnVU5IYldoanFrLU9GVkhjQXhvQWhHWlM0TjlVSGNR?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "positive",
+            "citation_id": "S89"
+          },
+          {
+            "title": "Prediction: Amazon Stock Will Be Worth This Much by the End of 2027 - Nasdaq",
+            "publisher": "Nasdaq",
+            "published_at": "2026-12-15 21:24",
+            "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQV2FWaXREOUtJd3BGQXZFRldHbmFkQTR5MUxYSlVlQ0VhTUpFRkdQN3YxNlFNbHhSWlNhOFR2X2Q3eXFSN015MFJ4TFh0Y3JfWWd0a0c2RGEzLUJIaWxPclYzWFo4RkhsejBhX3UzQ3JmVXlnOFR2SENtNzY1S28tQUVrTW0zVW9KdzVz?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S90"
+          },
+          {
+            "title": "Amazon.com, Inc. $AMZN Stock Bought by BNP Paribas - InsuranceNewsNet",
+            "publisher": "InsuranceNewsNet",
+            "published_at": "2026-12-14 23:23",
+            "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMmNnX2s3aHkzOWt0S1poV3ExdG01aUFGdTVFdXNRdUV6NlJxZkl1aTA5MGo2V1BraUtySl9YZHdzOHJwUTlWSzRkNGFNbzdHbzF1MjJLYkhwbTgyaFlGNkgwaWJodzE0aFFoUHU5LTdhOUVBbUdzeXZKRzVhV0ljUzF0a2hTS21lMDdBejN3?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S91"
+          },
+          {
+            "title": "Amazon (AMZN) Stock Rises as CEO Sees AWS Reaching $1 Trillion in Revenue - GuruFocus",
+            "publisher": "GuruFocus",
+            "published_at": "2026-12-17 16:03",
+            "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObDR1eXRpenNPR19yVlIybUg2RmF2dVNhbnhpS19YODhaQk1BcVpDWUw0M0J5QWFHWmVOSDVKTWU4a3JLcU1TUlg4Mm1PZWlkQ1RyVThCUGttZUc3MlJYNFF0aDJ5UDVqNGZNMl8xT1c2b0ExbWhJQkZ4Uk96SVFjRW1WRUk5VVFZTThBSVNMbGg2a01FQlFYN1h4RVdfTmdrX2NvbzZQV21OWnpqLUE?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S92"
+          },
+          {
+            "title": "Why Amazon.com (AMZN) Stock Is Up Today - Quiver Quantitative",
+            "publisher": "Quiver Quantitative",
+            "published_at": "2026-12-17 15:31",
+            "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOaGlTZS1SaEhSUUN2LUpXN01wRi14Ykg3MUtBTEF5S3NEWS1hbGlkcXRRQU1zZ2dsNks4emtEQ3BFR3ZpeHd6dkdGRldkNjRaSGxCOEh2dkRoX2NzX2JaUENXbkNaVFkwUG8wVXg0a1NURURrczZvMmdvUndCcGFvbEF3?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S93"
+          }
+        ],
+        "sentiment_score": 0.45,
+        "sentiment_label": "偏多",
+        "social_mentions_count": 20,
+        "social_summary": "StockTwits近期20条(看多6/看空1)",
+        "citations_used": [
+          "S85",
+          "S86",
+          "S87",
+          "S88",
+          "S47",
+          "S27",
+          "S28",
+          "S89",
+          "S90",
+          "S91",
+          "S92",
+          "S93"
+        ]
+      },
+      "previous_memory": {
+        "run_date": "2026-12-16",
+        "close_price": 250.87,
+        "action": "买入",
+        "score": 70,
+        "one_line_conclusion": "基本面与AI成长动力极其扎实，利用200日均线附近的技术回调分批布局。",
+        "price_change_since_pct": 3.41
+      },
+      "analyst_reports": [
+        {
+          "role": "技术与量化分析师",
+          "stance": "看多",
+          "score": 75,
+          "summary": "AMZN近期随大盘强劲反弹，收于$259.43，成功收复并站稳于多条核心短中期均线交织区域上方。RSI14处于53.3的中性健康区域，Put/Call比率维持在0.61的偏多水平，显示短期情绪回暖。尽管短期波动率仍有37.85%，但在宏观Risk-On背景下具备进一步上攻动能。",
+          "key_points": [
+            "收盘价$259.43站上MA20（$254.79）与MA50（$256.39），震荡筑底迹象明显",
+            "Put/Call比率为0.61，期权市场情绪偏多，ATM隐含波动率45.8%",
+            "距离52周高点$287.2仍有约9.67%的上行空间，近期量比1.09伴随温和放量"
+          ],
+          "risks": [
+            "MACD指标仍在零轴下方（MACD=-0.867），完全形成多头趋势尚需时间确认",
+            "短期ATR为7.3，若遇大盘波动可能引发技术性回踩支撑位"
+          ],
+          "citations_used": [
+            "S1",
+            "S55"
+          ]
+        },
+        {
+          "role": "基本面与SEC分析师",
+          "stance": "看多",
+          "score": 82,
+          "summary": "公司基本面扎实，PEG仅为0.55显示估值具备相当吸引力，Forward PE为23.73。AWS云业务与AI芯片战略持续获得市场低估和强劲看好，分析师一致目标价高达$327.20，潜在上升空间超过26%。机构资金如BNP Paribas近期持续买入，支持长线价值。",
+          "key_points": [
+            "PEG为0.55，结合0.121的营收增速，成长性与估值匹配度良好",
+            "分析师一致预期目标价$327.20，强力买入评级占优",
+            "AWS云业务长期前景广阔，企业级AI模型与自研芯片组合被市场低估"
+          ],
+          "risks": [
+            "自由现金流（FCF）短期呈现负值（-$347亿），资本开支压力持续存在",
+            "下期财报日临近（2027-02-04），需关注AI巨额资本开支向实际盈利的转化节奏"
+          ],
+          "citations_used": [
+            "S27",
+            "S47",
+            "S60",
+            "S91"
+          ]
+        },
+        {
+          "role": "新闻与舆情分析师",
+          "stance": "中性",
+          "score": 68,
+          "summary": "近期舆情多空交织。一方面，华尔街分析师肯定了Amazon在企业级AI模型和自研芯片方面的战略布局，并提振了对AWS长远营收的信心；另一方面，纽约市议会通过了针对亚马逊配送业务的Mamdani法案，公司面临潜在的运营搬迁与合规压力，反垄断监管也持续趋严。",
+          "key_points": [
+            "Eric Sheridan等分析师指出市场低估了Amazon的AI芯片与企业模型矩阵",
+            "纽约市通过Mamdani支持的法案，亚马逊面临配送限制并警告可能调整在纽运营",
+            "FTC与DOJ持续收紧反垄断与逆向收购交易监管"
+          ],
+          "risks": [
+            "纽约市配送法案落地可能带来区域性运营成本上升或合规摩擦",
+            "科技巨头整体面临的跨部门反垄断压力未见缓和"
+          ],
+          "citations_used": [
+            "S28",
+            "S47",
+            "S85",
+            "S88"
+          ]
+        }
+      ],
+      "debate": {
+        "bull": {
+          "side": "多头(Bull)",
+          "thesis": "AI红利与AWS万亿愿景叠加极具吸引力的估值（PEG 0.55），在宏观Risk-On环境下提供极佳的买入窗口。",
+          "key_arguments": [
+            "PEG仅为0.55，市盈率相对成长性而言具备极高性价比",
+            "AWS云业务及自研AI芯片组合被市场低估，长期变现能力强劲",
+            "分析师共识目标价高达$327.20，上涨空间超26%"
+          ],
+          "rebuttals": [
+            "短期自由现金流为负主要源于前瞻性AI基础设施的高额战略投入，将直接转化为未来护城河",
+            "纽约配送法案属于地方性政策博弈，对公司整体庞大的全球基本面影响有限"
+          ],
+          "citations_used": [
+            "S47",
+            "S60",
+            "S92"
+          ]
+        },
+        "bear": {
+          "side": "空头(Bear)",
+          "thesis": "巨额AI资本开支拖累短期现金流，加之纽约配送监管落地和反垄断趋严，短期股价上行面临合规阻力。",
+          "key_arguments": [
+            "自由现金流面临显著流出压力，资本开支回报周期存在不确定性",
+            "纽约市通过的限制法案迫使亚马逊考虑调整配送运营，增加区域合规成本",
+            "宏观10年期美债收益率高企（4.97%），高估值成长股仍受利率压制"
+          ],
+          "rebuttals": [
+            "技术面均线虽然有所交织，但MACD尚未完全翻红，说明上方抛压并未完全消化"
+          ],
+          "citations_used": [
+            "S1",
+            "S28",
+            "S85"
+          ]
+        },
+        "synthesis": "多空双方在基本面AI成长动能与短期政策/现金流压力上展开博弈。多头凭借PEG 0.55的高性价比、AWS强劲愿景以及宏观Risk-On的市场热度占据明显优势；空头关注的政策风险与资本开支属于长线运营中的可控摩擦。整体而言，多头逻辑更具主导性。",
+        "winner": "多头占优"
+      },
+      "risk_verdict": {
+        "risk_level": "中",
+        "max_position_pct": 15,
+        "earnings_warning": false,
+        "vix_warning": false,
+        "guardrail_overrides": [],
+        "rationale": "当前VIX处于20.38中等水平，市场风险偏好显著回升。标的本身波动率处于可控范围（年化约37%），财务基本面健康。设定15%的最大仓位上限符合风控规范，足以防范宏观利率与局部监管扰动。"
+      },
+      "dashboard": {
+        "ticker": "AMZN",
+        "company_name": "Amazon.com, Inc.",
+        "action": "买入",
+        "score": 78,
+        "confidence": "高",
+        "trend_status": "震荡筑底，重回多头进攻区间",
+        "one_line_conclusion": "基本面与AI成长动力扎实，利用技术面均线企稳契机分批逢低布局。",
+        "sniper_levels": {
+          "ideal_entry_low": 252.0,
+          "ideal_entry_high": 255.0,
+          "secondary_support": 245.0,
+          "stop_loss": 239.0,
+          "target_price": 310.0,
+          "risk_reward_ratio": 3.9
+        },
+        "checklist": [
+          {
+            "name": "均线与趋势确认",
+            "status": "PASS",
+            "detail": "股价已收复并站稳MA20（$254.79）与MA50（$256.39）上方，短期筑底完成 [S1]"
+          },
+          {
+            "name": "宏观与市场环境",
+            "status": "PASS",
+            "detail": "美股全线强劲反弹，科技股领跑，Risk-On情绪占据主导 [S1]"
+          },
+          {
+            "name": "估值与成长匹配",
+            "status": "PASS",
+            "detail": "PEG仅为0.55，估值具备极高吸引力，分析师均价指向$327 [S60]"
+          },
+          {
+            "name": "政策与舆情风险",
+            "status": "WARN",
+            "detail": "纽约市通过限制法案及反垄断监管趋严，需警惕区域合规扰动 [S28, S85]"
+          },
+          {
+            "name": "短线防追高检查",
+            "status": "PASS",
+            "detail": "5日乖离率 2.44%, RSI14 53.3"
+          }
+        ],
+        "catalysts": [
+          "AWS云业务与自研AI芯片商业化落地加速 [S47]",
+          "2027年2月4日即将发布的季度财报及资本开支指引"
+        ],
+        "risk_alerts": [
+          "10年期美债收益率高企于4.97%可能对高估值科技股估值造成脉冲式压制 [S1]",
+          "纽约市配送法案后续执行细则带来的合规成本波动 [S85]"
+        ],
+        "advice_no_position": "建议在$252.0 - $255.0区间分批建立底仓，跌破$239严格止损，目标看向$310。",
+        "advice_holding": "持仓者保持坚定，依托MA50（$256.39）作为短期强弱分界线，享受宏观Risk-On与AI成长红利。",
+        "citations_used": [
+          "S1",
+          "S28",
+          "S47",
+          "S55",
+          "S60",
+          "S85"
+        ]
+      },
+      "engine_used": "gemini:gemini-4-hydrogen (quick)",
+      "warnings": []
+    },
+    {
+      "ticker": "META",
+      "company_name": "Meta Platforms, Inc.",
+      "technical": {
+        "ticker": "META",
+        "as_of_date": "2026-12-17",
+        "close": 703.8,
+        "prev_close": 677.91,
+        "change_pct_1d": 3.82,
+        "change_pct_5d": 8.47,
+        "change_pct_20d": 14.27,
+        "change_pct_60d": -5.34,
+        "volume": 16946790,
+        "ma5": 677.08,
+        "ma10": 662.03,
+        "ma20": 637.71,
+        "ma50": 649.41,
+        "ma200": 626.79,
+        "ema12": 661.23,
+        "ema26": 648.84,
+        "macd": 12.385,
+        "macd_signal": 4.916,
+        "macd_hist": 7.469,
+        "rsi14": 63.5,
+        "bb_upper": 707.69,
+        "bb_mid": 637.71,
+        "bb_lower": 567.74,
+        "atr14": 26.34,
+        "bias_5d": 3.95,
+        "bias_20d": 10.36,
+        "volume_ratio": 1.08,
+        "support_20d": 558.68,
+        "resistance_20d": 712.45,
+        "support_60d": 558.68,
+        "resistance_60d": 779.82,
+        "high_52w": 779.82,
+        "low_52w": 520.26,
+        "dist_from_52w_high_pct": -9.75,
+        "annualized_vol_20d": 52.87,
+        "annualized_vol_60d": 45.3,
+        "max_drawdown_60d": -27.87,
+        "max_drawdown_1y": -28.73,
+        "sharpe_1y": 0.36,
+        "beta_vs_spy": 1.33,
+        "rel_strength_20d_vs_spy": 15.78,
+        "sector_etf": "XLC",
+        "rel_strength_20d_vs_sector": 9.02,
+        "options_put_call_ratio": 0.46,
+        "options_atm_iv": 48.5,
+        "trend_label": "震荡偏多",
+        "ma_alignment": "短线多头 (MA5>MA10>MA20)",
+        "citations_used": [
+          "S57"
+        ]
+      },
+      "fundamental": {
+        "ticker": "META",
+        "company_name": "Meta Platforms, Inc.",
+        "quote_type": "EQUITY",
+        "sector": "Communication Services",
+        "industry": "Internet Content & Information",
+        "market_cap": 1799082475520.0,
+        "trailing_pe": 24.012283,
+        "forward_pe": 19.793026,
+        "peg_ratio": 1.45,
+        "price_to_sales": 7.446379,
+        "price_to_book": 6.6042957,
+        "ev_to_ebitda": 15.763,
+        "gross_margin": 0.81034,
+        "operating_margin": 0.37777,
+        "profit_margin": 0.31145,
+        "roe": 0.32264,
+        "revenue_growth": 0.261,
+        "earnings_growth": 2.648,
+        "free_cash_flow": 16848499712.0,
+        "total_cash": 82448998400.0,
+        "total_debt": 114842001408.0,
+        "debt_to_equity": 42.161,
+        "dividend_yield": 0.31,
+        "target_mean_price": 841.3071,
+        "target_high_price": 1050.0,
+        "target_low_price": 685.0,
+        "target_upside_pct": 19.54,
+        "recommendation_key": "strong_buy",
+        "analyst_count": 59,
+        "short_percent_of_float": 0.026800001,
+        "held_percent_institutions": 0.78793,
+        "next_earnings_date": "2027-01-27",
+        "days_to_earnings": 40,
+        "last_eps_surprise_pct": -29.33,
+        "sec_cik": null,
+        "sec_recent_filings": [],
+        "sec_xbrl_highlights": {},
+        "citations_used": [
+          "S59"
+        ]
+      },
+      "news_sentiment": {
+        "ticker": "META",
+        "news_items": [
+          {
+            "title": "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T21:23",
+            "url": "https://finance.yahoo.com/video/metas-alexandr-wang-spices-things-up-with-dune-inspired-muse-video-2-launch-212305415.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S63"
+          },
+          {
+            "title": "Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T11:00",
+            "url": "https://finance.yahoo.com/video/apollos-44b-spacex-deal-and-the-anti-ai-trade-reed-rayman-142214512.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S64"
+          },
+          {
+            "title": "Opinion: Nvidia Has “the Best Chip in the World” at 9.6x Forward Earnings, per David Katz. Time to Buy?",
+            "publisher": "TIKR",
+            "published_at": "2026-12-17T23:08",
+            "url": "https://www.tikr.com/blog/opinion-nvidia-has-the-best-chip-in-the-world-at-9-6x-forward-earnings-per-david-katz-time-to-buy?ref=yahoofinance&tlnk=yf-261217-hwf5m5h2",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S65"
+          },
+          {
+            "title": "Return on Invested Capital “Moves to the Forefront” in 2027, per Eric Sheridan. Meta and Microsoft Have to Show It",
+            "publisher": "TIKR",
+            "published_at": "2026-12-17T23:02",
+            "url": "https://www.tikr.com/blog/return-on-invested-capital-moves-to-the-forefront-in-2027-per-eric-sheridan-meta-and-microsoft-have-to-show-it?ref=yahoofinance&tlnk=yf-261217-p824mpcc",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S27"
+          },
+          {
+            "title": "FTC, DOJ tighten antitrust oversight on reverse acquihire transactions",
+            "publisher": "Investing.com",
+            "published_at": "2026-12-17T22:53",
+            "url": "https://finance.yahoo.com/technology/ai/articles/ftc-doj-tighten-antitrust-oversight-225350075.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "negative",
+            "citation_id": "S28"
+          },
+          {
+            "title": "Nebius Soars 10% as Anthropic’s $17 Billion Chip Loan Talks Lift Neoclouds",
+            "publisher": "TIKR",
+            "published_at": "2026-12-17T22:04",
+            "url": "https://www.tikr.com/blog/nebius-soars-10-as-anthropics-17-billion-chip-loan-talks-lift-neoclouds?ref=yahoofinance&tlnk=yf-261217-4rm7gv4c",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S66"
+          },
+          {
+            "title": "Meta Quest Expands 3D Film Offerings Via NBCU Partnership",
+            "publisher": "MediaPost",
+            "published_at": "2026-12-17T21:34",
+            "url": "https://www.mediapost.com/publications/article/420190/meta-quest-expands-3d-film-offerings-via-nbcu-part.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S67"
+          },
+          {
+            "title": "Meta Platforms Stock (META) Climbs Amid New Teen Safety Rules Rollout - TipRanks",
+            "publisher": "TipRanks",
+            "published_at": "2026-12-16 15:38",
+            "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQ2lXbVlsU3ZfTlBjeFhEOE92QXJGZFc1WTNTVlZrRW45RTFsY2VZUm5oNVQ3akdrbDlLZjN4LUxMT0dOWlBJTUdGZGYzUmZyZUJ3SGRXZm81bnlYcGFVQks1MkVVMjFIQlhvR2d4NzA3cnJuQmdUanN6eGs1ZjVUYzZvVEpKOGJjNnJxb0NZeDEwNFNzaUl3R2I5RF9ydw?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S68"
+          },
+          {
+            "title": "What's Going On With Meta Platforms Stock Tuesday? - Benzinga",
+            "publisher": "Benzinga",
+            "published_at": "2026-12-15 15:48",
+            "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOa1p0QjVSMHJGRzJIQVQ1Tndaa2l4YWFLQkZuSjRDQ3ZtMHg3SVJUbjVSQU0yQUR1VVhvdnluRzg5cHBUaFpTcExBZTAxR2FxVURVTVg3SEItTktmNW5uYmdCOEpGekpBdmFtazJDaGFSUkZ2QWNoN3lRTVJqMGxreExnWDRxek55d1ZFbWRPdndyY0V2X0F3N1psVVU5LV9FOTkxeWhn?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S69"
+          },
+          {
+            "title": "Meta Platforms Stock (META) Drops as Company Says Outages Are ‘Not a Cyber Attack’ - TipRanks",
+            "publisher": "TipRanks",
+            "published_at": "2026-12-14 18:53",
+            "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZzQySVF4OVVRN1dDbW9DOThfRnJEYmJ0eWNmRDkzQUFBQXlFTmhqNTd5YVlSNndPU0xoN2NqRlZ1X2VMSU82MnhTbnVHbWVWSWVVSEF2WEJsYzZFVjE3SHV5X1cyRGF4S2MxSmlvQkFUU2tzWHZFaDF0SG1JZWx6RWJwakdZNGhnejFkTzlmQUtvcDdpS014NjFqaUpWTzBYMm5wdzN3OFplVDV0?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "negative",
+            "citation_id": "S70"
+          },
+          {
+            "title": "Outages Hit Meta Platforms: How to Play META Stock After Facebook, Instagram, WhatsApp Went Down - Barchart.com",
+            "publisher": "Barchart.com",
+            "published_at": "2026-12-14 19:52",
+            "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNODVaUjc5R3pDdGprZUpDMWVBQVpOOXI2QXJQcDZERHBvV212VkM0TExral9GVWtaeG5GbGhMc2dMQ183MFpHNEltYUZVNmczTENoR0xMTS1NNHMtb25QN3k0QjRZMy0tMy1MeTZLN0FDUEQtbUdTMkRpdXdCUkw3cjN0WFcwNnJRaVFMSDk2djJNbnVXN3pFNG5QQm1tbmJzRWNrNlBWSjVaZ1RHbDc1bTJvVzFZZVl3NlFxdHJ6UHVXNGh5eUVxSmZSLS14a0R3RUJR?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S71"
+          },
+          {
+            "title": "Alphabet vs. Meta Platforms: Which Artificial Intelligence Stock Is a Better Buy for 2027? - The Motley Fool",
+            "publisher": "The Motley Fool",
+            "published_at": "2026-12-13 16:13",
+            "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPdW5KdjFFaHFpTmpGdkc3YndQV2NQTGFrWjZFX3k2OWtpeDZUVTNzSm9FZmJvMWtyRXZfaXdhUUZHcXBUdDItaGpoSzR6ck1CWl95Q1pOVWt0WmV2OXNZRGYxeW8wV0xCNWRwekFrRlJyTTJSOTNrRDJhOWh3VjNXNGRMNjJhOGltcmtpTXByMVN2cWJjUURreklUc2FuU25xcUp0VklxOGl0QWFubFJjMVBVbllBWlFIQlRlYlkxWE5KdkpNcnYtOVJXWUxUcUZKbVNpa0lzYw?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S72"
+          }
+        ],
+        "sentiment_score": 0.45,
+        "sentiment_label": "偏多",
+        "social_mentions_count": 20,
+        "social_summary": "StockTwits近期20条(看多5/看空0)",
+        "citations_used": [
+          "S63",
+          "S64",
+          "S65",
+          "S27",
+          "S28",
+          "S66",
+          "S67",
+          "S68",
+          "S69",
+          "S70",
+          "S71",
+          "S72"
+        ]
+      },
+      "previous_memory": {
+        "run_date": "2026-12-16",
+        "close_price": 657.72,
+        "action": "买入",
+        "score": 68,
+        "one_line_conclusion": "基本面质地优秀且估值具备吸引力，利用当前宏观震荡和技术回调区间分批布局。",
+        "price_change_since_pct": 7.01
+      },
+      "analyst_reports": [
+        {
+          "role": "技术与量化分析师",
+          "stance": "看多",
+          "score": 82,
+          "summary": "META短线维持强势多头排列（MA5>MA10>MA20），收盘价位于703.8美元，逼近布林带上轨707.69与20日压力位712.45。RSI(14)处于63.5的中强势区，MACD红柱放大，动能充沛。相对强度（20D vs SPY +15.78%）表现优异。",
+          "key_points": [
+            "短线均线系统多头发散，支撑位稳固于637.71（MA20）附近",
+            "期权P/C比极低（0.46），市场看涨情绪极其浓厚",
+            "20日年化波动率为52.87%，呈现高弹性成长股特征"
+          ],
+          "risks": [
+            "乖离率Bias20达10.36%，短线存在技术性超买回调需求",
+            "逼近布林带上轨和历史压力位，可能引发短线获利盘回吐"
+          ],
+          "citations_used": [
+            "S1",
+            "S57"
+          ]
+        },
+        {
+          "role": "基本面与SEC分析师",
+          "stance": "看多",
+          "score": 85,
+          "summary": "公司基本面质地极为优秀，Forward PE为19.79倍，PEG为1.45，兼具估值性价比与高成长性（盈利增速2.648）。ROE高达32.26%，营业利润率达37.78%，兼具充沛的自由现金流与强劲资本配置能力。",
+          "key_points": [
+            "高盈利能力与稳健现金流（FCF近168亿美元，现金超820亿美元）",
+            "分析师一致目标均价为$841.31，潜在上涨空间近20%",
+            "AI技术落地与Muse Video 2等创新产品不断拓展变现边界"
+          ],
+          "risks": [
+            "FTC与DOJ收紧反垄断审查对未来并购及AI反向雇佣（reverse acquihire）构成的潜在监管合规风险",
+            "资本开支高企对2027年投入资本回报率（ROIC）考核的现实压力"
+          ],
+          "citations_used": [
+            "S27",
+            "S28",
+            "S59",
+            "S63"
+          ]
+        },
+        {
+          "role": "新闻与舆情分析师",
+          "stance": "中性",
+          "score": 75,
+          "summary": "舆情情绪整体偏向温和正面（得分0.45）。近期发布Muse Video 2与扩展Quest 3D电影内容等利好对生态形成支撑；尽管此前经历过服务器短暂宕机，但已迅速澄清并非网络攻击，负面影响已消化。",
+          "key_points": [
+            "推出Dune风格的Muse Video 2及NBCU合作扩展Quest 3D电影，巩固AI与元宇宙内容生态",
+            "推出青少年安全新规有效缓解监管及社会舆论压力",
+            "社交媒体样本保持高度活跃，无系统性负面危机"
+          ],
+          "risks": [
+            "突发技术故障（如近期服务中断）对品牌声誉造成的短期干扰",
+            "宏观反AI情绪或板块轮动可能对大科技龙头造成情绪扰动"
+          ],
+          "citations_used": [
+            "S63",
+            "S67",
+            "S68",
+            "S70"
+          ]
+        }
+      ],
+      "debate": {
+        "bull": {
+          "side": "多头(Bull)",
+          "thesis": "META坐拥全球顶级社交流量变现护城河，AI商业化落地超预期，Forward PE不到20倍且成长动能强劲，风险偏好回升背景下极具估值吸引力。",
+          "key_arguments": [
+            "Forward PE 19.79倍与26%以上的营收增速呈现极佳的PEG性价比",
+            "强劲的自由现金流及高达32%以上的ROE印证了卓越的管理层资本回报能力",
+            "市场风险偏好显着回升，资金大幅回流科技成长股，期权市场看涨氛围热烈"
+          ],
+          "rebuttals": [
+            "反垄断监管收紧属于行业常态，META凭借多元化变现和庞大用户基数具备极强的合规消化能力",
+            "虽然短期乖离率偏高，但强势趋势中的震荡蓄势恰为优质长线筹码提供了布局机会"
+          ],
+          "citations_used": [
+            "S1",
+            "S28",
+            "S59"
+          ]
+        },
+        "bear": {
+          "side": "空头(Bear)",
+          "thesis": "短线技术面超买严重，高波动率伴随宏观利率高企可能引发回调；同时高昂的AI资本投入面临2027年资本回报率（ROIC）的严格审视。",
+          "key_arguments": [
+            "20日乖离率（Bias20）超过10%，短线技术指标显示超买，容易受宏观利率（10年美债4.97%）扰动",
+            "反垄断机构对反向并购及AI收购的监管日趋收紧，限制了外延式扩张空间",
+            "高强度AI基础设施投入逼迫管理层必须在2027年证明ROIC的合理性，业绩容错空间收窄"
+          ],
+          "rebuttals": [
+            "估值在合理区间且拥有820亿美元的庞大现金储备，利空因素已被部分计入，并不构成系统性坍塌基础"
+          ],
+          "citations_used": [
+            "S1",
+            "S27",
+            "S28"
+          ]
+        },
+        "synthesis": "多空双方主要聚焦于“估值与成长性”与“技术超买及监管压力”的博弈。多头凭借扎实的基本面、低于20倍的Forward PE以及强劲的宏观风险偏好占据主导；空头则对短线超买、高利率环境以及未来ROIC考核提出合理警示。整体而言，多头逻辑更为扎实，但操作上需防范短线技术回调风险。",
+        "winner": "多头占优"
+      },
+      "risk_verdict": {
+        "risk_level": "中",
+        "max_position_pct": 15,
+        "earnings_warning": false,
+        "vix_warning": false,
+        "guardrail_overrides": [],
+        "rationale": "当前市场风险偏好回升（Risk-On），VIX处于20.38温和水平，META基本面极度健康且估值合理。但鉴于20日年化波动率超过52%且短线存在技术超买，建议将单只股票最大仓位控制在15%以内，采取分批狙击策略控制回撤风险。"
+      },
+      "dashboard": {
+        "ticker": "META",
+        "company_name": "Meta Platforms, Inc.",
+        "action": "买入",
+        "score": 82,
+        "confidence": "高",
+        "trend_status": "短线多头排列，震荡偏多",
+        "one_line_conclusion": "基本面质地优秀且估值兼具吸引力，借助短线技术回踩分批布局优质AI成长龙头。",
+        "sniper_levels": {
+          "ideal_entry_low": 670.0,
+          "ideal_entry_high": 685.0,
+          "secondary_support": 637.71,
+          "stop_loss": 620.0,
+          "target_price": 840.0,
+          "risk_reward_ratio": 2.83
+        },
+        "checklist": [
+          {
+            "name": "宏观环境检查",
+            "status": "PASS",
+            "detail": "美股全线强劲反弹，科技股领跑，市场风险偏好显著回升 [S1]。"
+          },
+          {
+            "name": "基本面与估值检查",
+            "status": "PASS",
+            "detail": "Forward PE仅19.79倍，ROE超32%，盈利增速与现金流极其稳健 [S59]。"
+          },
+          {
+            "name": "技术面趋势检查",
+            "status": "WARN",
+            "detail": "短线多头但Bias20偏高（10.36%），逼近布林带上轨，需防范短线回调 [S57]。"
+          },
+          {
+            "name": "风控与合规检查",
+            "status": "PASS",
+            "detail": "VIX处于20.38无恐慌，期权P/C比偏低，仓位控制在15%以内合规 [S1, S57]。"
+          },
+          {
+            "name": "短线防追高检查",
+            "status": "PASS",
+            "detail": "5日乖离率 3.95%, RSI14 63.5"
+          }
+        ],
+        "catalysts": [
+          "2027年1月27日即将披露的最新季度财报表现及业绩指引 [S59]",
+          "AI生态创新产品（如Muse Video 2及Quest 3D电影内容落地）商业化进展 [S63, S67]",
+          "机构对公司长期资本回报率（ROIC）的正面预期验证 [S27]"
+        ],
+        "risk_alerts": [
+          "FTC及DOJ持续收紧反垄断与AI相关并购审查 [S28]",
+          "10年期美债收益率高企（4.97%）可能对高成长估值构成压制 [S1]",
+          "短线技术指标超买带来的回调压力"
+        ],
+        "advice_no_position": "建议在理想入场区间（$670.0 - $685.0）分两批建立底仓，严守$620.0止损线，目标看至分析师一致预期均价$840.0附近 [S59]。",
+        "advice_holding": "当前持仓浮盈表现良好（自前次推荐以来涨幅超7%），建议继续持有，跌破MA20（$637.71）或止损位时视情况滚动减仓，锁定部分利润 [S57]。",
+        "citations_used": [
+          "S1",
+          "S27",
+          "S28",
+          "S57",
+          "S59",
+          "S63",
+          "S67"
+        ]
+      },
+      "engine_used": "gemini:gemini-4-hydrogen (quick)",
+      "warnings": []
+    },
+    {
+      "ticker": "TSLA",
+      "company_name": "Tesla, Inc.",
+      "technical": {
+        "ticker": "TSLA",
+        "as_of_date": "2026-12-17",
+        "close": 376.03,
+        "prev_close": 363.56,
+        "change_pct_1d": 3.43,
+        "change_pct_5d": 8.09,
+        "change_pct_20d": -2.0,
+        "change_pct_60d": -1.08,
+        "volume": 25799701,
+        "ma5": 363.5,
+        "ma10": 365.79,
+        "ma20": 380.8,
+        "ma50": 381.24,
+        "ma200": 379.13,
+        "ema12": 371.74,
+        "ema26": 377.41,
+        "macd": -5.669,
+        "macd_signal": -3.17,
+        "macd_hist": -2.499,
+        "rsi14": 49.4,
+        "bb_upper": 434.66,
+        "bb_mid": 380.8,
+        "bb_lower": 326.93,
+        "atr14": 17.91,
+        "bias_5d": 3.45,
+        "bias_20d": -1.25,
+        "volume_ratio": 0.72,
+        "support_20d": 343.6,
+        "resistance_20d": 430.5,
+        "support_60d": 338.15,
+        "resistance_60d": 430.5,
+        "high_52w": 498.83,
+        "low_52w": 297.38,
+        "dist_from_52w_high_pct": -24.62,
+        "annualized_vol_20d": 73.63,
+        "annualized_vol_60d": 56.91,
+        "max_drawdown_60d": -18.1,
+        "max_drawdown_1y": -38.96,
+        "sharpe_1y": -0.28,
+        "beta_vs_spy": 1.98,
+        "rel_strength_20d_vs_spy": -0.49,
+        "sector_etf": "XLY",
+        "rel_strength_20d_vs_sector": 1.22,
+        "options_put_call_ratio": 0.8,
+        "options_atm_iv": 56.0,
+        "trend_label": "下行趋势",
+        "ma_alignment": "空头排列 (MA5<MA10<MA20<MA50)",
+        "citations_used": [
+          "S56"
+        ]
+      },
+      "fundamental": {
+        "ticker": "TSLA",
+        "company_name": "Tesla, Inc.",
+        "quote_type": "EQUITY",
+        "sector": "Consumer Cyclical",
+        "industry": "Auto Manufacturers",
+        "market_cap": 1486355562496.0,
+        "trailing_pe": 417.81113,
+        "forward_pe": 173.68672,
+        "peg_ratio": 35.84,
+        "price_to_sales": 14.351217,
+        "price_to_book": 16.647335,
+        "ev_to_ebitda": 142.545,
+        "gross_margin": 0.19285999,
+        "operating_margin": 0.03403,
+        "profit_margin": 0.031070001,
+        "roe": 0.03844,
+        "revenue_growth": -0.002,
+        "earnings_growth": -0.436,
+        "free_cash_flow": 5210999808.0,
+        "total_cash": 45447000064.0,
+        "total_debt": 16444999680.0,
+        "debt_to_equity": 18.295,
+        "dividend_yield": 0.0,
+        "target_mean_price": 406.72208,
+        "target_high_price": 600.0,
+        "target_low_price": 128.11,
+        "target_upside_pct": 8.16,
+        "recommendation_key": "buy",
+        "analyst_count": 43,
+        "short_percent_of_float": 0.0195,
+        "held_percent_institutions": 0.44832,
+        "next_earnings_date": "2027-01-27",
+        "days_to_earnings": 40,
+        "last_eps_surprise_pct": 6.4,
+        "sec_cik": null,
+        "sec_recent_filings": [],
+        "sec_xbrl_highlights": {},
+        "citations_used": [
+          "S61"
+        ]
+      },
+      "news_sentiment": {
+        "ticker": "TSLA",
+        "news_items": [
+          {
+            "title": "Tesla faces Robotaxi setback with crash in Round Rock, Texas",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-17T15:14",
+            "url": "https://finance.yahoo.com/markets/stocks/article/tesla-faces-robotaxi-setback-with-crash-in-round-rock-texas-151419262.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S94"
+          },
+          {
+            "title": "Tesla Stock Is Down 18% in 2026. Europe Could Help in 2027.",
+            "publisher": "Motley Fool",
+            "published_at": "2026-12-17T23:20",
+            "url": "https://www.fool.com/investing/2026/12/17/tesla-stock-is-down-18-in-2026-europe-could-help-in-2027/",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S95"
+          },
+          {
+            "title": "Elon Musk says owning a Tesla, or any car, will soon be optional",
+            "publisher": "TheStreet",
+            "published_at": "2026-12-17T22:33",
+            "url": "https://www.thestreet.com/investing/stocks/elon-musk-says-owning-a-tesla-or-any-car-will-soon-be-optional",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S96"
+          },
+          {
+            "title": "Elon Musk's Tesla Cybercab Undercuts Uber by Nearly 70% During Surge Pricing in Austin, Says YouTuber Dave Lee: 'Can't Wait to See...'",
+            "publisher": "Benzinga",
+            "published_at": "2026-12-17T22:30",
+            "url": "https://finance.yahoo.com/technology/articles/elon-musks-tesla-cybercab-undercuts-223008308.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S97"
+          },
+          {
+            "title": "Musk Promises 2027 “Will Be Even Wilder.” Tesla’s Robotaxi Now Has to Show Up in Its Revenue",
+            "publisher": "TIKR",
+            "published_at": "2026-12-17T21:03",
+            "url": "https://www.tikr.com/blog/musk-promises-2027-will-be-even-wilder-teslas-robotaxi-now-has-to-show-up-in-its-revenue?ref=yahoofinance&tlnk=yf-261217-mcfgjvmj",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S98"
+          },
+          {
+            "title": "Stellantis Plans to Idle North American Production Plants. Should Tesla, Rivian, or Lucid Investors Worry?",
+            "publisher": "Motley Fool",
+            "published_at": "2026-12-17T20:36",
+            "url": "https://www.fool.com/investing/2026/12/17/stellantis-plans-to-idle-north-american-production-plants-should-tesla-rivian-or-lucid-investors-worry/",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S99"
+          },
+          {
+            "title": "Musk: “Tesla Has Superhuman Vision.” A Robotaxi Crash in Round Rock Gives Tesla Bears an Opening",
+            "publisher": "TIKR",
+            "published_at": "2026-12-17T20:16",
+            "url": "https://www.tikr.com/blog/musk-tesla-has-superhuman-vision-a-robotaxi-crash-in-round-rock-gives-tesla-bears-an-opening?ref=yahoofinance&tlnk=yf-261217-653fr3g4",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S100"
+          },
+          {
+            "title": "Tesla: This Could Get Ugly (NASDAQ:TSLA) - Seeking Alpha",
+            "publisher": "Seeking Alpha",
+            "published_at": "2026-12-17 17:00",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9MUTJfeElzUXFHSldwLTFqNTk5bFFTTG9LR0x5TERocnJXWE43Uk1CZ3pJMkhNanVaS3U2T0FIb202RWRJQlRwaHJtM0JVSGRETEt3WlFwVUp3YjQ4elJILVN3WV9tdzNlNXp0RlcyeEFzT3FX?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S101"
+          },
+          {
+            "title": "Tesla Stock Is Down 18% in 2026. Europe Could Help in 2027. - The Motley Fool",
+            "publisher": "The Motley Fool",
+            "published_at": "2026-12-17 23:00",
+            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPbDZQY1pUMFRTWnQ5SHlyRHFuMlFOOU1JdVJHVnhuR3VWNS04NTJBcGN2WFNZcW15b252ck02UC14eDV2ajdkT0hRWnl1enVLTWJ4emJ4UkRiZUFMT0FEblZwLTc5Q3dMdV93VG01ZXJsOGk5eVNyWlJDdFhzMEIydXBnSmUyTXEwaC13TFJvM3FlNXZtUm9KVEJ2Z2p2TkJ4?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S102"
+          },
+          {
+            "title": "Tesla (TSLA) Stock Gets Fair Value Trim After SpaceX Merger Talks End - Yahoo Finance",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-14 00:36",
+            "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNal84WFhzemMySENnaUtTSlBMdXlfbWhmNHhyVTU0SXEzWml6czZOU04zWkhxUEJJSkpGS1RvR0NFYUlKVWZSaVg2YUtNMi0ta0FKcGg0UFB0Q2lJakszeDlRMTB1Yk1XS1o5UU5HWThySlItV3c2YVdyX29adE4wRTNHN2NlbTlRY3FsQVN6MXVQdTAxU3c?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S103"
+          },
+          {
+            "title": "TSLA vs. GM: Which Auto Stock Offers Better Value Going Into 2027? - TradingView",
+            "publisher": "TradingView",
+            "published_at": "2026-12-17 15:11",
+            "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPV0p0MGZRQVZtSFVSZmxPT19mYUxwNktUdXNGcFJUTjEzb09PQkhrd0l1ejFaZ2FPWHIwN2NtNlZBcGpqdEVJU3kxb2Zoa2VaZlU0eDFkSlRkZ3lQLW85ZkkzTlJQY05JdEdzaXdmVUI3SFY0aTdqa01oVmJrSmJ5cDQ5U1pCTUJMd0Q3UHdPZTJtU3VmQUJYdUt2cHFQcmJtaHh0cUY0MlV3aHIzdUkwd3hVckstV3J3VWdn?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S104"
+          },
+          {
+            "title": "Is Tesla (TSLA) Overvalued After 3.4% Rally? - GuruFocus",
+            "publisher": "GuruFocus",
+            "published_at": "2026-12-17 22:18",
+            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVHZUbTI1N3MwLXlGcDhqa1ZabVRGQzhjSk1vTTZ4eVk5Nmt4cExyM1lFYXJFc05id0VtTF9LZGtsMFlnbE9HNFAzRGZwU2JTVmdHSUVtcksxQWZkc25kX0hqRWlVVDc1TnNqcXU0ckRUSWw5a0Z2N0d2Z0JGT0VPVWpLZXc?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S105"
+          }
+        ],
+        "sentiment_score": 0.09,
+        "sentiment_label": "中性",
+        "social_mentions_count": 20,
+        "social_summary": "StockTwits近期20条(看多4/看空4)",
+        "citations_used": [
+          "S94",
+          "S95",
+          "S96",
+          "S97",
+          "S98",
+          "S99",
+          "S100",
+          "S101",
+          "S102",
+          "S103",
+          "S104",
+          "S105"
+        ]
+      },
+      "previous_memory": {
+        "run_date": "2026-12-16",
+        "close_price": 366.18,
+        "action": "观望",
+        "score": 48,
+        "one_line_conclusion": "宏观高利率与高波动压制估值，技术面呈现短线空头，虽有FSD利好催化但性价比暂未显现，建议继续观望。",
+        "price_change_since_pct": 2.69
+      },
+      "analyst_reports": [
+        {
+          "role": "技术与量化专家",
+          "stance": "中性",
+          "score": 48,
+          "summary": "TSLA收盘报$376.03（+3.43%），受大盘强劲反弹带动。然而技术面维持空头排列（MA5<MA10<MA20<MA50），且处于布林带中轨下方。波动率高达73.63%，量比仅0.72显示上攻量能不足，整体技术形态仍处震荡偏弱格局。",
+          "key_points": [
+            "股价处于主要均线下方，呈空头排列",
+            "量比0.72，反弹缺乏成交量配合",
+            "RSI处于49.4中性区域，无明显超卖或超买信号"
+          ],
+          "risks": [
+            "若无法突破MA20（$380.8）阻力，恐重回下行趋势",
+            "高波动率带来较大日内回撤风险"
+          ],
+          "citations_used": [
+            "S56"
+          ]
+        },
+        {
+          "role": "基本面与SEC专家",
+          "stance": "看空",
+          "score": 42,
+          "summary": "TSLA估值畸高（Trailing PE高达417倍，Forward PE约173倍），核心汽车制造主业面临盈利增速下滑（-43.6%）和营收微降的压力。尽管有Robotaxi商业化及2027年欧洲市场的增长预期支撑，但当前价格对未来增长透支严重。",
+          "key_points": [
+            "极高的估值倍数（PE 417x, PS 14.3x）与疲软的盈利增速不匹配",
+            "营业利润率压缩至3.4%，传统汽车毛利承压",
+            "分析师一致目标均价为$406.72，当前上升空间相对有限"
+          ],
+          "risks": [
+            "基本面复苏速度不及预期导致的估值杀跌风险",
+            "SpaceX合并传闻终止后对资本故事预期的修正"
+          ],
+          "citations_used": [
+            "S61",
+            "S103"
+          ]
+        },
+        {
+          "role": "新闻与舆情专家",
+          "stance": "中性",
+          "score": 50,
+          "summary": "舆情呈现多空拉锯。德州Round Rock发生的Robotaxi撞车事故给空头提供了攻击借口，但另一方面Cybercab在奥斯汀激增定价期间展现出远超Uber的性价比优势，马斯克对2027年的激进展望也维持了市场对自动驾驶未来的想象空间。",
+          "key_points": [
+            "Robotaxi在德州遭遇撞车事故，引发安全性质疑",
+            "Cybercab展现出极强的价格竞争力，商业化落地推进中",
+            "市场情绪得分0.09，投资者在宏观复苏与微观事故间摇摆"
+          ],
+          "risks": [
+            "监管机构对自动驾驶安全事故的后续调查与政策风险",
+            "舆论对马斯克远景承诺的可信度博弈"
+          ],
+          "citations_used": [
+            "S94",
+            "S97",
+            "S100"
+          ]
+        }
+      ],
+      "debate": {
+        "bull": {
+          "side": "多头(Bull)",
+          "thesis": "宏观风险偏好大举回升，AI与自动驾驶（Robotaxi/Cybercab）商业化落地正重塑特斯拉的科技估值底座。",
+          "key_arguments": [
+            "大盘与科技板块强势反弹（标普大涨3.19%，纳斯达克大涨4.14%），高风险偏好环境利好成长股",
+            "Cybercab在奥斯汀实测中表现出颠覆性的成本优势，显著低于传统出行服务",
+            "马斯克对2027年的宏大规划及欧洲市场潜在增量有望驱动业绩兑现"
+          ],
+          "rebuttals": [
+            "虽然短期出现Robotaxi事故，但这属于创新探索过程中的必然阵痛，不改其颠覆性趋势"
+          ],
+          "citations_used": [
+            "S1",
+            "S95",
+            "S97"
+          ]
+        },
+        "bear": {
+          "side": "空头(Bear)",
+          "thesis": "技术面呈现标准空头排列，叠加极度离谱的估值与疲弱的主业基本面，短期下行风险未除。",
+          "key_arguments": [
+            "股价仍受制于MA20和MA50压制，均线空头排列且量比萎缩（0.72），反弹动能严重不足",
+            "PE高达417倍，盈利增速大幅下滑43.6%，当前估值完全脱离汽车制造基本面",
+            "德州撞车事故凸显FSD/Robotaxi在安全性和监管上面临的严峻挑战"
+          ],
+          "rebuttals": [
+            "宏观风险偏好回升掩盖不了个股基本面的恶化和高利率环境对高估值资产的长期压制"
+          ],
+          "citations_used": [
+            "S56",
+            "S61",
+            "S94"
+          ]
+        },
+        "synthesis": "多空双方在当前价位（$376附近）博弈剧烈。宏观风险偏好的全面回暖和AI/Robotaxi的远期想象力构筑了多头的底部支撑；然而，疲软的技术形态、成交量萎缩以及400多倍的极高市盈率使空头占据估值与趋势上的主动权。整体处于强弱转换的十字路口。",
+        "winner": "势均力敌"
+      },
+      "risk_verdict": {
+        "risk_level": "中高",
+        "max_position_pct": 5,
+        "earnings_warning": false,
+        "vix_warning": false,
+        "guardrail_overrides": [],
+        "rationale": "TSLA年化波动率高达73.63%，Beta值达到1.98，属于高弹性高风险标的。虽然大盘环境Risk-On，但技术面空头排列与畸高估值并存，不宜重仓，建议严格控制仓位在5%以内，等待突破或回落低吸机会。"
+      },
+      "dashboard": {
+        "ticker": "TSLA",
+        "company_name": "Tesla, Inc.",
+        "action": "观望",
+        "score": 47,
+        "confidence": "中",
+        "trend_status": "短期下行 / 震荡休整",
+        "one_line_conclusion": "宏观风险偏好回暖驱动反弹，但技术面空头与400+倍高估值压制上行，维持观望。",
+        "sniper_levels": {
+          "ideal_entry_low": 345.0,
+          "ideal_entry_high": 355.0,
+          "secondary_support": 326.93,
+          "stop_loss": 320.0,
+          "target_price": 415.0,
+          "risk_reward_ratio": 2.17
+        },
+        "checklist": [
+          {
+            "name": "大盘趋势确认",
+            "status": "PASS",
+            "detail": "美股全线强劲反弹，纳指大涨4.14%，市场风险偏好显着回升"
+          },
+          {
+            "name": "技术均线形态",
+            "status": "FAIL",
+            "detail": "MA5<MA10<MA20<MA50，呈现标准空头排列"
+          },
+          {
+            "name": "成交量配合",
+            "status": "WARN",
+            "detail": "量比仅为0.72，上涨动能未能获得资金有效放大"
+          },
+          {
+            "name": "估值安全边际",
+            "status": "FAIL",
+            "detail": "Trailing PE高达417倍，估值极度透支未来成长"
+          },
+          {
+            "name": "短线防追高检查",
+            "status": "PASS",
+            "detail": "5日乖离率 3.45%, RSI14 49.4"
+          }
+        ],
+        "catalysts": [
+          "2027年1月27日即将公布的季度财报及EPS表现",
+          "FSD/Robotaxi在监管与商业化落地的最新进展"
+        ],
+        "risk_alerts": [
+          "德州Robotaxi撞车事故引发的安全与监管合规压力",
+          "高波动率（73.63%）与宏观高利率环境对成长股估值的双重压制"
+        ],
+        "advice_no_position": "当前处于均线压制与高估值区间，性价比暂未显现，建议保持空仓，耐心等待股价回踩$345-$355强支撑区域再行布局。",
+        "advice_holding": "若已持有仓位，建议结合自身成本严格设置止损线（$320），若反弹至MA20（$380.8）附近量能不济可考虑部分高抛减仓。",
+        "citations_used": [
+          "S1",
+          "S56",
+          "S61",
+          "S94"
+        ]
+      },
+      "engine_used": "gemini:gemini-4-hydrogen (quick)",
+      "warnings": []
+    },
+    {
+      "ticker": "CRM",
+      "company_name": "Salesforce, Inc.",
+      "technical": {
+        "ticker": "CRM",
+        "as_of_date": "2026-12-17",
+        "close": 159.24,
+        "prev_close": 156.77,
+        "change_pct_1d": 1.58,
+        "change_pct_5d": -6.01,
+        "change_pct_20d": -16.37,
+        "change_pct_60d": -32.97,
+        "volume": 10648426,
+        "ma5": 161.23,
+        "ma10": 169.42,
+        "ma20": 179.78,
+        "ma50": 209.14,
+        "ma200": 196.41,
+        "ema12": 171.0,
+        "ema26": 184.85,
+        "macd": -13.845,
+        "macd_signal": -12.454,
+        "macd_hist": -1.391,
+        "rsi14": 24.6,
+        "bb_upper": 206.36,
+        "bb_mid": 179.78,
+        "bb_lower": 153.19,
+        "atr14": 7.85,
+        "bias_5d": -1.23,
+        "bias_20d": -11.43,
+        "volume_ratio": 1.09,
+        "support_20d": 153.53,
+        "resistance_20d": 200.39,
+        "support_60d": 153.53,
+        "resistance_60d": 252.42,
+        "high_52w": 269.11,
+        "low_52w": 146.32,
+        "dist_from_52w_high_pct": -40.83,
+        "annualized_vol_20d": 40.01,
+        "annualized_vol_60d": 39.08,
+        "max_drawdown_60d": -37.36,
+        "max_drawdown_1y": -43.33,
+        "sharpe_1y": -0.74,
+        "beta_vs_spy": 0.46,
+        "rel_strength_20d_vs_spy": -14.85,
+        "sector_etf": "XLK",
+        "rel_strength_20d_vs_sector": -17.39,
+        "options_put_call_ratio": 3.97,
+        "options_atm_iv": 54.2,
+        "trend_label": "下行趋势",
+        "ma_alignment": "空头排列 (MA5<MA10<MA20<MA50)",
+        "citations_used": [
+          "S58"
+        ]
+      },
+      "fundamental": {
+        "ticker": "CRM",
+        "company_name": "Salesforce, Inc.",
+        "quote_type": "EQUITY",
+        "sector": "Technology",
+        "industry": "Software - Application",
+        "market_cap": 126755045376.0,
+        "trailing_pe": 14.192513,
+        "forward_pe": 9.890867,
+        "peg_ratio": 0.32,
+        "price_to_sales": 2.7975688,
+        "price_to_book": 3.0943823,
+        "ev_to_ebitda": 12.349,
+        "gross_margin": 0.7725,
+        "operating_margin": 0.21486,
+        "profit_margin": 0.21209998,
+        "roe": 0.19033001,
+        "revenue_growth": 0.134,
+        "earnings_growth": 0.128,
+        "free_cash_flow": 17157874688.0,
+        "total_cash": 7326000128.0,
+        "total_debt": 42262999040.0,
+        "debt_to_equity": 103.174,
+        "dividend_yield": 1.12,
+        "target_mean_price": 245.48944,
+        "target_high_price": 475.0,
+        "target_low_price": 145.0,
+        "target_upside_pct": 54.16,
+        "recommendation_key": "buy",
+        "analyst_count": 54,
+        "short_percent_of_float": 0.032899998,
+        "held_percent_institutions": 0.86847,
+        "next_earnings_date": "2027-02-24",
+        "days_to_earnings": 68,
+        "last_eps_surprise_pct": 20.12,
+        "sec_cik": null,
+        "sec_recent_filings": [],
+        "sec_xbrl_highlights": {},
+        "citations_used": [
+          "S62"
+        ]
+      },
+      "news_sentiment": {
+        "ticker": "CRM",
+        "news_items": [
+          {
+            "title": "Meta Will Give Employees Monthly AI Token Budgets Starting in January",
+            "publisher": "24/7 Wall St.",
+            "published_at": "2026-12-17T18:32",
+            "url": "https://247wallst.com/investing/2026/12/17/meta-will-give-employees-monthly-ai-token-budgets-starting-in-january/",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S73"
+          },
+          {
+            "title": "Zeta Global Stock Surges 91% in Six Months: Is it Still a Buy?",
+            "publisher": "Zacks",
+            "published_at": "2026-12-17T17:29",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/zeta-global-stock-surges-91-172900161.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S74"
+          },
+          {
+            "title": "Salesforce Stock Is Down 57% and Just Got a Sell Rating",
+            "publisher": "24/7 Wall St.",
+            "published_at": "2026-12-17T14:52",
+            "url": "https://247wallst.com/investing/2026/12/17/salesforce-stock-is-down-57-and-just-got-a-sell-rating/",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S75"
+          },
+          {
+            "title": "Is Salesforce (CRM) Still Essential As AI Challenges The SaaS Model?",
+            "publisher": "Simply Wall St.",
+            "published_at": "2026-12-17T14:09",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-crm-still-essential-ai-140952272.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S76"
+          },
+          {
+            "title": "GWRE's Hyperexponential Buyout: Can AI-Led Underwriting Drive Growth?",
+            "publisher": "Zacks",
+            "published_at": "2026-12-17T11:53",
+            "url": "https://finance.yahoo.com/technology/ai/articles/gwres-hyperexponential-buyout-ai-led-115300548.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S77"
+          },
+          {
+            "title": "How Much Could You Make Buying Salesforce Stock Today?",
+            "publisher": "Trefis",
+            "published_at": "2026-12-17T11:06",
+            "url": "https://www.trefis.com/stock/crm/articles/635718/how-much-could-you-make-buying-salesforce-stock-today/2026-12-17",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S78"
+          },
+          {
+            "title": "Meta Reportedly Plans To Set Monthly AI Limits To Curb Compute Costs",
+            "publisher": "Stocktwits",
+            "published_at": "2026-12-17T00:03",
+            "url": "https://stocktwits.com/news-articles/markets/equity/meta-reportedly-plans-to-set-monthly-ai-limits-to-curb-compute-costs/cNdTxZIRac2",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S79"
+          },
+          {
+            "title": "Salesforce (CRM) Stock Fair Value Falls As Soft Guidance And M And A Risks Weigh - Yahoo Finance",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-16 16:07",
+            "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTGJlY3pSWGQ2UWVWdmxrY1ZKU1lqU2hZc0FTSEdfc200blY4VUl0b2J3NENhQlBlNmppcHpiREl5T0Vjb08wWGFNTG8tbHFDaHRkc0gtN3VRYjRrVFJ6UjRaY2V6T3hyQm45anlWcXE1ZjRJRXNwN2RmMndESUtmRlNtUlJhRU1ZZ19NblRESV9GUHlWSzIxX09qRl8?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S80"
+          },
+          {
+            "title": "Salesforce Stock (CRM) Is Downgraded to Sell at KeyBanc Over AI Concerns - TipRanks",
+            "publisher": "TipRanks",
+            "published_at": "2026-12-16 14:38",
+            "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSmlJa2pENFFvdkZZRU54X21Bb3VUSVhnSlpJc1JuMkN4RTYxMEJSYzQ4YzBNNXF1c3RYWTFwRUhfbzZkQWZTUTRoaDk4bnJ0M21NR3dMclhMbWlndk4wM2FIRS05SkdLeGxGNnl4NlRZWmtvbkxzTkJ0cFBLVFREZE1GSXpldVU3Q09NeFVOTFBCeXVCdmROcDZFc0ZxZ0czbkE?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S81"
+          },
+          {
+            "title": "Salesforce stock sinks 10% on weak earnings and revenue forecast - CNBC",
+            "publisher": "CNBC",
+            "published_at": "2026-12-02 08:00",
+            "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOLTUzR01IcmZ2eVJQSEpzRFZta0xkZGtHTEVmMXFmNThkcnVtVWFyV1BmRWlPTE9KbkNuY2xfbEhfMlBlcGFaMFZQN1ZKRVBoaGF1Z3ZLdEJrZ0VhMkFTamc4TFpVa1JkUmh3RmZ1ZUNoZTJyOXVIcFMwVC1mYzMxNdIBhgFBVV95cUxObENDTTgxSDlmNVo4cFVzWnF5bVBhd0NzeW1XQ3JvN3pBMzViZjg3ZnNqLTZibl91aTl5cS1PY2xWYjd1bF9NZTJ2REEwelVmS3BTX0cwa29lMk9sUnBWOC0weDJoZ0NWOTJHZzRxSkJ3U2JSWno5NTRmYm9sUmFVZ1FwRm9CQQ?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "negative",
+            "citation_id": "S82"
+          },
+          {
+            "title": "Salesforce Stock Is Down 57% and Just Got a Sell Rating - 24/7 Wall St.",
+            "publisher": "24/7 Wall St.",
+            "published_at": "2026-12-17 14:52",
+            "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSmVKcU8yaHJ2VEd5UjA5OXd1WmpKT3VKUEN2YXFyM21kRFR2UnFEbUtadXF4Qko2X2hLbkdONVg3S1UtU09CNGMwNlZWRmdVZGY3ZzdycVZ5S01wYTFGRmJmcElNR05jYjdfMFRNU1dMcHhjblFGQlZLYk4yRlVwVm5udU4tUlp1ZVpKeGRWUnVMbkhJTzBjVG1KbmFvYjg?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S83"
+          },
+          {
+            "title": "Salesforce Stock Is Downgraded Due To A.I. Concerns - TradingView",
+            "publisher": "TradingView",
+            "published_at": "2026-12-16 14:10",
+            "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQaXcwcXhvYUlfclRpVEc0M1hqYWhWa1VnSnFZQU1LVmM4dnI4WWhSNFdUTVp4U0ZJSWdoYUZKdGh6N2drNm02Tkdib2tXU0gxaXA5cVJNOTE2bXBaVW5YZFlWSmNENjR4UC1tMnlScjlpMHdzQnN4Um9kOVItTWNoanJJUGxzckJFQmZQdllnQmJSUEJyQTc1bG5Kb1U5V1VMVnR0d1J5VzNsWlU3VGtr?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "negative",
+            "citation_id": "S84"
+          }
+        ],
+        "sentiment_score": 0.45,
+        "sentiment_label": "偏多",
+        "social_mentions_count": 20,
+        "social_summary": "StockTwits近期20条(看多3/看空0)",
+        "citations_used": [
+          "S73",
+          "S74",
+          "S75",
+          "S76",
+          "S77",
+          "S78",
+          "S79",
+          "S80",
+          "S81",
+          "S82",
+          "S83",
+          "S84"
+        ]
+      },
+      "previous_memory": {
+        "run_date": "2026-12-16",
+        "close_price": 161.1,
+        "action": "观望",
+        "score": 42,
+        "one_line_conclusion": "估值虽显极致便宜，但技术面空头趋势未改且伴随机构降级压力，建议保持观望，等待右侧筑底。",
+        "price_change_since_pct": -1.15
+      },
+      "analyst_reports": [
+        {
+          "role": "技术与量化分析师",
+          "stance": "看空",
+          "score": 35,
+          "summary": "股价呈现典型的空头排列形态（MA5<MA10<MA20<MA50），短期与中期均处于明显下行趋势中 [S58]。尽管RSI14处于24.6的超卖区间，且近期跌幅较大导致乖离率扩大，但MACD持续走弱且动能柱为负，市场抛压依然沉重，缺乏右侧企稳信号 [S58]。",
+          "key_points": [
+            "均线呈现空头排列，短期均线压制明显 [S58]",
+            "RSI14处于24.6超卖区，但无明显底背离信号 [S58]",
+            "Put/Call比高达3.97，期权市场极度看空情绪主导 [S58]"
+          ],
+          "risks": [
+            "动能指标未见反转，可能延续惯性下跌 [S58]",
+            "高波动率（20日年化波动率40.01%）增加左侧抄底的不确定性 [S58]"
+          ],
+          "citations_used": [
+            "S58"
+          ]
+        },
+        {
+          "role": "基本面与SEC专家",
+          "stance": "中性",
+          "score": 55,
+          "summary": "公司估值已显现极具吸引力的安全边际（Forward PE为9.89，PEG仅为0.32），且拥有强劲的自由现金流和健康的盈利能力 [S62]。然而，近期由于弱指引和并购风险引发市场担忧，分析师遭遇密集降级，对传统SaaS模式在AI时代的长期成长性存在分歧 [S76, S80, S81]。",
+          "key_points": [
+            "估值处于历史低位，Forward PE降至9.89，PEG为0.32 [S62]",
+            "财务健康，自由现金流充沛（超过171亿美元） [S62]",
+            "机构评级出现分化，部分机构因AI挑战SaaS模式及弱业绩指引下调评级 [S76, S81, S82]"
+          ],
+          "risks": [
+            "业绩指引疲软，短期基本面增速放缓 [S80, S82]",
+            "AI对传统SaaS商业模式的潜在冲击带来长期不确定性 [S76]"
+          ],
+          "citations_used": [
+            "S62",
+            "S76",
+            "S80",
+            "S81",
+            "S82"
+          ]
+        },
+        {
+          "role": "新闻与舆情分析师",
+          "stance": "中性",
+          "score": 45,
+          "summary": "舆情情绪得分0.45 [S73-S84]。市场近期充斥着对Salesforce的降级与减持警告（如KeyBanc将其下调至卖出评级），主要围绕AI对传统SaaS业务模式的解构以及疲软的前瞻指引 [S76, S81, S82]。尽管存在长线价值投资的探讨，但短期负面舆论压制了反弹空间 [S76, S78]。",
+          "key_points": [
+            "近期遭KeyBanc等机构密集下调评级至卖出 [S81]",
+            "市场热议AI技术如何改变及挑战传统SaaS软件巨头的商业模式 [S76]",
+            "社交及媒体舆论处于多空交织状态，悲观情绪短期占优 [S75, S76]"
+          ],
+          "risks": [
+            "负面新闻和评级下调持续发酵，可能引发机构资金进一步流出 [S81, S82]",
+            "市场对AI转型成效的质疑短期难以消除 [S76]"
+          ],
+          "citations_used": [
+            "S73",
+            "S74",
+            "S75",
+            "S76",
+            "S77",
+            "S78",
+            "S79",
+            "S80",
+            "S81",
+            "S82",
+            "S83",
+            "S84"
+          ]
+        }
+      ],
+      "debate": {
+        "bull": {
+          "side": "多头(Bull)",
+          "thesis": "估值已经极度便宜且包含丰厚安全边际，现金流充沛，利空已在前期大跌中充分释放。",
+          "key_arguments": [
+            "Forward PE仅为9.89，PEG低至0.32，属于明显的价值洼地 [S62]。",
+            "公司拥有超171亿美元的强劲自由现金流，财务抗风险能力极强 [S62]。",
+            "分析师一致目标均价在$245以上，潜在上涨空间超过50% [S62]。"
+          ],
+          "rebuttals": [
+            "虽然估值便宜，但若AI对SaaS模式造成结构性冲击，低估值可能演变为价值陷阱 [S76]。"
+          ],
+          "citations_used": [
+            "S62",
+            "S76"
+          ]
+        },
+        "bear": {
+          "side": "空头(Bear)",
+          "thesis": "技术面呈现完全空头排列，叠加机构降级与AI转型逻辑的不确定性，短期绝对处于下行惯性中。",
+          "key_arguments": [
+            "股价处于强烈的下行趋势，MA5<MA10<MA20<MA50，缺乏右侧筑底确认 [S58]。",
+            "近期遭遇KeyBanc等机构下调评级至卖出，弱业绩指引打击市场信心 [S81, S82]。",
+            "期权Put/Call比飙升至3.97，市场悲观保护情绪浓厚 [S58]。"
+          ],
+          "rebuttals": [
+            "虽然技术面偏弱，但RSI已进入24.6的超卖区域，过度杀跌可能带来技术性急剧反弹 [S58]。"
+          ],
+          "citations_used": [
+            "S58",
+            "S81",
+            "S82"
+          ]
+        },
+        "synthesis": "当前多空博弈焦点在于‘极吸引人的估值与现金流’与‘技术面空头趋势及AI模式冲击’之间的权衡。多头看重其长线安全边际与修复潜力，而空头则警惕短期下行惯性与机构降级的合力压制。综合来看，左侧价值显现但右侧风险未除，需等待筑底信号。",
+        "winner": "空头占优"
+      },
+      "risk_verdict": {
+        "risk_level": "中高",
+        "max_position_pct": 3,
+        "earnings_warning": false,
+        "vix_warning": false,
+        "guardrail_overrides": [],
+        "rationale": "尽管公司估值偏低且现金流强劲，但技术面呈空头排列且近期遭到机构密集降级，下行波动风险较大（20日年化波动率40.01%）。为严格控制回撤，仓位必须严格限制在轻仓水平（3%以内），仅适合左侧分批布局或观望等待右侧突破。"
+      },
+      "dashboard": {
+        "ticker": "CRM",
+        "company_name": "Salesforce, Inc.",
+        "action": "观望",
+        "score": 42,
+        "confidence": "中",
+        "trend_status": "下行趋势 / 空头排列",
+        "one_line_conclusion": "估值极具吸引力但技术面空头趋势未改，维持谨慎观望，等待右侧筑底信号。",
+        "sniper_levels": {
+          "ideal_entry_low": 150.0,
+          "ideal_entry_high": 153.5,
+          "secondary_support": 146.3,
+          "stop_loss": 140.0,
+          "target_price": 200.0,
+          "risk_reward_ratio": 4.11
+        },
+        "checklist": [
+          {
+            "name": "均线趋势过滤",
+            "status": "FAIL",
+            "detail": "均线呈空头排列（MA5<MA10<MA20<MA50），短期趋势向下 [S58]"
+          },
+          {
+            "name": "估值安全边际",
+            "status": "PASS",
+            "detail": "Forward PE低至9.89，PEG为0.32，具备极高估值吸引力 [S62]"
+          },
+          {
+            "name": "机构评级与舆情",
+            "status": "WARN",
+            "detail": "近期遭到KeyBanc降级至卖出，面临AI模型与弱指引压力 [S81, S82]"
+          },
+          {
+            "name": "短线防追高检查",
+            "status": "PASS",
+            "detail": "5日乖离率 -1.23%, RSI14 24.6"
+          }
+        ],
+        "catalysts": [
+          "2027年2月24日即将发布的下一季度财报",
+          "人工智能产品商业化落地及变现进展的最新公告"
+        ],
+        "risk_alerts": [
+          "技术面处于强烈的下行趋势，未出现右侧企稳信号 [S58]",
+          "传统SaaS业务模式面临生成式AI的结构性替代挑战 [S76]"
+        ],
+        "advice_no_position": "当前空头排列未改、机构情绪承压，建议保持空仓，切勿盲目左侧抄底，等待股价在 $150-$153.5 区域企稳或出现右侧放量突破信号再行介入 [S58, S81]。",
+        "advice_holding": "若持有现有仓位且成本较高，建议依托 $146.3 的关键支撑位进行风控设定 [S58]；若反弹至均线压力位附近可适当减仓优化资金效率。",
+        "citations_used": [
+          "S58",
+          "S62",
+          "S76",
+          "S81",
+          "S82"
+        ]
+      },
+      "engine_used": "gemini:gemini-4-hydrogen (quick)",
+      "warnings": []
+    },
+    {
+      "ticker": "AVGO",
+      "company_name": "Broadcom Inc.",
+      "technical": {
+        "ticker": "AVGO",
+        "as_of_date": "2026-12-17",
+        "close": 389.05,
+        "prev_close": 360.68,
+        "change_pct_1d": 7.87,
+        "change_pct_5d": 20.58,
+        "change_pct_20d": 9.89,
+        "change_pct_60d": 9.59,
+        "volume": 41039347,
+        "ma5": 359.72,
+        "ma10": 337.71,
+        "ma20": 330.33,
+        "ma50": 334.16,
+        "ma200": 367.21,
+        "ema12": 345.19,
+        "ema26": 337.41,
+        "macd": 7.772,
+        "macd_signal": 1.004,
+        "macd_hist": 6.768,
+        "rsi14": 67.1,
+        "bb_upper": 377.08,
+        "bb_mid": 330.33,
+        "bb_lower": 283.58,
+        "atr14": 18.66,
+        "bias_5d": 8.15,
+        "bias_20d": 17.78,
+        "volume_ratio": 1.2,
+        "support_20d": 278.0,
+        "resistance_20d": 389.64,
+        "support_60d": 278.0,
+        "resistance_60d": 389.64,
+        "high_52w": 495.0,
+        "low_52w": 278.0,
+        "dist_from_52w_high_pct": -21.4,
+        "annualized_vol_20d": 77.35,
+        "annualized_vol_60d": 63.87,
+        "max_drawdown_60d": -22.57,
+        "max_drawdown_1y": -39.26,
+        "sharpe_1y": 0.6,
+        "beta_vs_spy": 1.97,
+        "rel_strength_20d_vs_spy": 11.4,
+        "sector_etf": "XLK",
+        "rel_strength_20d_vs_sector": 8.87,
+        "options_put_call_ratio": 0.66,
+        "options_atm_iv": 61.0,
+        "trend_label": "震荡偏多",
+        "ma_alignment": "短线多头 (MA5>MA10>MA20)",
+        "citations_used": [
+          "S106"
+        ]
+      },
+      "fundamental": {
+        "ticker": "AVGO",
+        "company_name": "Broadcom Inc.",
+        "quote_type": "EQUITY",
+        "sector": "Technology",
+        "industry": "Semiconductors",
+        "market_cap": 1857180663808.0,
+        "trailing_pe": 41.56517,
+        "forward_pe": 12.677982,
+        "peg_ratio": 0.88,
+        "price_to_sales": 17.433243,
+        "price_to_book": 16.528591,
+        "ev_to_ebitda": 29.552,
+        "gross_margin": 0.74146,
+        "operating_margin": 0.51745,
+        "profit_margin": 0.42679,
+        "roe": 0.46925,
+        "revenue_growth": 0.967,
+        "earnings_growth": 0.846,
+        "free_cash_flow": 32387999744.0,
+        "total_cash": 28623998976.0,
+        "total_debt": 57223000064.0,
+        "debt_to_equity": 50.87,
+        "dividend_yield": 0.8,
+        "target_mean_price": 502.06512,
+        "target_high_price": 690.0,
+        "target_low_price": 350.0,
+        "target_upside_pct": 29.05,
+        "recommendation_key": "strong_buy",
+        "analyst_count": 47,
+        "short_percent_of_float": 0.0128999995,
+        "held_percent_institutions": 0.79734004,
+        "next_earnings_date": "2027-03-03",
+        "days_to_earnings": 75,
+        "last_eps_surprise_pct": 2.14,
+        "sec_cik": null,
+        "sec_recent_filings": [],
+        "sec_xbrl_highlights": {},
+        "citations_used": [
+          "S107"
+        ]
+      },
+      "news_sentiment": {
+        "ticker": "AVGO",
+        "news_items": [
+          {
+            "title": "Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-17T13:36",
+            "url": "https://finance.yahoo.com/markets/article/nvidia-stock-jumps-as-investors-eye-lutnick-hearing-micron-earnings-145240840.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "positive",
+            "citation_id": "S108"
+          },
+          {
+            "title": "Could Nvidia be 'dead money' for a while?",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T18:12",
+            "url": "https://finance.yahoo.com/video/could-nvidia-be-dead-money-for-a-while-181234305.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S16"
+          },
+          {
+            "title": "Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-17T13:12",
+            "url": "https://finance.yahoo.com/technology/article/musk-disputes-spacex-chip-report-as-broadcom-says-5-customers-drive-half-its-sales-165851446.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S109"
+          },
+          {
+            "title": "Why Wall Street can't fund AI's $1.8 trillion bill: Apollo's Reed Rayman",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T12:00",
+            "url": "https://finance.yahoo.com/video/why-wall-street-cant-fund-ais-18-trillion-bill-apollos-reed-rayman-142323712.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S110"
+          },
+          {
+            "title": "Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman",
+            "publisher": "Yahoo Finance Video",
+            "published_at": "2026-12-17T11:00",
+            "url": "https://finance.yahoo.com/video/apollos-44b-spacex-deal-and-the-anti-ai-trade-reed-rayman-142214512.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S64"
+          },
+          {
+            "title": "Broadcom partners with SpaceX as chipmaker reveals half its revenue comes from 5 customers",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-16T22:35",
+            "url": "https://finance.yahoo.com/markets/stocks/article/broadcom-partners-with-spacex-as-chipmaker-reveals-half-its-revenue-comes-from-5-customers-225402334.html",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S111"
+          },
+          {
+            "title": "Dow Jones Futures: Nasdaq, Nvidia Fly As Palantir Leads New Buys; Micron Falls Late On Earnings",
+            "publisher": "Investor's Business Daily",
+            "published_at": "2026-12-18T00:46",
+            "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-nasdaq-nvidia-palantir-micron-earnings/?src=A00220&yptr=yahoo",
+            "source_type": "yfinance_news",
+            "sentiment_hint": "neutral",
+            "citation_id": "S112"
+          },
+          {
+            "title": "Prediction: This Will Be Broadcom's Stock Price at the End of 2027 - Yahoo Finance",
+            "publisher": "Yahoo Finance",
+            "published_at": "2026-12-15 20:25",
+            "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONWRsenJZQXJxWDM2cHdjSjdQY2lRMVROdUZXVTdCZTZRWXc1Rk8xVXVhWEN4aW1yaTkxQzFQMVkwUzd4aFFVYVFFeG9jU2JrcDZrTFNUdlQ0U016eU5FOHl1Rm0xN01uOTNIR1hDNUdWeU14X3RqMkEtMTVadVZWTlVYdHVYYmpBeUt5SjFWUG9BeVJyZFBJWWNYa2lzbWFpNjk4?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S113"
+          },
+          {
+            "title": "If You Buy Broadcom (AVGO) Stock Below $400 Per Share, Could It Make You a Millionaire? - The Motley Fool",
+            "publisher": "The Motley Fool",
+            "published_at": "2026-12-17 21:00",
+            "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYnRQdExzV1haS2tTWlJVNHNPcUVSZDA1ai1ZU3hBOFByWDJjWW4zWmZiRTBXVHBROFh6Y0tnSXcwSElmWE5HNk9vU2QtR1FvMUw3dWVsRlRMU01zMmlWemhLVDJMSDZBemRITktNbzhDUkVYQXJ1SkdCaE9STFA1eDRxcHZkUVhUUk1RY05jTlV0QTRtQjZleGgya3d2RDB6dzNZY3VGeUlzTTNpSXExTmF4bw?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S114"
+          },
+          {
+            "title": "Why Is Broadcom Stock Gaining Tuesday? - Benzinga",
+            "publisher": "Benzinga",
+            "published_at": "2026-12-15 15:04",
+            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQnBnWnB6UksxMThjVjRtVEtXS3N1WHBEYnotQ010MmNKQ3BuSzNiU0VSVTBRTFZaTUVabHllQ0JBZWttbFZWRERMcmtBOW5hNENJc1ItRzM2QUx1WWd1WG1jazgzMmJqWUcyMVdsS3NPVmZMQ2JDTEI1Vk9MTU5fM2hoN0tSZFhXaXB2RS12eFk5SzBwYkpv?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S115"
+          },
+          {
+            "title": "Broadcom Is Up 11% in a Week, and Nomura Sees Custom AI Chip Shipments Roughly Doubling. What Will It Take to Get AVGO Stock Back to $400? - 24/7 Wall St.",
+            "publisher": "24/7 Wall St.",
+            "published_at": "2026-12-14 19:56",
+            "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOdWZFa0EtUnRpTkRTRjVfOEJPbF8zSndDeDN6MGpPTUlubEVOWHhJMFRFbUdRYU5fUmE5czRkcENIOG5IbS0zWEM2WU80VnMtWkdlTkNCd0ZFaDBnZjczcDRLUG1FZFY1ZlFmdnZZX2lZN3RwOURwZ2lPN0JrVGpvUklkNS1YaUk5ZGF2OW5VR1JoakVxSy15SVRJVWFzMm0yUW1BdUh1WHpTSmJoTjJJN19zbVNORDdWWmd6M2MxVGNyNm4zeFNHd3RJMFEydU9GVHZOYzN0eUZUcWJ1MERuWm5qUXVuZTFpR1NKNGRTeGNfWXpGNWlHNDRucWlXZllHRlEtaENVUGg?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "positive",
+            "citation_id": "S116"
+          },
+          {
+            "title": "Broadcom Stock: BofA Names AVGO a Top Semiconductor Pick for 2027 — Here’s Why - TipRanks",
+            "publisher": "TipRanks",
+            "published_at": "2026-12-14 18:08",
+            "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNQmpJcEZIbllFVkNSQlNXbEZVRVZxTkF0TklkbmxSekNNSE8ySnZDTTJaYjVFdlRaWkdpY2NUSERTcm0zc0F2Z0lXY01qYTM2WEFfTkRKc2tWZVljTVpCZWRRMW5TUWRqd00xejVsTS1LSGpWRllaSi1OVm15aFZ0OXFQMVFjNDBFTVpzbzVSMm54YVBWWHlCUTVfTQ?oc=5",
+            "source_type": "google_news_rss",
+            "sentiment_hint": "neutral",
+            "citation_id": "S117"
+          }
+        ],
+        "sentiment_score": 0.33,
+        "sentiment_label": "偏多",
+        "social_mentions_count": 20,
+        "social_summary": "StockTwits近期20条(看多7/看空4)",
+        "citations_used": [
+          "S108",
+          "S16",
+          "S109",
+          "S110",
+          "S64",
+          "S111",
+          "S112",
+          "S113",
+          "S114",
+          "S115",
+          "S116",
+          "S117"
+        ]
+      },
+      "previous_memory": {
+        "run_date": "2026-12-16",
+        "close_price": 349.95,
+        "action": "买入",
+        "score": 79,
+        "one_line_conclusion": "基本面扎实且 AI 芯片合作催化不断，估值性价比突出，建议逢低积极布局。",
+        "price_change_since_pct": 11.17
+      },
+      "analyst_reports": [
+        {
+          "role": "技术与量化分析师",
+          "stance": "看多",
+          "score": 85,
+          "summary": "股价呈现显著短线多头排列（MA5>MA10>MA20），近期随大盘强劲反弹单日大涨7.87%，技术面动能充沛，MACD红柱持续放大。虽然乖离率偏高存在技术性震荡需求，但整体处于震荡偏多主升浪中。",
+          "key_points": [
+            "短线均线系统多头排列，MA5位于359.72构成坚实支撑",
+            "MACD指标显示动能强劲（Hist=6.768）",
+            "期权P/C比偏低（0.66）且隐含波动率维持高位，市场做多意愿强烈"
+          ],
+          "risks": [
+            "短期涨幅过快导致Bias20偏高（17.78%），警惕获利回吐压力",
+            "20日年化波动率高达77.35%，盘中震荡加剧"
+          ],
+          "citations_used": [
+            "S106",
+            "S107"
+          ]
+        },
+        {
+          "role": "基本面与SEC专家",
+          "stance": "看多",
+          "score": 90,
+          "summary": "公司基本面极为优异，毛利率达74.15%、营业利润率超51%，ROE高达46.9%。Forward PE仅为12.68，PEG仅0.88，估值极具吸引力，且前5大客户贡献一半销售额显示出极强的头部客户绑定能力。",
+          "key_points": [
+            "高盈利能力：营业利润率51.75%，自由现金流超320亿美元",
+            "极具吸引力的估值：Forward PE 12.68倍，PEG 0.88",
+            "定制AI芯片需求强劲，与SpaceX等巨头合作深化"
+          ],
+          "risks": [
+            "客户集中度较高，前5大客户占营收一半",
+            "总债务规模较大（约572亿美元），高利率环境下存在财务成本压力"
+          ],
+          "citations_used": [
+            "S107",
+            "S111"
+          ]
+        },
+        {
+          "role": "新闻与舆情分析师",
+          "stance": "看多",
+          "score": 80,
+          "summary": "市场情绪受AI产业链全面回暖拉动显著升温（情绪得分0.33）。BofA将其列为2027年首选半导体标的，叠加与SpaceX的战略合作传闻，媒体与机构舆论维持高度正向。",
+          "key_points": [
+            "美银（BofA）将AVGO评为2027年顶级半导体首选股",
+            "与SpaceX达成合作并披露大客户结构，引发市场高度关注",
+            "科技板块领跑整体市场，风险偏好回升带动资金持续流入"
+          ],
+          "risks": [
+            "马斯克对部分SpaceX芯片相关传闻存在争议，短期可能带来舆论扰动",
+            "宏观层面10年期美债收益率仍处于4.97%的高位，对高估值科技股构成潜在压制"
+          ],
+          "citations_used": [
+            "S1",
+            "S109",
+            "S111",
+            "S117"
+          ]
+        }
+      ],
+      "debate": {
+        "bull": {
+          "side": "多头(Bull)",
+          "thesis": "AVGO是AI定制芯片浪潮中的核心受益者，基本面兼具极高的现金流创造能力与超高利润率，当前Forward PE仅12.68倍，估值极具性价比，大举补涨空间巨大。",
+          "key_arguments": [
+            "Forward PE 12.68与PEG 0.88显示当前股价被严重低估，机构一致目标价空间超29%",
+            "AI定制芯片出货量预计在2027年翻倍，与大厂合作奠定高成长基础",
+            "自由现金流超320亿美元，财务安全边际极高"
+          ],
+          "rebuttals": [
+            "虽然短期短期涨幅偏高，但强劲的财报数据与极低的动态市盈率完全支撑当前估值",
+            "客户集中度高恰恰证明其在高端 ASIC 芯片领域的绝对垄断地位"
+          ],
+          "citations_used": [
+            "S107",
+            "S116"
+          ]
+        },
+        "bear": {
+          "side": "空头(Bear)",
+          "thesis": "宏观环境面临10Y美债收益率逼近5%的高压，且短期股价连续暴涨导致乖离率过大，技术面存在剧烈回调洗盘风险。",
+          "key_arguments": [
+            "10年期美债收益率高达4.97%，压制全市场估值上限",
+            "20日乖离率（Bias20）达17.78%，短线技术指标严重超买",
+            "高达572亿美元的总债务在当前高息周期下对资本分配形成制约"
+          ],
+          "rebuttals": [
+            "宏观高利率已被市场部分消化，科技股在Risk-On环境下展现出独立于宏观的强劲Beta动能"
+          ],
+          "citations_used": [
+            "S1",
+            "S107"
+          ]
+        },
+        "synthesis": "多头在AI定制芯片的高景气、卓越的现金流以及极具诱惑力的估值（Forward PE 12.68）支撑下占据绝对优势。尽管空头指出的短线技术指标超买与高美债收益率环境值得警惕，但无法动摇其主升浪趋势。综合评估多头占优。",
+        "winner": "多头占优"
+      },
+      "risk_verdict": {
+        "risk_level": "中",
+        "max_position_pct": 15,
+        "earnings_warning": false,
+        "vix_warning": true,
+        "guardrail_overrides": [
+          "风控护栏降级：5日乖离率达 8.15% (>5%)，严格执行不追高纪律，等待回踩均线支撑位。"
+        ],
+        "rationale": "标的波动率较高（20日年化77.35%），且VIX处于20.38的中等风险区域，但基本面护城河深厚、现金流充沛。为防范短线技术超买风险，建议将最大仓位控制在15%，采取分批逢低吸纳策略。"
+      },
+      "dashboard": {
+        "ticker": "AVGO",
+        "company_name": "Broadcom Inc.",
+        "action": "观望",
+        "score": 68,
+        "confidence": "高",
+        "trend_status": "短线多头震荡上行",
+        "one_line_conclusion": "基本面卓越且AI催化强劲，虽然短线存在技术超买，但逢低布局的高性价比特征明显。",
+        "sniper_levels": {
+          "ideal_entry_low": 355.0,
+          "ideal_entry_high": 370.0,
+          "secondary_support": 330.0,
+          "stop_loss": 325.0,
+          "target_price": 490.0,
+          "risk_reward_ratio": 3.4
+        },
+        "checklist": [
+          {
+            "name": "基本面多维度审核",
+            "status": "PASS",
+            "detail": "毛利率74.15%、营业利润率51.75%，盈利与现金流极其健康 [S107]"
+          },
+          {
+            "name": "估值与安全边际",
+            "status": "PASS",
+            "detail": "Forward PE仅12.68倍，PEG 0.88，相比美股科技龙头具备极高性价比 [S107]"
+          },
+          {
+            "name": "技术面趋势与均线",
+            "status": "PASS",
+            "detail": "短线多头排列（MA5>MA10>MA20），MACD维持强红柱 [S106]"
+          },
+          {
+            "name": "宏观与风险监控",
+            "status": "WARN",
+            "detail": "VIX=20.38且10Y美债收益率4.97%，需防范宏观利率波动对高波动资产的扰动 [S1]"
+          },
+          {
+            "name": "短线防追高检查",
+            "status": "FAIL",
+            "detail": "5日乖离率达 8.15% (>5%)"
+          }
+        ],
+        "catalysts": [
+          "2027年定制AI芯片出货量预期翻倍 [S116]",
+          "美银等头部机构将其列为2027年首选半导体标的 [S117]",
+          "与SpaceX等科技巨头的深度战略合作落地 [S111]"
+        ],
+        "risk_alerts": [
+          "风控护栏降级：5日乖离率达 8.15% (>5%)，严格执行不追高纪律，等待回踩均线支撑位。",
+          "短线乖离率偏高，存在技术性回调洗盘需求 [S107]",
+          "客户集中度较高，前五大客户占据近半数营收 [S109]"
+        ],
+        "advice_no_position": "建议不要盲目追高，等待股价回踩355-370美元区间（MA5至MA10附近）分批建立底仓。",
+        "advice_holding": "持仓者可继续持有，设置325美元严格止损线，利用强劲上升趋势让利润奔跑。",
+        "citations_used": [
+          "S1",
+          "S106",
+          "S107",
+          "S109",
+          "S111",
+          "S116",
+          "S117"
+        ]
+      },
+      "engine_used": "gemini:gemini-4-hydrogen (quick)",
+      "warnings": []
+    }
+  ],
+  "citations": [
+    {
+      "id": "S1",
+      "source": "Yahoo Finance",
+      "title": "US Market Indices, VIX, Treasury Yields, Cross-Asset & SPDR Sector ETFs",
+      "url": "https://finance.yahoo.com/markets/",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "S2",
+      "source": "Yahoo Finance",
+      "title": "MSFT Historical OHLCV & Options Chain",
+      "url": "https://finance.yahoo.com/quote/MSFT",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "S3",
+      "source": "Yahoo Finance",
+      "title": "AAPL Historical OHLCV & Options Chain",
+      "url": "https://finance.yahoo.com/quote/AAPL",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "S4",
+      "source": "Yahoo Finance",
+      "title": "GOOGL Historical OHLCV & Options Chain",
+      "url": "https://finance.yahoo.com/quote/GOOGL",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "S5",
+      "source": "Yahoo Finance",
+      "title": "NVDA Historical OHLCV & Options Chain",
+      "url": "https://finance.yahoo.com/quote/NVDA",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "S6",
+      "source": "Yahoo Finance",
+      "title": "AAPL Valuation, Consensus & Financial Metrics",
+      "url": "https://finance.yahoo.com/quote/AAPL/key-statistics",
+      "date": null
+    },
+    {
+      "id": "S7",
+      "source": "Yahoo Finance",
+      "title": "MSFT Valuation, Consensus & Financial Metrics",
+      "url": "https://finance.yahoo.com/quote/MSFT/key-statistics",
+      "date": null
+    },
+    {
+      "id": "S8",
+      "source": "Yahoo Finance",
+      "title": "GOOGL Valuation, Consensus & Financial Metrics",
+      "url": "https://finance.yahoo.com/quote/GOOGL/key-statistics",
+      "date": null
+    },
+    {
+      "id": "S9",
+      "source": "Yahoo Finance",
+      "title": "NVDA Valuation, Consensus & Financial Metrics",
+      "url": "https://finance.yahoo.com/quote/NVDA/key-statistics",
+      "date": null
+    },
+    {
+      "id": "S10",
+      "source": "Yahoo Finance Video",
+      "title": "Cisco's Jeetu Patel explains Nvidia's plan to rent chips abroad",
+      "url": "https://finance.yahoo.com/video/ciscos-jeetu-patel-explains-nvidias-plan-to-rent-chips-abroad-221008350.html",
+      "date": "2026-12-17T22:10"
+    },
+    {
+      "id": "S11",
+      "source": "Yahoo Finance Video",
+      "title": "Tech Stocks Gain Footing, Micron Earnings, Howard Lutnick's Senate Hearing",
+      "url": "https://finance.yahoo.com/video/tech-stocks-gain-footing-micron-earnings-howard-lutnicks-senate-hearing-220924631.html",
+      "date": "2026-12-17T22:09"
+    },
+    {
+      "id": "S12",
+      "source": "Yahoo Finance Video",
+      "title": "The AI trade is back as funding fears ease",
+      "url": "https://finance.yahoo.com/video/the-ai-trade-is-back-as-funding-fears-ease-212640520.html",
+      "date": "2026-12-17T21:26"
+    },
+    {
+      "id": "S13",
+      "source": "Yahoo Finance",
+      "title": "Bipartisan senators slam Lutnick's testimony, vow to expand probe into AI chip sales to China",
+      "url": "https://finance.yahoo.com/markets/article/bipartisan-senators-slam-lutnicks-testimony-vow-to-expand-probe-into-ai-chip-sales-to-china-184634869.html",
+      "date": "2026-12-17T18:46"
+    },
+    {
+      "id": "S14",
+      "source": "Yahoo Finance Video",
+      "title": "Takeaways from Lutnick testimony, economic warning signs on Wall Street",
+      "url": "https://finance.yahoo.com/video/takeaways-from-lutnick-testimony-economic-warning-signs-on-wall-street-184333036.html",
+      "date": "2026-12-17T18:43"
+    },
+    {
+      "id": "S15",
+      "source": "Yahoo Finance",
+      "title": "Sen. Banks calls for Department of Justice to investigate Nvidia CEO Jensen Huang",
+      "url": "https://finance.yahoo.com/technology/article/sen-banks-calls-for-department-of-justice-to-investigate-nvidia-ceo-jensen-huang-181551756.html",
+      "date": "2026-12-17T18:15"
+    },
+    {
+      "id": "S16",
+      "source": "Yahoo Finance Video",
+      "title": "Could Nvidia be 'dead money' for a while?",
+      "url": "https://finance.yahoo.com/video/could-nvidia-be-dead-money-for-a-while-181234305.html",
+      "date": "2026-12-17T18:12"
+    },
+    {
+      "id": "S17",
+      "source": "WSJ",
+      "title": "See How Much Nvidia Stock Is Held by Members of Congress - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSEFtcDRjclVUY3g0SmowNTJVN2hfSzZzREVRdTBaVk5WU3ZaVE5idUhuMl9LeGN3QlJ4SVRkckpUb0FYTFdPZDB4UVdkeVZ1MzE3N0tKamIxRng2WDg5OXVvMFl6NFlLbHgyMFdnb0FyaXExLTZuTFdHYkJNSHNaR1pJR2V1b0Ezb3JYWWVscm9pcG5vMk5NUnM1dnBQQVltdHJZ?oc=5",
+      "date": "2026-12-17 23:21"
+    },
+    {
+      "id": "S18",
+      "source": "Yahoo Finance",
+      "title": "Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZkRwcE5LRWRpRkdPYm5WaTB1eFpzbm5VTWljV0x1N29heVVTcnBxdm5leXFqbDI0eThkSkVJWnpEdnVQb1hPOGhycEtFTV9hYU5EVUJOdWhQZnRFeUlPM3VJTmFzTkw3aDJRVF9ObFhEdlhpMXJ1MXlUbFhrSFNqZHNTSEZFVXNyMENmb0h2TUgyeFloMGF4VHB1M0ZWWmE3WFpOa1cycnZqaG9PWDRtdVN0NkNTdWJkZmxJZVBpb3hxZw?oc=5",
+      "date": "2026-12-17 21:07"
+    },
+    {
+      "id": "S19",
+      "source": "Yahoo Finance",
+      "title": "History favors Nvidia bulls: The stock's past 50% drops all ended in recovery - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxORk1FZm5WbmdkWGRaUnk0Y2dzSFpUMVBrOWZ4d0c5S3dNdUZ5X3Z3enFHRkZJek5xSno3WUhkaEFYVTVoazhveVRLbGVkdmFNSUtCRjE3STdmUjZ1VDNQZWJhcXpVTkVPcjRKcF9FeHphZUlKMXpxUGZaZG50M3pCdUo4bEpSZlFmSWFqR1lQcm1wRWFKaC1nNFFhODhxdkNKeU1LY0Z5OU9pRlRDbi1tYjhvbjZtaGhHVlNOdjFERV9ZU19KN3MxMDg2dkltSXRFN1RpUQ?oc=5",
+      "date": "2026-12-16 23:21"
+    },
+    {
+      "id": "S20",
+      "source": "Barron's",
+      "title": "Nvidia Stock Gets a Boost From Lutnick’s Senate Grilling - Barron's",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOR001S2pGdGdaNHR4UzhKc1NEY0U1eHkyQVp3RGlyc2xDc1B4QkpoYUU5bHljNE9lbW5mdWZzZUVsdUozeXd5UVJmV2pfUjJKX0hrTF9GM0RxdXNRN0xsc2NrVmlZZ1ZQcmExaXlHOFg3bDZZLWZJQlZQQlVuQW5TM013?oc=5",
+      "date": "2026-12-17 19:29"
+    },
+    {
+      "id": "S21",
+      "source": "The Motley Fool",
+      "title": "Why Nvidia Stock Just Popped - The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0yWjYxa2NUOHNYMDk0dTFuMURWbGRKR3hJYlp2NHVMZU9vYWNIa21SaXhlNUQyM3ZFeUc2VlNtWWJnUURMN2J1Y1VSb09kRkltM1lUbUk2eXZPRWx6MTNpRGZOQXdSblN4REJ1Y1VKdW5zMUZFYlVObmdIYw?oc=5",
+      "date": "2026-12-17 15:36"
+    },
+    {
+      "id": "S22",
+      "source": "Yahoo Finance Video",
+      "title": "Why Microsoft could be the 'best cybersecurity company in the world'",
+      "url": "https://finance.yahoo.com/video/why-microsoft-could-be-the-best-cybersecurity-company-in-the-world-194827189.html",
+      "date": "2026-12-17T19:48"
+    },
+    {
+      "id": "S23",
+      "source": "TIKR",
+      "title": "OpenAI “Owes About $750 Billion” in Computing Contracts, per Kara Swisher. Oracle Holders Are First in Line",
+      "url": "https://www.tikr.com/blog/openai-owes-about-750-billion-in-computing-contracts-per-kara-swisher-oracle-holders-are-first-in-line?ref=yahoofinance&tlnk=yf-261217-p8p63g3m",
+      "date": "2026-12-17T23:22"
+    },
+    {
+      "id": "S24",
+      "source": "Simply Wall St.",
+      "title": "Cerebras Systems (CBRS) Stock Fair Value Edges Lower As AI Multiple Resets Hit Targets",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/cerebras-systems-cbrs-stock-fair-231725926.html",
+      "date": "2026-12-17T23:17"
+    },
+    {
+      "id": "S25",
+      "source": "TheStreet",
+      "title": "Raydium executive says pairing meme coins with tokenized stocks brought Wall Street to traders without brokerage accounts",
+      "url": "https://www.thestreet.com/crypto/markets/raydium-executive-says-pairing-meme-coins-with-tokenized-stocks-brought-wall-street-to-traders-without-brokerage-accounts",
+      "date": "2026-12-17T23:17"
+    },
+    {
+      "id": "S26",
+      "source": "Motley Fool",
+      "title": "Stock Market Today, Dec. 17: Apple Rises Amid Micron Deal as Tech Stocks Rebound",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-apple-rises-amid-micron-deal-as-tech-stocks-rebound/",
+      "date": "2026-12-17T23:07"
+    },
+    {
+      "id": "S27",
+      "source": "TIKR",
+      "title": "Return on Invested Capital “Moves to the Forefront” in 2027, per Eric Sheridan. Meta and Microsoft Have to Show It",
+      "url": "https://www.tikr.com/blog/return-on-invested-capital-moves-to-the-forefront-in-2027-per-eric-sheridan-meta-and-microsoft-have-to-show-it?ref=yahoofinance&tlnk=yf-261217-p824mpcc",
+      "date": "2026-12-17T23:02"
+    },
+    {
+      "id": "S28",
+      "source": "Investing.com",
+      "title": "FTC, DOJ tighten antitrust oversight on reverse acquihire transactions",
+      "url": "https://finance.yahoo.com/technology/ai/articles/ftc-doj-tighten-antitrust-oversight-225350075.html",
+      "date": "2026-12-17T22:53"
+    },
+    {
+      "id": "S29",
+      "source": "TipRanks",
+      "title": "Microsoft Stock (MSFT) Slips amid a GTA VI Achievement Ban Controversy - TipRanks",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQclRZZXI0YW5wY01WMlBkTFJReVpDXzN3WFlqMDAyeGFmUmJGNnBkNWRtcFFpQkhEQXVXYy1wTE8xRjdtOVd4ZUpqRm1ILThFV3N0YWh1XzBPODJrdUtXZDlLMnF1cTV2TUxfOU5ITXZ2TlRvLXJRWk53NHExZ0V0Y1Q4RURJZnJFX1kzZ2trMkdYcmdoeU93UmVGVlhiTk0?oc=5",
+      "date": "2026-12-14 18:02"
+    },
+    {
+      "id": "S30",
+      "source": "24/7 Wall St.",
+      "title": "$10,000 in Microsoft Stock vs. $10,000 in Tesla: Which Could Be Worth More by 2030? - 24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZFp6N2luRFo0QW1YMGtnUmwzMzZxclEtWEVLRGtrMmk3U1Z4RzZEbE5PbXdZdVpyUDk5RjJMcGJqX2pTTlVGNmdNaFNYUDJsQW15d2RCRWpyVExRRFd3TEtPLXRFeHdTM2JfQklGUTRDRUZSek1Ea191dXM3Zlo0cEloeTdqQXEwSjJjTTFBYzdfQkNwSGhZMjBFYTJKaTE4d3R6d3JuRFh5eGVwUV81VmFyYmJrMG9hQklHQQ?oc=5",
+      "date": "2026-12-16 14:17"
+    },
+    {
+      "id": "S31",
+      "source": "Yahoo Finance",
+      "title": "How to Play MSFT Stock as Microsoft Faces a Perfect Storm - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMUYtd3VsZ0FGUF9BWjV2TUd4RVBQUTZZMXFnZm95azFpWV9ZbGJLLTFidzV0T0pvZ0tQY1JfVzd3ejVpeVlNSkVGQlZUeEVRNlhUay1NWnBDanhzemVMUl9MZEdVU1U1N1RPRWVxNnJZbXVBVFQyQVB0Xzh5TW9WQXBLSTVFV0NySDVHUVZ0WmM4ME9MNzNmZ1NrbU0?oc=5",
+      "date": "2026-12-15 11:43"
+    },
+    {
+      "id": "S32",
+      "source": "TipRanks",
+      "title": "Microsoft Reportedly Invited to Sign Super Intelligence Accords, Microsoft Stock (NASDAQ:MSFT) Gains - TipRanks",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZVJxQnUwQmtIR05nMXNNSEdTdUJxTTh4NEFQcGI3TEhOYk1TdTlpTmNjWnpSWHd0N2Uyb2VNLUJ1c2ttZjFoTXpxamJkZk5mLUdpUUVQZ0NKWFc3b0duUXQtMUc0cm9pc2dDOE5aQW4tdlJOVk1VMlJIOGNTVnBreGc4bThoLWRsd3VBbmhjQ3JXdlRaeDh2RmlGcDdHd0pyYnlzVmR0VE5RWEdOYzltcmVBWHpzbU9EY05WSUtYWWtiUQ?oc=5",
+      "date": "2026-12-17 18:10"
+    },
+    {
+      "id": "S33",
+      "source": "TipRanks",
+      "title": "80 Million Active Weekly Copilot Users Helps Microsoft Stock (NASDAQ:MSFT) Tick Up - TipRanks",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTVpCVi02Z1U3WFltaGhpY2gtWGQzSVlidnZhQjJ2SGxXZGJsSEtaYWxZSXBmeTBoeTFSenpSTlZqTV9CeENfcDh1NHpOTGJ1SkpITGxJdmk2TkpwYUdpZnNxdlZwRExseDQ1dHlSTEcwcUxPSjRkZGgtOWtoNkNteWJPS0J2UF9oeTdqVzljMWFGTVF2Y2RrU2RaU0JZa19CX0ZaZWs3VERveC1Sc2c?oc=5",
+      "date": "2026-12-16 18:05"
+    },
+    {
+      "id": "S34",
+      "source": "Yahoo Finance",
+      "title": "Apple stock could be in serious trouble in 2027 as these risks loom",
+      "url": "https://finance.yahoo.com/markets/article/apple-stock-could-be-in-serious-trouble-in-2027-as-these-risks-loom-115726156.html",
+      "date": "2026-12-17T11:57"
+    },
+    {
+      "id": "S35",
+      "source": "MarketBeat",
+      "title": "Micron Technology Q1 Earnings Call Highlights",
+      "url": "https://www.marketbeat.com/instant-alerts/transcript-micron-technology-q1-earnings-call-highlights-2026-12-17/?utm_source=yahoofinance&utm_medium=yahoofinance",
+      "date": "2026-12-18T00:12"
+    },
+    {
+      "id": "S36",
+      "source": "24/7 Wall St.",
+      "title": "CNBC’s Scott Wapner Says the Nasdaq Just Did Something It Hasn’t Done Since 2008",
+      "url": "https://247wallst.com/investing/2026/12/17/cnbcs-scott-wapner-says-the-nasdaq-just-did-something-it-hasnt-done-since-2008/",
+      "date": "2026-12-18T00:07"
+    },
+    {
+      "id": "S37",
+      "source": "Simply Wall St.",
+      "title": "How Investors Are Reacting To Apple (AAPL) $8.5 Billion Chip Partnership",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-apple-aapl-8-231925046.html",
+      "date": "2026-12-17T23:19"
+    },
+    {
+      "id": "S38",
+      "source": "Barrons.com",
+      "title": "Buffett’s Death Brings Change to Berkshire’s Board. Tim Cook Would Be Good Addition.",
+      "url": "https://www.barrons.com/articles/buffett-berkshire-board-cook-8ec87cc3?siteid=yhoof2&yptr=yahoo",
+      "date": "2026-12-17T22:57"
+    },
+    {
+      "id": "S39",
+      "source": "Barrons.com",
+      "title": "Growth Stocks? Value Stocks? Why Long-Term Investors Shouldn’t Care.",
+      "url": "https://www.barrons.com/advisor/articles/growth-stocks-value-stocks-investing-60c61def?siteid=yhoof2&yptr=yahoo",
+      "date": "2026-12-17T22:16"
+    },
+    {
+      "id": "S40",
+      "source": "The Motley Fool",
+      "title": "Is Now a Good Time to Buy Apple (AAPL) Stock? - The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMV9oR1RKMjc1UFNIZFJHMnBxbFdfM21BbDFMTlh3TGFtRUFZcUxXODJtXzZidWZraXZWbUdJOTc2WmxmRHhUU1NhaFYyWjZwT3VkM0d6STl1TG53Z210ZXJ1VHFJUzJaTm9xVVYwRDJNNlFGWWhUTGE2X1VYMGFwZGFGUWVodEVTcnBkOWZ3?oc=5",
+      "date": "2026-12-14 14:15"
+    },
+    {
+      "id": "S41",
+      "source": "Coinpedia",
+      "title": "Apple’s Four-Month Uptrend Is Over: Where Could AAPL Fall Next? - Coinpedia",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYzA0ajZfMUJwV1BpVEJaWXY1dGdnTE44bExVRGV4Wk1LY2ljOTdzME0xa3ZIeGNYRjloWC1nNi1HcVZ0YktxVUV1MFRpd05TblBLWDBaTjdkMFZxMFYzQUpzaFBuQndEVlRycU1HZTBBQlVRNnJNazROVGVHNGhnTTN5S1VkNUVlZENPenkyMVRqb0FjWS1UUzdFQkprOVXSAaQBQVVfeXFMTmFjYU9scjVHR2d0ZlVRWWtMSlVpM1Z6bXl3akg1eV93eWg0Qmh5YjJDcWJHX09HUnJwdDBJWldCSkFlTEFhbHhZRTFya012VFdTcVpfOWtrbFlmTHdBVEx3ODZmTVZaTFdJVEhSTzVpSDY4VV9kblJJdlROVVZ5WnpDWlJ1NVFvSk9OdE9aRmtNTExoc0ZTMGVrWlFYQUhZU25VMV8?oc=5",
+      "date": "2026-12-17 13:10"
+    },
+    {
+      "id": "S42",
+      "source": "CoinMarketCap",
+      "title": "Apple Tokenized Stock (Robinhood) price today, AAPL to USD live price, marketcap and chart - CoinMarketCap",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE84cXVGZDloVFBTNnpQR2JzdlFoWDl1dmFUNG5USDBNVGZIR29kQmN1cy1PWjA4LXlpal92X2dpNldqdFJvXzhpME1BMXg3NGRDdW1iNkFpWlFJZ0dXLVlLQXh3bTN1TFdMSXR4Q01CVlVfeFhWeExxcQ?oc=5",
+      "date": "2026-12-15 12:41"
+    },
+    {
+      "id": "S43",
+      "source": "Zacks Investment Research",
+      "title": "Apple Rises 25% in a Year: Buy, Sell or Hold the AAPL Stock? - Zacks Investment Research",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPX0xhTHF6cXI0LTBxcDRfU2RTNl9DTGdwUjU1R2Z1SGdGa1RXNldndjZhWjF3a1hReFpERXQyQ3JFN1lrTWs1MHp4Zml6V1l6Wk5oOEJDQi1TcE1DbjhVRU9BbjBBMWdiSm1nSHpmUmRyTXU2UWFobmxrVUNkSm9kVkZyTkRGM19aRkN4MVVEQ0hmSThwWDRCV0dGRnlCUQ?oc=5",
+      "date": "2026-12-14 16:32"
+    },
+    {
+      "id": "S44",
+      "source": "GuruFocus",
+      "title": "Apple (AAPL) Stock: Analysts Warn Safe-Haven Bet Faces Hidden Risks - GuruFocus",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcFpWd21kWlVGN2xRZVZobE1DcHpBdzV6LXg0UmpuTEVmNW1TSGRGVk9BWGtxajRsZ3cyTGVxeTZBdjhlNjVHRUtZV3pLZkNRWTFjM1ZSX2VlM19kTWM2QUUxaXZOck9LRDl2VGl6Y3hIamRIUDByN0xJeTVFUWNVcEdzUFFJaFRhbTkzRnRCekVqSjhkb21NaExSN3lkSVB1TEJnOQ?oc=5",
+      "date": "2026-12-17 14:06"
+    },
+    {
+      "id": "S45",
+      "source": "Stocktwits",
+      "title": "Nasdaq Futures Ease After Micron Earnings Fail To Impress Following Strong AI Bounce — NVDA, MU, MRNA, GOOG In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-futures-ease-after-micron-earnings-fail-to-impress-following-strong-ai-bounce-nvda-mu-mrna-goog-in-focus/cNdd5hjRa26",
+      "date": "2026-12-18T00:29"
+    },
+    {
+      "id": "S46",
+      "source": "Motley Fool",
+      "title": "Nvidia Sold $6.5 Billion of Intel Stock and Bought More SpaceX Stock. Here’s Which One I’d Buy.",
+      "url": "https://www.fool.com/investing/2026/12/17/nvidia-sold-about-usd6-5-billion-of-intel-and-bought-more-spacex-here-s-which-one-i-d-buy/",
+      "date": "2026-12-18T00:26"
+    },
+    {
+      "id": "S47",
+      "source": "TIKR",
+      "title": "Amazon’s Mix of Enterprise, Frontier Models and Custom Chips Is “Underappreciated by the Market,” per Eric Sheridan. Time to Buy?",
+      "url": "https://www.tikr.com/blog/amazons-mix-of-enterprise-frontier-models-and-custom-chips-is-underappreciated-by-the-market-per-eric-sheridan-time-to-buy?ref=yahoofinance&tlnk=yf-261217-cpj446gr",
+      "date": "2026-12-17T23:13"
+    },
+    {
+      "id": "S48",
+      "source": "NY Post",
+      "title": "Dow soars 1,000 points as investors rush back to AI, tech trade following Lutnick’s defense of Jensen Huang",
+      "url": "https://nypost.com/2026/12/17/business/dow-soars-1000-points-as-investors-rush-back-to-ai-tech-trade-following-lutnicks-defense-of-jensen-huang/",
+      "date": "2026-12-17T22:36"
+    },
+    {
+      "id": "S49",
+      "source": "Stocktwits",
+      "title": "Deepwater’s Munster Shifts From ‘Cautious To Cautiously Optimistic’ On Alphabet As Google Clamps Down On Rival AI Agents",
+      "url": "https://stocktwits.com/news-articles/markets/equity/deepwater-s-munster-shifts-from-cautious-to-cautiously-optimistic-on-alphabet-as-google-clamps-down-on-rival-ai-agents/cNdcurFRa2x",
+      "date": "2026-12-17T22:01"
+    },
+    {
+      "id": "S50",
+      "source": "Yahoo Finance",
+      "title": "Alphabet (GOOGL) Stock Could Be Undervalued After $1 Billion FTC Settlement - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNT0t2ZjYxUkJQZ2lSYWJNTjltTWo1LUZSSENnU25BU0xHUzdPUy0xZDdVeFFZcm9kcVpmVjBBZVFJSndfTVhrLXZNQ2xUZnFKdHdpeXRudHpvb2M0UVFnaTJyNVJfbmc2d2V3YTB1MXd4cDdCenFtT25DX3FRWXFPdThpVkFfbU9PZW53Wl95aVlYdkY2ZzhUaUU3Mm9sRnRvd0FnV2FB?oc=5",
+      "date": "2026-12-17 13:14"
+    },
+    {
+      "id": "S51",
+      "source": "Barron's",
+      "title": "Why Alphabet Stock Is Rallying Off a 52-Week Low Today - Barron's",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1Ec3BzWkl3TVNRN1gtbkI0c2FMbnFyVHpRS2Etemh2MlVTMFY2THZWWU0ySy0wa1dvbV8zcnBfU0pSeDZ6cW9qeXBXQ3MyaHlTeVl6S0FiVlJseTQ4X3VIc2g0ajVELTdWTGpVOV9wU2xVYUpaTWJoVw?oc=5",
+      "date": "2026-12-17 18:29"
+    },
+    {
+      "id": "S52",
+      "source": "Seeking Alpha",
+      "title": "Alphabet: Market's Pessimism Creates A Clear Mispricing (NASDAQ:GOOGL) - Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPS0FHVHJfTnczR29BSW5ENEhxVnh0czV2aVBLLTBDMmYyZjk1ME8xajMtN0FQaXRzd3V6cmlyUWV4X2NZMzEwcHd1NFV3dzZLam5NWnhTd2VBXzJmVkhvTmJZeG85T3RuUEN3cnVDN2NOX21xdWxPVW0xM2p3SnIyNFZJNTVoZk1mb1ZIT1FDU3ByZFpTQXN6UnF3?oc=5",
+      "date": "2026-12-17 21:05"
+    },
+    {
+      "id": "S53",
+      "source": "ChartMill",
+      "title": "Alphabet (NASDAQ:GOOGL) Fits GARP Investing With Growth at a Reasonable Price - ChartMill",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOUHhMdEhMcDZsVkoySXExbHl5UDh6NzgxdmRaZDI5MjRWYTFMTkZxV0ZkQ2FQa1FvTUNnaU1IbFpwX0ZDTW5fenBNRVk1QUJNcllEd1RHNjRpeDV4a05iU2E0TEpCbEtZMTRfdGY2dGE5U3pWdnp3Zll0Uk1jOC1zbHpHay0zM0F1TFdudlNyTW9iOEY3VERPdUZOekhiY1phSE01R0kzZXFfd3ZTR0ZiTGlKd1AyN0ZBZkVLRHpQemN3NnlWenc?oc=5",
+      "date": "2026-12-17 12:40"
+    },
+    {
+      "id": "S54",
+      "source": "Trefis",
+      "title": "What Anthropic’s $121 Billion Bill Means For Google Stock - Trefis",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQalJhYW1IS1lBNFoxa1BjRC1zTXhTSkNOQUJYWks0UV9OYUpEcmxkWWJ2TWdBdzMzTWJ1YzlLRjRpNEU2WkJtQ3AzN0FwendvdVloR2M4R08xLWFad3dBTzFncm9iRWVja3ZwTTItaS1jVXVTa3ZqeFdyTXpaM1pEc1BsbHU2U1ZSYjlSOGt4UExscF81d0licC1fS19aMU92S2o3WUtvcW9IVjV3WGVCVEd2bmlJYVU3bGc?oc=5",
+      "date": "2026-12-17 10:44"
+    },
+    {
+      "id": "S55",
+      "source": "Yahoo Finance",
+      "title": "AMZN Historical OHLCV & Options Chain",
+      "url": "https://finance.yahoo.com/quote/AMZN",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "S56",
+      "source": "Yahoo Finance",
+      "title": "TSLA Historical OHLCV & Options Chain",
+      "url": "https://finance.yahoo.com/quote/TSLA",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "S57",
+      "source": "Yahoo Finance",
+      "title": "META Historical OHLCV & Options Chain",
+      "url": "https://finance.yahoo.com/quote/META",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "S58",
+      "source": "Yahoo Finance",
+      "title": "CRM Historical OHLCV & Options Chain",
+      "url": "https://finance.yahoo.com/quote/CRM",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "S59",
+      "source": "Yahoo Finance",
+      "title": "META Valuation, Consensus & Financial Metrics",
+      "url": "https://finance.yahoo.com/quote/META/key-statistics",
+      "date": null
+    },
+    {
+      "id": "S60",
+      "source": "Yahoo Finance",
+      "title": "AMZN Valuation, Consensus & Financial Metrics",
+      "url": "https://finance.yahoo.com/quote/AMZN/key-statistics",
+      "date": null
+    },
+    {
+      "id": "S61",
+      "source": "Yahoo Finance",
+      "title": "TSLA Valuation, Consensus & Financial Metrics",
+      "url": "https://finance.yahoo.com/quote/TSLA/key-statistics",
+      "date": null
+    },
+    {
+      "id": "S62",
+      "source": "Yahoo Finance",
+      "title": "CRM Valuation, Consensus & Financial Metrics",
+      "url": "https://finance.yahoo.com/quote/CRM/key-statistics",
+      "date": null
+    },
+    {
+      "id": "S63",
+      "source": "Yahoo Finance Video",
+      "title": "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
+      "url": "https://finance.yahoo.com/video/metas-alexandr-wang-spices-things-up-with-dune-inspired-muse-video-2-launch-212305415.html",
+      "date": "2026-12-17T21:23"
+    },
+    {
+      "id": "S64",
+      "source": "Yahoo Finance Video",
+      "title": "Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman",
+      "url": "https://finance.yahoo.com/video/apollos-44b-spacex-deal-and-the-anti-ai-trade-reed-rayman-142214512.html",
+      "date": "2026-12-17T11:00"
+    },
+    {
+      "id": "S65",
+      "source": "TIKR",
+      "title": "Opinion: Nvidia Has “the Best Chip in the World” at 9.6x Forward Earnings, per David Katz. Time to Buy?",
+      "url": "https://www.tikr.com/blog/opinion-nvidia-has-the-best-chip-in-the-world-at-9-6x-forward-earnings-per-david-katz-time-to-buy?ref=yahoofinance&tlnk=yf-261217-hwf5m5h2",
+      "date": "2026-12-17T23:08"
+    },
+    {
+      "id": "S66",
+      "source": "TIKR",
+      "title": "Nebius Soars 10% as Anthropic’s $17 Billion Chip Loan Talks Lift Neoclouds",
+      "url": "https://www.tikr.com/blog/nebius-soars-10-as-anthropics-17-billion-chip-loan-talks-lift-neoclouds?ref=yahoofinance&tlnk=yf-261217-4rm7gv4c",
+      "date": "2026-12-17T22:04"
+    },
+    {
+      "id": "S67",
+      "source": "MediaPost",
+      "title": "Meta Quest Expands 3D Film Offerings Via NBCU Partnership",
+      "url": "https://www.mediapost.com/publications/article/420190/meta-quest-expands-3d-film-offerings-via-nbcu-part.html",
+      "date": "2026-12-17T21:34"
+    },
+    {
+      "id": "S68",
+      "source": "TipRanks",
+      "title": "Meta Platforms Stock (META) Climbs Amid New Teen Safety Rules Rollout - TipRanks",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQ2lXbVlsU3ZfTlBjeFhEOE92QXJGZFc1WTNTVlZrRW45RTFsY2VZUm5oNVQ3akdrbDlLZjN4LUxMT0dOWlBJTUdGZGYzUmZyZUJ3SGRXZm81bnlYcGFVQks1MkVVMjFIQlhvR2d4NzA3cnJuQmdUanN6eGs1ZjVUYzZvVEpKOGJjNnJxb0NZeDEwNFNzaUl3R2I5RF9ydw?oc=5",
+      "date": "2026-12-16 15:38"
+    },
+    {
+      "id": "S69",
+      "source": "Benzinga",
+      "title": "What's Going On With Meta Platforms Stock Tuesday? - Benzinga",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOa1p0QjVSMHJGRzJIQVQ1Tndaa2l4YWFLQkZuSjRDQ3ZtMHg3SVJUbjVSQU0yQUR1VVhvdnluRzg5cHBUaFpTcExBZTAxR2FxVURVTVg3SEItTktmNW5uYmdCOEpGekpBdmFtazJDaGFSUkZ2QWNoN3lRTVJqMGxreExnWDRxek55d1ZFbWRPdndyY0V2X0F3N1psVVU5LV9FOTkxeWhn?oc=5",
+      "date": "2026-12-15 15:48"
+    },
+    {
+      "id": "S70",
+      "source": "TipRanks",
+      "title": "Meta Platforms Stock (META) Drops as Company Says Outages Are ‘Not a Cyber Attack’ - TipRanks",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZzQySVF4OVVRN1dDbW9DOThfRnJEYmJ0eWNmRDkzQUFBQXlFTmhqNTd5YVlSNndPU0xoN2NqRlZ1X2VMSU82MnhTbnVHbWVWSWVVSEF2WEJsYzZFVjE3SHV5X1cyRGF4S2MxSmlvQkFUU2tzWHZFaDF0SG1JZWx6RWJwakdZNGhnejFkTzlmQUtvcDdpS014NjFqaUpWTzBYMm5wdzN3OFplVDV0?oc=5",
+      "date": "2026-12-14 18:53"
+    },
+    {
+      "id": "S71",
+      "source": "Barchart.com",
+      "title": "Outages Hit Meta Platforms: How to Play META Stock After Facebook, Instagram, WhatsApp Went Down - Barchart.com",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNODVaUjc5R3pDdGprZUpDMWVBQVpOOXI2QXJQcDZERHBvV212VkM0TExral9GVWtaeG5GbGhMc2dMQ183MFpHNEltYUZVNmczTENoR0xMTS1NNHMtb25QN3k0QjRZMy0tMy1MeTZLN0FDUEQtbUdTMkRpdXdCUkw3cjN0WFcwNnJRaVFMSDk2djJNbnVXN3pFNG5QQm1tbmJzRWNrNlBWSjVaZ1RHbDc1bTJvVzFZZVl3NlFxdHJ6UHVXNGh5eUVxSmZSLS14a0R3RUJR?oc=5",
+      "date": "2026-12-14 19:52"
+    },
+    {
+      "id": "S72",
+      "source": "The Motley Fool",
+      "title": "Alphabet vs. Meta Platforms: Which Artificial Intelligence Stock Is a Better Buy for 2027? - The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPdW5KdjFFaHFpTmpGdkc3YndQV2NQTGFrWjZFX3k2OWtpeDZUVTNzSm9FZmJvMWtyRXZfaXdhUUZHcXBUdDItaGpoSzR6ck1CWl95Q1pOVWt0WmV2OXNZRGYxeW8wV0xCNWRwekFrRlJyTTJSOTNrRDJhOWh3VjNXNGRMNjJhOGltcmtpTXByMVN2cWJjUURreklUc2FuU25xcUp0VklxOGl0QWFubFJjMVBVbllBWlFIQlRlYlkxWE5KdkpNcnYtOVJXWUxUcUZKbVNpa0lzYw?oc=5",
+      "date": "2026-12-13 16:13"
+    },
+    {
+      "id": "S73",
+      "source": "24/7 Wall St.",
+      "title": "Meta Will Give Employees Monthly AI Token Budgets Starting in January",
+      "url": "https://247wallst.com/investing/2026/12/17/meta-will-give-employees-monthly-ai-token-budgets-starting-in-january/",
+      "date": "2026-12-17T18:32"
+    },
+    {
+      "id": "S74",
+      "source": "Zacks",
+      "title": "Zeta Global Stock Surges 91% in Six Months: Is it Still a Buy?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/zeta-global-stock-surges-91-172900161.html",
+      "date": "2026-12-17T17:29"
+    },
+    {
+      "id": "S75",
+      "source": "24/7 Wall St.",
+      "title": "Salesforce Stock Is Down 57% and Just Got a Sell Rating",
+      "url": "https://247wallst.com/investing/2026/12/17/salesforce-stock-is-down-57-and-just-got-a-sell-rating/",
+      "date": "2026-12-17T14:52"
+    },
+    {
+      "id": "S76",
+      "source": "Simply Wall St.",
+      "title": "Is Salesforce (CRM) Still Essential As AI Challenges The SaaS Model?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-crm-still-essential-ai-140952272.html",
+      "date": "2026-12-17T14:09"
+    },
+    {
+      "id": "S77",
+      "source": "Zacks",
+      "title": "GWRE's Hyperexponential Buyout: Can AI-Led Underwriting Drive Growth?",
+      "url": "https://finance.yahoo.com/technology/ai/articles/gwres-hyperexponential-buyout-ai-led-115300548.html",
+      "date": "2026-12-17T11:53"
+    },
+    {
+      "id": "S78",
+      "source": "Trefis",
+      "title": "How Much Could You Make Buying Salesforce Stock Today?",
+      "url": "https://www.trefis.com/stock/crm/articles/635718/how-much-could-you-make-buying-salesforce-stock-today/2026-12-17",
+      "date": "2026-12-17T11:06"
+    },
+    {
+      "id": "S79",
+      "source": "Stocktwits",
+      "title": "Meta Reportedly Plans To Set Monthly AI Limits To Curb Compute Costs",
+      "url": "https://stocktwits.com/news-articles/markets/equity/meta-reportedly-plans-to-set-monthly-ai-limits-to-curb-compute-costs/cNdTxZIRac2",
+      "date": "2026-12-17T00:03"
+    },
+    {
+      "id": "S80",
+      "source": "Yahoo Finance",
+      "title": "Salesforce (CRM) Stock Fair Value Falls As Soft Guidance And M And A Risks Weigh - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTGJlY3pSWGQ2UWVWdmxrY1ZKU1lqU2hZc0FTSEdfc200blY4VUl0b2J3NENhQlBlNmppcHpiREl5T0Vjb08wWGFNTG8tbHFDaHRkc0gtN3VRYjRrVFJ6UjRaY2V6T3hyQm45anlWcXE1ZjRJRXNwN2RmMndESUtmRlNtUlJhRU1ZZ19NblRESV9GUHlWSzIxX09qRl8?oc=5",
+      "date": "2026-12-16 16:07"
+    },
+    {
+      "id": "S81",
+      "source": "TipRanks",
+      "title": "Salesforce Stock (CRM) Is Downgraded to Sell at KeyBanc Over AI Concerns - TipRanks",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSmlJa2pENFFvdkZZRU54X21Bb3VUSVhnSlpJc1JuMkN4RTYxMEJSYzQ4YzBNNXF1c3RYWTFwRUhfbzZkQWZTUTRoaDk4bnJ0M21NR3dMclhMbWlndk4wM2FIRS05SkdLeGxGNnl4NlRZWmtvbkxzTkJ0cFBLVFREZE1GSXpldVU3Q09NeFVOTFBCeXVCdmROcDZFc0ZxZ0czbkE?oc=5",
+      "date": "2026-12-16 14:38"
+    },
+    {
+      "id": "S82",
+      "source": "CNBC",
+      "title": "Salesforce stock sinks 10% on weak earnings and revenue forecast - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOLTUzR01IcmZ2eVJQSEpzRFZta0xkZGtHTEVmMXFmNThkcnVtVWFyV1BmRWlPTE9KbkNuY2xfbEhfMlBlcGFaMFZQN1ZKRVBoaGF1Z3ZLdEJrZ0VhMkFTamc4TFpVa1JkUmh3RmZ1ZUNoZTJyOXVIcFMwVC1mYzMxNdIBhgFBVV95cUxObENDTTgxSDlmNVo4cFVzWnF5bVBhd0NzeW1XQ3JvN3pBMzViZjg3ZnNqLTZibl91aTl5cS1PY2xWYjd1bF9NZTJ2REEwelVmS3BTX0cwa29lMk9sUnBWOC0weDJoZ0NWOTJHZzRxSkJ3U2JSWno5NTRmYm9sUmFVZ1FwRm9CQQ?oc=5",
+      "date": "2026-12-02 08:00"
+    },
+    {
+      "id": "S83",
+      "source": "24/7 Wall St.",
+      "title": "Salesforce Stock Is Down 57% and Just Got a Sell Rating - 24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSmVKcU8yaHJ2VEd5UjA5OXd1WmpKT3VKUEN2YXFyM21kRFR2UnFEbUtadXF4Qko2X2hLbkdONVg3S1UtU09CNGMwNlZWRmdVZGY3ZzdycVZ5S01wYTFGRmJmcElNR05jYjdfMFRNU1dMcHhjblFGQlZLYk4yRlVwVm5udU4tUlp1ZVpKeGRWUnVMbkhJTzBjVG1KbmFvYjg?oc=5",
+      "date": "2026-12-17 14:52"
+    },
+    {
+      "id": "S84",
+      "source": "TradingView",
+      "title": "Salesforce Stock Is Downgraded Due To A.I. Concerns - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQaXcwcXhvYUlfclRpVEc0M1hqYWhWa1VnSnFZQU1LVmM4dnI4WWhSNFdUTVp4U0ZJSWdoYUZKdGh6N2drNm02Tkdib2tXU0gxaXA5cVJNOTE2bXBaVW5YZFlWSmNENjR4UC1tMnlScjlpMHdzQnN4Um9kOVItTWNoanJJUGxzckJFQmZQdllnQmJSUEJyQTc1bG5Kb1U5V1VMVnR0d1J5VzNsWlU3VGtr?oc=5",
+      "date": "2026-12-16 14:10"
+    },
+    {
+      "id": "S85",
+      "source": "Yahoo Finance",
+      "title": "NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city",
+      "url": "https://finance.yahoo.com/technology/article/nyc-passes-mamdani-backed-bill-that-amazon-said-will-make-it-move-delivery-operations-out-of-the-city-212134148.html",
+      "date": "2026-12-17T21:21"
+    },
+    {
+      "id": "S86",
+      "source": "Yahoo Finance Video",
+      "title": "NYC's Amazon bill could do more harm than good, fmr. Instacart president explains",
+      "url": "https://finance.yahoo.com/video/nycs-amazon-bill-could-do-more-harm-than-good-fmr-instacart-president-explains-175244747.html",
+      "date": "2026-12-17T17:52"
+    },
+    {
+      "id": "S87",
+      "source": "Yahoo Finance",
+      "title": "Amazon doubles down on threat to move delivery operations out of NYC if Mamdani-backed bill passes",
+      "url": "https://finance.yahoo.com/technology/article/amazon-doubles-down-on-threat-to-move-delivery-operations-out-of-nyc-if-mamdani-backed-bill-passes-221757328.html",
+      "date": "2026-12-15T22:17"
+    },
+    {
+      "id": "S88",
+      "source": "Investing.com",
+      "title": "Amazon faces new NYC delivery curbs as lawmakers pass Mamdani-backed bill",
+      "url": "https://finance.yahoo.com/economy/policy/articles/amazon-faces-nyc-delivery-curbs-232854571.html",
+      "date": "2026-12-17T23:28"
+    },
+    {
+      "id": "S89",
+      "source": "Yahoo Finance",
+      "title": "Amazon (AMZN) Stock May Be A Bargain Despite Fresh AI Chip Spending - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPdGhCRVotcVlkMjdFdEFXQlNaZ05zaWNHYncyOF9tRVprd0M1M3FyMHVSRDVOYnc4MEVtMEkzazNEWkctMlJBU0lqUXAwZVEtM1lhX2pFM2tkQUNKWWU3c0lBLXUxei1nYVB2YlpXRUVZbzZkRW9ESGVDQzRnVU5IYldoanFrLU9GVkhjQXhvQWhHWlM0TjlVSGNR?oc=5",
+      "date": "2026-12-17 11:13"
+    },
+    {
+      "id": "S90",
+      "source": "Nasdaq",
+      "title": "Prediction: Amazon Stock Will Be Worth This Much by the End of 2027 - Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQV2FWaXREOUtJd3BGQXZFRldHbmFkQTR5MUxYSlVlQ0VhTUpFRkdQN3YxNlFNbHhSWlNhOFR2X2Q3eXFSN015MFJ4TFh0Y3JfWWd0a0c2RGEzLUJIaWxPclYzWFo4RkhsejBhX3UzQ3JmVXlnOFR2SENtNzY1S28tQUVrTW0zVW9KdzVz?oc=5",
+      "date": "2026-12-15 21:24"
+    },
+    {
+      "id": "S91",
+      "source": "InsuranceNewsNet",
+      "title": "Amazon.com, Inc. $AMZN Stock Bought by BNP Paribas - InsuranceNewsNet",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMmNnX2s3aHkzOWt0S1poV3ExdG01aUFGdTVFdXNRdUV6NlJxZkl1aTA5MGo2V1BraUtySl9YZHdzOHJwUTlWSzRkNGFNbzdHbzF1MjJLYkhwbTgyaFlGNkgwaWJodzE0aFFoUHU5LTdhOUVBbUdzeXZKRzVhV0ljUzF0a2hTS21lMDdBejN3?oc=5",
+      "date": "2026-12-14 23:23"
+    },
+    {
+      "id": "S92",
+      "source": "GuruFocus",
+      "title": "Amazon (AMZN) Stock Rises as CEO Sees AWS Reaching $1 Trillion in Revenue - GuruFocus",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObDR1eXRpenNPR19yVlIybUg2RmF2dVNhbnhpS19YODhaQk1BcVpDWUw0M0J5QWFHWmVOSDVKTWU4a3JLcU1TUlg4Mm1PZWlkQ1RyVThCUGttZUc3MlJYNFF0aDJ5UDVqNGZNMl8xT1c2b0ExbWhJQkZ4Uk96SVFjRW1WRUk5VVFZTThBSVNMbGg2a01FQlFYN1h4RVdfTmdrX2NvbzZQV21OWnpqLUE?oc=5",
+      "date": "2026-12-17 16:03"
+    },
+    {
+      "id": "S93",
+      "source": "Quiver Quantitative",
+      "title": "Why Amazon.com (AMZN) Stock Is Up Today - Quiver Quantitative",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOaGlTZS1SaEhSUUN2LUpXN01wRi14Ykg3MUtBTEF5S3NEWS1hbGlkcXRRQU1zZ2dsNks4emtEQ3BFR3ZpeHd6dkdGRldkNjRaSGxCOEh2dkRoX2NzX2JaUENXbkNaVFkwUG8wVXg0a1NURURrczZvMmdvUndCcGFvbEF3?oc=5",
+      "date": "2026-12-17 15:31"
+    },
+    {
+      "id": "S94",
+      "source": "Yahoo Finance",
+      "title": "Tesla faces Robotaxi setback with crash in Round Rock, Texas",
+      "url": "https://finance.yahoo.com/markets/stocks/article/tesla-faces-robotaxi-setback-with-crash-in-round-rock-texas-151419262.html",
+      "date": "2026-12-17T15:14"
+    },
+    {
+      "id": "S95",
+      "source": "Motley Fool",
+      "title": "Tesla Stock Is Down 18% in 2026. Europe Could Help in 2027.",
+      "url": "https://www.fool.com/investing/2026/12/17/tesla-stock-is-down-18-in-2026-europe-could-help-in-2027/",
+      "date": "2026-12-17T23:20"
+    },
+    {
+      "id": "S96",
+      "source": "TheStreet",
+      "title": "Elon Musk says owning a Tesla, or any car, will soon be optional",
+      "url": "https://www.thestreet.com/investing/stocks/elon-musk-says-owning-a-tesla-or-any-car-will-soon-be-optional",
+      "date": "2026-12-17T22:33"
+    },
+    {
+      "id": "S97",
+      "source": "Benzinga",
+      "title": "Elon Musk's Tesla Cybercab Undercuts Uber by Nearly 70% During Surge Pricing in Austin, Says YouTuber Dave Lee: 'Can't Wait to See...'",
+      "url": "https://finance.yahoo.com/technology/articles/elon-musks-tesla-cybercab-undercuts-223008308.html",
+      "date": "2026-12-17T22:30"
+    },
+    {
+      "id": "S98",
+      "source": "TIKR",
+      "title": "Musk Promises 2027 “Will Be Even Wilder.” Tesla’s Robotaxi Now Has to Show Up in Its Revenue",
+      "url": "https://www.tikr.com/blog/musk-promises-2027-will-be-even-wilder-teslas-robotaxi-now-has-to-show-up-in-its-revenue?ref=yahoofinance&tlnk=yf-261217-mcfgjvmj",
+      "date": "2026-12-17T21:03"
+    },
+    {
+      "id": "S99",
+      "source": "Motley Fool",
+      "title": "Stellantis Plans to Idle North American Production Plants. Should Tesla, Rivian, or Lucid Investors Worry?",
+      "url": "https://www.fool.com/investing/2026/12/17/stellantis-plans-to-idle-north-american-production-plants-should-tesla-rivian-or-lucid-investors-worry/",
+      "date": "2026-12-17T20:36"
+    },
+    {
+      "id": "S100",
+      "source": "TIKR",
+      "title": "Musk: “Tesla Has Superhuman Vision.” A Robotaxi Crash in Round Rock Gives Tesla Bears an Opening",
+      "url": "https://www.tikr.com/blog/musk-tesla-has-superhuman-vision-a-robotaxi-crash-in-round-rock-gives-tesla-bears-an-opening?ref=yahoofinance&tlnk=yf-261217-653fr3g4",
+      "date": "2026-12-17T20:16"
+    },
+    {
+      "id": "S101",
+      "source": "Seeking Alpha",
+      "title": "Tesla: This Could Get Ugly (NASDAQ:TSLA) - Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9MUTJfeElzUXFHSldwLTFqNTk5bFFTTG9LR0x5TERocnJXWE43Uk1CZ3pJMkhNanVaS3U2T0FIb202RWRJQlRwaHJtM0JVSGRETEt3WlFwVUp3YjQ4elJILVN3WV9tdzNlNXp0RlcyeEFzT3FX?oc=5",
+      "date": "2026-12-17 17:00"
+    },
+    {
+      "id": "S102",
+      "source": "The Motley Fool",
+      "title": "Tesla Stock Is Down 18% in 2026. Europe Could Help in 2027. - The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPbDZQY1pUMFRTWnQ5SHlyRHFuMlFOOU1JdVJHVnhuR3VWNS04NTJBcGN2WFNZcW15b252ck02UC14eDV2ajdkT0hRWnl1enVLTWJ4emJ4UkRiZUFMT0FEblZwLTc5Q3dMdV93VG01ZXJsOGk5eVNyWlJDdFhzMEIydXBnSmUyTXEwaC13TFJvM3FlNXZtUm9KVEJ2Z2p2TkJ4?oc=5",
+      "date": "2026-12-17 23:00"
+    },
+    {
+      "id": "S103",
+      "source": "Yahoo Finance",
+      "title": "Tesla (TSLA) Stock Gets Fair Value Trim After SpaceX Merger Talks End - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNal84WFhzemMySENnaUtTSlBMdXlfbWhmNHhyVTU0SXEzWml6czZOU04zWkhxUEJJSkpGS1RvR0NFYUlKVWZSaVg2YUtNMi0ta0FKcGg0UFB0Q2lJakszeDlRMTB1Yk1XS1o5UU5HWThySlItV3c2YVdyX29adE4wRTNHN2NlbTlRY3FsQVN6MXVQdTAxU3c?oc=5",
+      "date": "2026-12-14 00:36"
+    },
+    {
+      "id": "S104",
+      "source": "TradingView",
+      "title": "TSLA vs. GM: Which Auto Stock Offers Better Value Going Into 2027? - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPV0p0MGZRQVZtSFVSZmxPT19mYUxwNktUdXNGcFJUTjEzb09PQkhrd0l1ejFaZ2FPWHIwN2NtNlZBcGpqdEVJU3kxb2Zoa2VaZlU0eDFkSlRkZ3lQLW85ZkkzTlJQY05JdEdzaXdmVUI3SFY0aTdqa01oVmJrSmJ5cDQ5U1pCTUJMd0Q3UHdPZTJtU3VmQUJYdUt2cHFQcmJtaHh0cUY0MlV3aHIzdUkwd3hVckstV3J3VWdn?oc=5",
+      "date": "2026-12-17 15:11"
+    },
+    {
+      "id": "S105",
+      "source": "GuruFocus",
+      "title": "Is Tesla (TSLA) Overvalued After 3.4% Rally? - GuruFocus",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVHZUbTI1N3MwLXlGcDhqa1ZabVRGQzhjSk1vTTZ4eVk5Nmt4cExyM1lFYXJFc05id0VtTF9LZGtsMFlnbE9HNFAzRGZwU2JTVmdHSUVtcksxQWZkc25kX0hqRWlVVDc1TnNqcXU0ckRUSWw5a0Z2N0d2Z0JGT0VPVWpLZXc?oc=5",
+      "date": "2026-12-17 22:18"
+    },
+    {
+      "id": "S106",
+      "source": "Yahoo Finance",
+      "title": "AVGO Historical OHLCV & Options Chain",
+      "url": "https://finance.yahoo.com/quote/AVGO",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "S107",
+      "source": "Yahoo Finance",
+      "title": "AVGO Valuation, Consensus & Financial Metrics",
+      "url": "https://finance.yahoo.com/quote/AVGO/key-statistics",
+      "date": null
+    },
+    {
+      "id": "S108",
+      "source": "Yahoo Finance",
+      "title": "Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-jumps-as-investors-eye-lutnick-hearing-micron-earnings-145240840.html",
+      "date": "2026-12-17T13:36"
+    },
+    {
+      "id": "S109",
+      "source": "Yahoo Finance",
+      "title": "Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales",
+      "url": "https://finance.yahoo.com/technology/article/musk-disputes-spacex-chip-report-as-broadcom-says-5-customers-drive-half-its-sales-165851446.html",
+      "date": "2026-12-17T13:12"
+    },
+    {
+      "id": "S110",
+      "source": "Yahoo Finance Video",
+      "title": "Why Wall Street can't fund AI's $1.8 trillion bill: Apollo's Reed Rayman",
+      "url": "https://finance.yahoo.com/video/why-wall-street-cant-fund-ais-18-trillion-bill-apollos-reed-rayman-142323712.html",
+      "date": "2026-12-17T12:00"
+    },
+    {
+      "id": "S111",
+      "source": "Yahoo Finance",
+      "title": "Broadcom partners with SpaceX as chipmaker reveals half its revenue comes from 5 customers",
+      "url": "https://finance.yahoo.com/markets/stocks/article/broadcom-partners-with-spacex-as-chipmaker-reveals-half-its-revenue-comes-from-5-customers-225402334.html",
+      "date": "2026-12-16T22:35"
+    },
+    {
+      "id": "S112",
+      "source": "Investor's Business Daily",
+      "title": "Dow Jones Futures: Nasdaq, Nvidia Fly As Palantir Leads New Buys; Micron Falls Late On Earnings",
+      "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-nasdaq-nvidia-palantir-micron-earnings/?src=A00220&yptr=yahoo",
+      "date": "2026-12-18T00:46"
+    },
+    {
+      "id": "S113",
+      "source": "Yahoo Finance",
+      "title": "Prediction: This Will Be Broadcom's Stock Price at the End of 2027 - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONWRsenJZQXJxWDM2cHdjSjdQY2lRMVROdUZXVTdCZTZRWXc1Rk8xVXVhWEN4aW1yaTkxQzFQMVkwUzd4aFFVYVFFeG9jU2JrcDZrTFNUdlQ0U016eU5FOHl1Rm0xN01uOTNIR1hDNUdWeU14X3RqMkEtMTVadVZWTlVYdHVYYmpBeUt5SjFWUG9BeVJyZFBJWWNYa2lzbWFpNjk4?oc=5",
+      "date": "2026-12-15 20:25"
+    },
+    {
+      "id": "S114",
+      "source": "The Motley Fool",
+      "title": "If You Buy Broadcom (AVGO) Stock Below $400 Per Share, Could It Make You a Millionaire? - The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYnRQdExzV1haS2tTWlJVNHNPcUVSZDA1ai1ZU3hBOFByWDJjWW4zWmZiRTBXVHBROFh6Y0tnSXcwSElmWE5HNk9vU2QtR1FvMUw3dWVsRlRMU01zMmlWemhLVDJMSDZBemRITktNbzhDUkVYQXJ1SkdCaE9STFA1eDRxcHZkUVhUUk1RY05jTlV0QTRtQjZleGgya3d2RDB6dzNZY3VGeUlzTTNpSXExTmF4bw?oc=5",
+      "date": "2026-12-17 21:00"
+    },
+    {
+      "id": "S115",
+      "source": "Benzinga",
+      "title": "Why Is Broadcom Stock Gaining Tuesday? - Benzinga",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQnBnWnB6UksxMThjVjRtVEtXS3N1WHBEYnotQ010MmNKQ3BuSzNiU0VSVTBRTFZaTUVabHllQ0JBZWttbFZWRERMcmtBOW5hNENJc1ItRzM2QUx1WWd1WG1jazgzMmJqWUcyMVdsS3NPVmZMQ2JDTEI1Vk9MTU5fM2hoN0tSZFhXaXB2RS12eFk5SzBwYkpv?oc=5",
+      "date": "2026-12-15 15:04"
+    },
+    {
+      "id": "S116",
+      "source": "24/7 Wall St.",
+      "title": "Broadcom Is Up 11% in a Week, and Nomura Sees Custom AI Chip Shipments Roughly Doubling. What Will It Take to Get AVGO Stock Back to $400? - 24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOdWZFa0EtUnRpTkRTRjVfOEJPbF8zSndDeDN6MGpPTUlubEVOWHhJMFRFbUdRYU5fUmE5czRkcENIOG5IbS0zWEM2WU80VnMtWkdlTkNCd0ZFaDBnZjczcDRLUG1FZFY1ZlFmdnZZX2lZN3RwOURwZ2lPN0JrVGpvUklkNS1YaUk5ZGF2OW5VR1JoakVxSy15SVRJVWFzMm0yUW1BdUh1WHpTSmJoTjJJN19zbVNORDdWWmd6M2MxVGNyNm4zeFNHd3RJMFEydU9GVHZOYzN0eUZUcWJ1MERuWm5qUXVuZTFpR1NKNGRTeGNfWXpGNWlHNDRucWlXZllHRlEtaENVUGg?oc=5",
+      "date": "2026-12-14 19:56"
+    },
+    {
+      "id": "S117",
+      "source": "TipRanks",
+      "title": "Broadcom Stock: BofA Names AVGO a Top Semiconductor Pick for 2027 — Here’s Why - TipRanks",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNQmpJcEZIbllFVkNSQlNXbEZVRVZxTkF0TklkbmxSekNNSE8ySnZDTTJaYjVFdlRaWkdpY2NUSERTcm0zc0F2Z0lXY01qYTM2WEFfTkRKc2tWZVljTVpCZWRRMW5TUWRqd00xejVsTS1LSGpWRllaSi1OVm15aFZ0OXFQMVFjNDBFTVpzbzVSMm54YVBWWHlCUTVfTQ?oc=5",
+      "date": "2026-12-14 18:08"
+    }
+  ],
+  "warnings": []
+}
