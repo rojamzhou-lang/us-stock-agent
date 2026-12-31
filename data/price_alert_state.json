@@ -1,6 +1,6 @@
 {
   "CPNG:above:18": {
-    "is_triggered": true,
+    "is_triggered": false,
     "last_triggered_at": "2026-12-30T21:40:23.490866+00:00",
     "last_triggered_price": 18.06
   }
